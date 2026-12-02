@@ -158,7 +158,57 @@
   </section>
 
   <section id="adapt" class="section">
-    <div class="wrap"></div>
+    <div class="wrap">
+      <p class="kicker">03 · ADAPT</p>
+      <h2 class="h2">How does the reference reach the robot's action?</h2>
+      <p class="lede">The latent action is contextualized with the current observation and instruction, producing a subgoal that guides the action head.</p>
+
+      <div class="arch">
+        <div class="arch-branches">
+          <section class="arch-branch">
+            <p class="arch-branch-label">Observation + Instruction</p>
+            <figure class="arch-obs">
+              <img src="assets/img/observation.png" alt="Current observation of the robot's workspace." width="640" height="480">
+              <figcaption class="arch-bubble">"Put the objects into the drawer."</figcaption>
+            </figure>
+            <span class="arch-down" aria-hidden="true"></span>
+            <div class="arch-node">VLM Encoder</div>
+            <span class="arch-down" aria-hidden="true"></span>
+            <div class="arch-capsule">z_b</div>
+          </section>
+
+          <section class="arch-branch">
+            <p class="arch-branch-label">Latent action</p>
+            <div class="arch-capsule">z_r</div>
+            <span class="arch-down" aria-hidden="true"></span>
+            <div class="arch-node">Contextualize</div>
+            <span class="arch-down" aria-hidden="true"></span>
+            <div class="arch-capsule">z_d</div>
+            <span class="arch-down" aria-hidden="true"></span>
+            <figure class="arch-subgoal">
+              <img src="assets/img/subgoal.png" alt="Predicted subgoal shown as a DINO nearest-neighbor visualization." width="640" height="480">
+              <figcaption>
+                <span class="arch-node-name">Subgoal</span>
+                <span class="arch-node-note">DINO nearest-neighbor visualization</span>
+              </figcaption>
+            </figure>
+          </section>
+        </div>
+
+        <p class="arch-join">z_b + Subgoal</p>
+
+        <div class="arch-node arch-node--head">
+          Action Head
+          <span class="node-sub">conditional flow matching</span>
+        </div>
+        <span class="arch-down" aria-hidden="true"></span>
+        <div class="arch-capsule arch-capsule--out">A_t</div>
+      </div>
+
+      <div class="chips">
+        <span class="chip">clear information path</span>
+      </div>
+    </div>
   </section>
 
   <section id="follow" class="section">

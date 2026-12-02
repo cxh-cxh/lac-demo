@@ -45,3 +45,15 @@ class TestExtract(unittest.TestCase):
         text = soup.select_one("#extract").get_text(" ", strip=True)
         for token in ("ŝ", "ê", "LAM Encoder", "z_r", "no action labels"):
             self.assertIn(token, text)
+
+
+class TestAdapt(unittest.TestCase):
+    def test_all_nodes_present(self):
+        text = soup.select_one("#adapt").get_text(" ", strip=True)
+        for label in ("Observation + Instruction", "VLM Encoder", "z_b", "z_r",
+                      "Contextualize", "z_d", "Subgoal", "Action Head", "A_t"):
+            self.assertIn(label, text)
+
+    def test_subgoal_is_labelled_as_visualization(self):
+        text = soup.select_one("#adapt").get_text(" ", strip=True).lower()
+        self.assertIn("nearest-neighbor visualization", text)
