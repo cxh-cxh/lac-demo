@@ -1,0 +1,249 @@
+# LAC demo 网页 · 设计文档
+
+日期：2026-12-02
+状态：待确认
+方案：A（单页滚动叙事）
+
+## 1. 意图
+
+把 `LAC_demo_slides_1127.pptx` 里的 7 页内容做成一个挂在 GitHub Pages 上的静态网页，用于对外展示 LAC 这个研究项目。访客打开后能在一屏内知道 LAC 是什么、解决哪三个问题，往下滚能看懂 SELECT → EXTRACT → ADAPT 三步机制，再看到真机对比和四个任务的量化结果。
+
+网页不是 PPT 的像素级复刻，而是用更适合网页阅读的排版重新组织同样的内容。视觉语言沿用 deck 的配色和语气：白底、深墨色标题、橙色代表 human reference、蓝色代表当前机器人观测、绿色代表 subgoal/success、红色代表 failure。
+
+## 2. 目标 / 非目标 / 反目标
+
+**目标**
+
+- 30 秒内让访客说出 LAC 的三步：选参考片段、抽 latent action、适配当前场景。
+- 用真机视频而不是文字证明方法有效：同一指令、不同参考，LAC 跟随正确物体，Zero-WAM 抓错。
+- 四个任务（tray / drawer / tower / tube）的分数、耗时和提升幅度可一眼比较。
+- 手机、平板、桌面都能正常阅读；首屏不依赖键盘或全屏。
+- 纯静态、无构建步骤、无后端；先在本地预览，解除匿名后可直接由 GitHub Pages 托管。
+
+**非目标**
+
+- 不复制 PPT 的动画时间轴和翻页节奏。
+- 不做论文全文页、作者列表、BibTeX（除非之后提供）。
+- 不做中英切换；页面文案用英文，与 PPT 和论文一致。
+- 不接入分析、评论、搜索或任何第三方脚本。
+- 不新增 PPT 里没有的实验结论或数字。
+
+**反目标**
+
+- 需要点 7 次才能看完的“网页版幻灯片”。
+- 打开就同时下载全部 65MB 视频。
+- 把 PPT 每页截成图片贴上去。
+- 用夸张的营销文案（“state-of-the-art”“revolutionary”）替代具体证据。
+
+## 3. 约束
+
+- GitHub Pages 只能托管静态文件；仓库建议控制在 100MB 以内，单文件 < 100MB。
+- 现有素材只有 PPT 内的 14 段 mp4 和若干静态帧/热力图；没有导出的完整 demo 视频。
+- 视频原始分辨率 1088×720（少数 482×320、640×480），14 段合计约 65MB，直接上线太重。
+- 本机没有系统 ffmpeg，但 Python 的 `imageio_ffmpeg` 自带 ffmpeg 可执行文件，可用于转码。
+- 页面语言英文；代码注释和文档可中文。
+- **当前阶段只做本地站点**：不创建远程仓库、不部署 Pages；本地用 `python -m http.server` 预览。公开发布是后续独立决定。
+- 未来发布目标：`cxh-cxh/lac-demo`，地址 `https://cxh-cxh.github.io/lac-demo/`（待发布时确认）。
+
+## 4. 已考虑的方案
+
+**A. 单页滚动叙事（已选）**
+
+一条纵向故事线：hero → 三个问题 → SELECT → EXTRACT → ADAPT → FOLLOW → RESULTS → 结尾。视频进入视口才播放，右侧细进度轨指示当前位置。
+
+- 优点：像学术项目主页，分享链接即可阅读；手机体验自然；维护成本低；SEO 和可访问性好。
+- 缺点：没有“翻页讲 demo”的仪式感。
+
+**B. 网页版 PPT**
+
+7 屏一屏一页，方向键/点击翻页。
+
+- 优点：最接近现有 deck 的讲述节奏。
+- 缺点：手机上体验差；访客扫一眼抓不到重点；更像视频而不是项目页。
+
+**C. 滚动 + 粘性舞台（scrollytelling）**
+
+左文右图，右侧图示固定在视口内随段落切换。
+
+- 优点：讲三步机制最直观，视觉最强。
+- 缺点：实现和移动端降级成本最高；视频同步容易出错。
+
+选择 A 的理由：内容量适中，A 足以讲清机制和结果，同时保持项目主页的可分享性；B/C 的额外表现力不值得相应的移动端和维护成本。
+
+## 5. 页面结构
+
+### 5.1 顶部导航（sticky）
+
+左侧 wordmark `LAC`，右侧 `Paper`、`Code` 两个文字链接。链接未提供时隐藏而不是留死链。
+
+### 5.2 Hero
+
+- eyebrow：`ROBOT IN-CONTEXT LEARNING`
+- H1：`Contextualizing Latent Actions for In-Context Robot Manipulation`
+- 副标题：`One human video is enough. LAC selects the matching stage, extracts its latent action, and adapts it to the robot's current scene — no action labels, no fine-tuning.`
+- 按钮：`Paper`（次要）、`Code`（次要）
+- 主视觉：tube transfer 的 LAC 真机片段（`media10.mp4`），muted、loop、进入视口播放；右下角小标签 `REAL ROBOT · TUBE TRANSFER`
+- 下方一行三个问题卡片，对应 deck 第 1 页：
+
+```
+01 SELECT    Which reference stage should the robot consult now?
+02 EXTRACT   How should that stage change future prediction?
+03 ADAPT     How should it be adapted to the current scene?
+```
+
+### 5.3 01 · SELECT
+
+- kicker：`01 · SELECT`
+- H2：`Which stage should the robot consult?`
+- 正文：`The locator reads the current observation and predicts the matching interval in the human video. The interval is re-localized from every new frame — not advanced at a fixed rate.`
+- 视觉：左侧 human reference 时间轴，10 张 640×480 帧缩略图等距排列，橙色括号标出 `ŝ` 到 `ê`；右侧是当前观测帧（`image11.png`）和落在当前观测上的 DINO 注意力热力图（`image12.png`）；下方 `Locator` 与 `DINO` 两个节点用橙色箭头连接。
+- 微动效：括号每 5 秒在时间轴上换一个区间，表达“每帧重新定位”；`prefers-reduced-motion` 时静止。
+
+### 5.4 02 · EXTRACT
+
+- kicker：`02 · EXTRACT`
+- H2：`How is the reference used for future prediction?`
+- 正文：`A frozen latent action model encodes the selected state change into a latent action z_r. No action labels are used.`
+- 视觉：上下两张端点帧（`image9.jpg` = ŝ，`image7.jpg` = ê），左侧蓝色括号；向右依次是 `DINO` 注意力图（`image13.png` = ŝ，`image14.png` = ê）、`LAM Encoder`、输出胶囊 `z_r`。
+- 小标签：`frozen`、`no action labels`。
+
+### 5.5 03 · ADAPT
+
+- kicker：`03 · ADAPT`
+- H2：`How does the reference reach the robot's action?`
+- 正文：`The latent action is contextualized with the current observation and instruction, producing a subgoal that guides the action head.`
+- 视觉：重画 deck 第 4 页的架构图（HTML + 内联 SVG 箭头）：
+  - 左上：当前观测图（`image11.png`）+ 指令气泡 `"Put the objects into the drawer."`
+  - `Observation + Instruction` → `VLM Encoder` → `z_b`
+  - `z_r` → `Contextualize` → `z_d` → subgoal 热力图（`image18.png`，下方标注 `DINO nearest-neighbor visualization`）
+  - `Subgoal` + `z_b` → `Action Head (conditional flow matching)` → `A_t`（Robot Action）
+- 小标签：`clear information path`。
+
+### 5.6 04 · FOLLOW
+
+- kicker：`04 · FOLLOW`
+- H2：`LAC follows the human reference.`
+- 正文：`Same instruction, two different references. LAC follows the demonstrated object; Zero-WAM follows the wrong one.`
+- 视觉：2 行 × 3 列对比表。
+  - 列：`Human ref` / `LAC` / `Zero-WAM`
+  - 行 A：`Move the orange tube into the corresponding slot of the blue tube.` 视频：`media5` / `media3` / `media4`
+  - 行 B：`Move the blue tube into the corresponding slot of the orange tube.` 视频：`media6` / `media2` / `media1`
+  - LAC 单元覆盖绿色 `Succeeds in following`；Zero-WAM 单元覆盖红色 `Fails to grasp the correct tube`。
+- 小字：`Robot videos speed up by 2×.`
+
+### 5.7 05 · RESULTS
+
+- kicker：`05 · RESULTS`
+- H2：`LAC generally performs better than Zero-WAM.`
+- 正文：`Each card shows one rollout per method. The badge is the average score improvement over 40 rollouts per task.`
+- 视觉：四张任务卡，每张内为 `LAC | Zero-WAM` 并排视频 + 该 rollout 的分数/耗时 + 平均提升角标：
+
+| 任务 | LAC | Zero-WAM | 角标 | 视频 |
+|---|---|---|---|---|
+| Tray arrangement | 1.0 · 33.4s | 1.0 · 64.4s | +17.5% | `media8` / `media12` |
+| Drawer storage | 1.0 · 44.0s | 0.0 · 59.6s | +43.4% | `media9` / `media7` |
+| Tower building | 0.875 · 88.0s | 0.625 · 176.0s | +43.8% | `media11` / `media13` |
+| Tube transfer | 1.0 · 25.7s | 1.0 · 50.7s | +27.5% | `media10` / `media14` |
+
+- 小字：`Robot videos speed up by 2×. Shown clips are representative rollouts, not the success rate.`
+
+> 数字以 1127 版为准。按 deck 原文标注：卡片是单条 rollout 的 Score/Time，角标是 40 rollouts 的平均提升；页面不额外推断 Score/Time 的内部定义。
+
+### 5.8 结尾
+
+- 大字：`One video. No action labels. No fine-tuning.`
+- `Paper` / `Code` 链接（未提供则隐藏）
+- 页脚：`LAC · Contextualizing Latent Actions for In-Context Robot Manipulation`
+
+## 6. 视觉系统
+
+- 背景 `#FBFAF8`，卡片/媒体底 `#FFFFFF`，正文墨色 `#0F172A`，次要文字 `#64748B`，分隔线 `#E7E5E4`。
+- 强调色：reference 橙 `#B45309`，robot/current 蓝 `#1D4ED8`，subgoal/success 绿 `#047857`，failure 红 `#B91C1C`。
+- 字体：`Inter, "Helvetica Neue", Arial, "Noto Sans SC", system-ui, sans-serif`；不加载外部字体，避免国内网络和隐私问题。
+- 版式：最大宽度 1180px，12 列网格；section 上下留白 96–140px；H2 使用 `clamp(30px, 4vw, 48px)`；正文 17–19px，行高 1.65。
+- 媒体：16:9 或 4:3 圆角 14px，1px 边框，轻阴影；视频上方不加播放器 chrome，只保留 hover 时的播放/暂停按钮。
+- 节奏：每个 section 一个编号 + 一条 hairline；右侧进度轨用 5 个点，当前点拉长。
+
+## 7. 交互与性能
+
+- 视频统一 `muted playsinline loop preload="none"` + `poster`，用 IntersectionObserver 在 ≥50% 可见时 `play()`，离开时 `pause()`；`prefers-reduced-motion: reduce` 时不自动播放，显示播放按钮。
+- 首屏只加载 hero 的 poster；hero 视频在 `load` 后延迟请求。
+- 所有视频转码为 720p H.264（CRF 27–28，`-movflags +faststart`，去掉音轨）。预算：单段 ≤ 3.5MB、全站视频 ≤ 25MB；不裁剪长片段，超预算时先升 CRF 再考虑降分辨率。
+- 页面首屏（HTML + CSS + JS + hero poster）控制在 300KB 以内；hero 视频在 `load` 之后才请求。
+- 滚动 reveal 用 IO + CSS transform/opacity，时长 300ms，不做视差。
+- 进度轨点击可跳转到对应 section；当前 section 用 `aria-current` 标记。
+- 键盘可访问：视频有可聚焦的播放/暂停按钮，链接有可见 focus ring；对比度达到 WCAG AA。
+- 不引入 JS 框架、构建工具或第三方 CDN；`main.js` 预计 < 150 行。
+
+## 8. 素材管线
+
+`scripts/build_assets.py`（提交进仓库）负责从 PPT 抽取素材，保证可复现：
+
+1. 解压 pptx 到临时目录，读取 `ppt/media/`。
+2. 按 slide XML 中的位置把 14 段视频映射到语义文件名（`media13` 在 XML 里缺 `r:link`，按位置和 poster `image32.png` 认定）：
+   - `follow_a_human.mp4` ← media5
+   - `follow_a_lac.mp4` ← media3
+   - `follow_a_zero.mp4` ← media4
+   - `follow_b_human.mp4` ← media6
+   - `follow_b_lac.mp4` ← media2
+   - `follow_b_zero.mp4` ← media1
+   - `tray_lac.mp4` ← media8；`tray_zero.mp4` ← media12
+   - `drawer_lac.mp4` ← media9；`drawer_zero.mp4` ← media7
+   - `tower_lac.mp4` ← media11；`tower_zero.mp4` ← media13
+   - `tube_lac.mp4` ← media10；`tube_zero.mp4` ← media14
+3. 用 `imageio_ffmpeg` 的 ffmpeg 转码：`-vf scale=-2:720 -c:v libx264 -crf 27 -preset slow -an -movflags +faststart`。
+4. poster 优先复用 PPT 自带的首帧（`image20–image33.png`），缺图时再从视频第 1 秒抽帧；统一转成 1280×720 JPEG（质量 82）。
+5. 抽取静态素材：`image1–10.jpg` → `assets/img/ref_frame_01..10.jpg`；`image11.png` → `observation.png`；`image12/13/14/18.png` → `heatmap_*.png`；`image9/7.jpg` → `extract_start/end.jpg`。
+6. 输出 `assets/manifest.json`，记录源文件、目标文件、尺寸和字节数，便于检查体积预算。
+7. 源 pptx 不提交仓库（74MB），脚本接受 `--pptx` 参数指向本地路径。
+
+## 9. 文件结构
+
+```
+lac-demo/
+├── index.html
+├── assets/
+│   ├── css/style.css
+│   ├── js/main.js
+│   ├── img/*.jpg|png|webp
+│   ├── video/*.mp4
+│   └── manifest.json
+├── scripts/build_assets.py
+├── docs/superpowers/specs/2026-12-02-lac-demo-site-design.md
+├── README.md
+└── .nojekyll
+```
+
+## 10. 部署
+
+**当前决定：先放在本地。** 不创建远程仓库、不部署 Pages、不公开任何素材。本地预览：`python -m http.server 8000`。
+
+**解除匿名后的发布流程（备用）**
+
+- 在 `cxh-cxh` 账号下创建公开仓库 `lac-demo`，默认分支 `main`。
+- GitHub Pages 设置为 `main` 分支根目录；`.nojekyll` 避免下划线目录被忽略。
+- 推送后用 `gh api` 确认 Pages 构建成功，访问 `https://cxh-cxh.github.io/lac-demo/` 做一次桌面和移动视口检查。
+- 发布前重新确认：论文已解除匿名、视频与真人画面已获公开许可。
+
+## 11. 留给构建者的决定
+
+- 具体断点（建议 1024 / 768 / 560）和 12 列如何折叠。
+- reveal 的具体缓动和延迟；进度轨在移动端是否隐藏（建议隐藏）。
+- 视频 poster 取第 1 秒还是中间帧，以画面信息量为准。
+- 四张结果卡在桌面是 2×2 还是单列横向滚动（建议 2×2）。
+- 是否把静态帧转成 WebP（建议是，带 jpg 回退不必要，现代浏览器都支持）。
+
+## 12. 已确认 / 待补
+
+**已确认**
+
+- 先放本地，不公开部署（§10）。
+- 所有数字以 1127 版为准。
+- 发布前再单独确认匿名状态和视频公开许可。
+
+**待补（不影响本地开发）**
+
+- Paper 链接（arXiv / OpenReview / PDF）。
+- Code 链接（GitHub repo）。
+- 是否要在 hero 放作者/机构（PPT 里没有）。
+- 发布时的仓库名（默认 `lac-demo`）。
