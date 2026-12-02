@@ -1,9 +1,15 @@
+import os
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 
 from scripts.build_assets import IMAGE_MAP, POSTER_MAP, VIDEO_MAP
+
+DECK = Path(os.environ.get(
+    "LAC_DECK",
+    r"C:\Users\cxh17\Documents\Default Project\LAC_demo\LAC_demo_slides_1127.pptx",
+))
 
 
 class TestMapping(unittest.TestCase):
@@ -25,14 +31,14 @@ class TestMapping(unittest.TestCase):
         self.assertEqual(CRF_OVERRIDES["tower_lac"], 28)
 
 
+@unittest.skipUnless(DECK.exists(), "source deck not found; set LAC_DECK to a local .pptx")
 class TestTranscode(unittest.TestCase):
     def test_two_second_clip_is_small_and_readable(self):
         from scripts.build_assets import probe_duration, transcode
 
-        pptx = Path(r"C:\Users\cxh17\Documents\Default Project\LAC_demo\LAC_demo_slides_1127.pptx")
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
-            with zipfile.ZipFile(pptx) as z:
+            with zipfile.ZipFile(DECK) as z:
                 src = td / "media3.mp4"
                 src.write_bytes(z.read("ppt/media/media3.mp4"))
             dst = transcode(src, td / "out.mp4", duration=2)

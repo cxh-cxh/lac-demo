@@ -22,8 +22,8 @@ def main() -> int:
     on_disk = asset_paths()
 
     referenced = set()
-    for node in soup.select("[src], [href]"):
-        value = node.get("src") or node.get("href") or ""
+    for node in soup.select("[src], [href], [data-poster]"):
+        value = node.get("src") or node.get("href") or node.get("data-poster") or ""
         if not value.startswith("assets/"):
             continue
         referenced.add(value)
@@ -39,13 +39,19 @@ def main() -> int:
             problems.append(f"{section}: expected {expected} videos, found {found}")
 
     for video in videos:
-        for attr in ("poster", "preload", "muted", "playsinline"):
+        for attr in ("preload", "muted", "playsinline"):
             if not video.has_attr(attr):
                 problems.append(f"video {video.get('data-slot')}: missing {attr}")
+        if not (video.get("poster") or video.get("data-poster")):
+            problems.append(f"video {video.get('data-slot')}: missing poster")
         if video.get("preload") != "none":
             problems.append(f"video {video.get('data-slot')}: preload is {video.get('preload')!r}")
         if not video.parent.select_one("button.video-toggle"):
             problems.append(f"video {video.get('data-slot')}: no .video-toggle in its frame")
+
+    for img in soup.select("img"):
+        if img.get("loading") != "lazy":
+            problems.append(f"image {img.get('src')}: not lazy-loaded")
 
     clips = sorted((ROOT / "assets" / "video").glob("*.mp4"))
     clip_names = {p.relative_to(ROOT).as_posix() for p in clips}

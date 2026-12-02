@@ -7,10 +7,11 @@ The page is plain HTML, CSS, and JavaScript. It has no backend, no framework, no
 ## Preview locally
 
 ```bash
+pip install -r requirements-dev.txt
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000/>.
+Then open <http://localhost:8000/>. The page itself has no Python dependency; the packages are only for the asset build and the checks.
 
 ## Rebuild the media
 
@@ -39,14 +40,21 @@ python -m unittest discover -s tests -v   # markup and asset-pipeline tests
 python scripts/check_site.py              # missing assets, video attributes, size budget
 ```
 
-`check_site.py` exits non-zero if a local `assets/` reference is missing, a video lacks its poster/`preload="none"`/`muted`/`playsinline`/toggle, a clip is unreferenced, or the media budget is exceeded.
+`check_site.py` exits non-zero if a local `assets/` reference is missing, a video lacks its poster (`poster` or the deferred `data-poster`)/`preload="none"`/`muted`/`playsinline`/toggle, an image is not lazy-loaded, a clip is unreferenced, or the media budget is exceeded.
+
+The transcode test needs the source deck. It reads `LAC_DECK` (defaulting to the author's local path) and skips when the file is absent:
+
+```bash
+LAC_DECK=/path/to/LAC_demo_slides_1127.pptx python -m unittest discover -s tests -v
+```
 
 ## Budget
 
 - 14 clips, currently 21.2 MB total, largest 3.41 MB.
 - Limits enforced by `check_site.py`: 25 MB total, 3.5 MB per clip.
 - First screen (HTML + CSS + JS + hero poster): about 103 KB before video.
-- Every video is `preload="none"` with a poster and plays only while in view.
+- Every video is `preload="none"` and plays only while in view; its poster is attached only once the clip comes within 800px of the viewport.
+- Below-fold images are `loading="lazy"`, so the first screen stays close to the hero poster.
 
 ## Publishing
 

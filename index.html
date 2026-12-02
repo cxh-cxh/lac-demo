@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LAC · Contextualizing Latent Actions for In-Context Robot Manipulation</title>
 <meta name="description" content="LAC turns a single human demonstration video into an in-context policy for robot manipulation — no action labels, no fine-tuning.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -26,7 +27,11 @@
       <p class="eyebrow">Robot in-context learning</p>
       <h1>Contextualizing Latent Actions for In-Context Robot Manipulation</h1>
       <p class="lede">One human video is enough. LAC selects the matching stage, extracts its latent action, and adapts it to the robot's current scene — no action labels, no fine-tuning.</p>
-      <div class="hero-media" data-slot="hero">
+      <div class="hero-actions">
+        <a class="btn nav-link" data-link="paper" hidden>Paper</a>
+        <a class="btn nav-link" data-link="code" hidden>Code</a>
+      </div>
+      <div class="hero-media">
         <video data-slot="hero" data-autoplay poster="assets/img/poster_tube_lac.jpg" muted playsinline loop preload="none" aria-label="A LAC robot arm moving a tube during a real-robot rollout.">
           <source src="assets/video/tube_lac.mp4" type="video/mp4">
         </video>
@@ -74,16 +79,16 @@
         <figure class="panel timeline-panel">
           <figcaption class="panel-label">Human reference</figcaption>
           <div class="timeline">
-            <img class="ref-frame" src="assets/img/ref_frame_01.jpg" alt="Human demonstration frame 1" width="640" height="480">
-            <img class="ref-frame" src="assets/img/ref_frame_02.jpg" alt="Human demonstration frame 2" width="640" height="480">
-            <img class="ref-frame" src="assets/img/ref_frame_03.jpg" alt="Human demonstration frame 3" width="640" height="480">
-            <img class="ref-frame" src="assets/img/ref_frame_04.jpg" alt="Human demonstration frame 4" width="640" height="480">
-            <img class="ref-frame" src="assets/img/ref_frame_05.jpg" alt="Human demonstration frame 5" width="640" height="480">
-            <img class="ref-frame" src="assets/img/ref_frame_06.jpg" alt="Human demonstration frame 6" width="640" height="480">
-            <img class="ref-frame" src="assets/img/ref_frame_07.jpg" alt="Human demonstration frame 7" width="640" height="480">
-            <img class="ref-frame" src="assets/img/ref_frame_08.jpg" alt="Human demonstration frame 8" width="640" height="480">
-            <img class="ref-frame" src="assets/img/ref_frame_09.jpg" alt="Human demonstration frame 9" width="640" height="480">
-            <img class="ref-frame" src="assets/img/ref_frame_10.jpg" alt="Human demonstration frame 10" width="640" height="480">
+            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_01.jpg" alt="Human demonstration frame 1" width="640" height="480">
+            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_02.jpg" alt="Human demonstration frame 2" width="640" height="480">
+            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_03.jpg" alt="Human demonstration frame 3" width="640" height="480">
+            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_04.jpg" alt="Human demonstration frame 4" width="640" height="480">
+            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_05.jpg" alt="Human demonstration frame 5" width="640" height="480">
+            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_06.jpg" alt="Human demonstration frame 6" width="640" height="480">
+            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_07.jpg" alt="Human demonstration frame 7" width="640" height="480">
+            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_08.jpg" alt="Human demonstration frame 8" width="640" height="480">
+            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_09.jpg" alt="Human demonstration frame 9" width="640" height="480">
+            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_10.jpg" alt="Human demonstration frame 10" width="640" height="480">
             <div class="bracket" data-start="12" data-end="38">
               <span class="bracket-tag">ŝ – ê</span>
             </div>
@@ -94,8 +99,8 @@
         <figure class="panel">
           <figcaption class="panel-label">Current observation</figcaption>
           <div class="obs-stack">
-            <img src="assets/img/observation.png" alt="Current robot observation from the wrist camera." width="640" height="480">
-            <img src="assets/img/attention_current.png" alt="DINO attention heatmap over the current observation." width="640" height="480">
+            <img loading="lazy" src="assets/img/observation.png" alt="Current robot observation of the workspace." width="640" height="480">
+            <img loading="lazy" src="assets/img/attention_current.png" alt="DINO attention heatmap over the current observation." width="640" height="480">
           </div>
           <p class="panel-caption">DINO attention over the current frame.</p>
         </figure>
@@ -122,11 +127,11 @@
       <div class="extract-flow">
         <div class="endpoint-stack">
           <figure class="endpoint">
-            <img src="assets/img/ref_frame_02.jpg" alt="Start state of the selected reference interval." width="640" height="480">
+            <img loading="lazy" src="assets/img/ref_frame_02.jpg" alt="Start state of the selected reference interval." width="640" height="480">
             <figcaption>start ŝ</figcaption>
           </figure>
           <figure class="endpoint">
-            <img src="assets/img/ref_frame_04.jpg" alt="End state of the selected reference interval." width="640" height="480">
+            <img loading="lazy" src="assets/img/ref_frame_04.jpg" alt="End state of the selected reference interval." width="640" height="480">
             <figcaption>end ê</figcaption>
           </figure>
         </div>
@@ -135,11 +140,11 @@
 
         <div class="attention-stack">
           <figure class="endpoint">
-            <img src="assets/img/attention_start.png" alt="DINO attention over the start state." width="640" height="480">
+            <img loading="lazy" src="assets/img/attention_start.png" alt="DINO attention over the start state." width="640" height="480">
             <figcaption>ŝ attention</figcaption>
           </figure>
           <figure class="endpoint">
-            <img src="assets/img/attention_end.png" alt="DINO attention over the end state." width="640" height="480">
+            <img loading="lazy" src="assets/img/attention_end.png" alt="DINO attention over the end state." width="640" height="480">
             <figcaption>ê attention</figcaption>
           </figure>
         </div>
@@ -174,7 +179,7 @@
           <section class="arch-branch">
             <p class="arch-branch-label">Observation + Instruction</p>
             <figure class="arch-obs">
-              <img src="assets/img/observation.png" alt="Current observation of the robot's workspace." width="640" height="480">
+              <img loading="lazy" src="assets/img/observation.png" alt="Current observation of the robot's workspace." width="640" height="480">
               <figcaption class="arch-bubble">"Put the objects into the drawer."</figcaption>
             </figure>
             <span class="arch-down" aria-hidden="true"></span>
@@ -192,7 +197,7 @@
             <div class="arch-capsule">z_d</div>
             <span class="arch-down" aria-hidden="true"></span>
             <figure class="arch-subgoal">
-              <img src="assets/img/subgoal.png" alt="Predicted subgoal shown as a DINO nearest-neighbor visualization." width="640" height="480">
+              <img loading="lazy" src="assets/img/subgoal.png" alt="Predicted subgoal shown as a DINO nearest-neighbor visualization." width="640" height="480">
               <figcaption>
                 <span class="arch-node-name">Subgoal</span>
                 <span class="arch-node-note">DINO nearest-neighbor visualization</span>
@@ -221,7 +226,7 @@
     <div class="wrap">
       <p class="kicker">04 · FOLLOW</p>
       <h2 class="h2">LAC follows the human reference.</h2>
-      <p class="lede">Same instruction, two different references. LAC follows the demonstrated object; Zero-WAM follows the wrong one.</p>
+      <p class="lede">Two instructions, two human references. LAC follows the demonstrated object; Zero-WAM follows the wrong one.</p>
 
       <div class="follow-grid">
         <div class="follow-head">
@@ -235,7 +240,7 @@
           <div class="follow-cells">
             <figure class="compare-cell" data-kind="human">
               <div class="video-frame">
-                <video data-slot="a-human" data-autoplay poster="assets/img/poster_follow_a_human.jpg" muted playsinline loop preload="none" aria-label="Human demonstration for instruction A.">
+                <video data-slot="a-human" data-autoplay data-poster="assets/img/poster_follow_a_human.jpg" muted playsinline loop preload="none" aria-label="Human demonstration for instruction A.">
                   <source src="assets/video/follow_a_human.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause human reference video A">
@@ -248,7 +253,7 @@
 
             <figure class="compare-cell" data-kind="robot">
               <div class="video-frame">
-                <video data-slot="a-lac" data-autoplay poster="assets/img/poster_follow_a_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout for instruction A.">
+                <video data-slot="a-lac" data-autoplay data-poster="assets/img/poster_follow_a_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout for instruction A.">
                   <source src="assets/video/follow_a_lac.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause LAC video A">
@@ -262,7 +267,7 @@
 
             <figure class="compare-cell" data-kind="robot">
               <div class="video-frame">
-                <video data-slot="a-zero" data-autoplay poster="assets/img/poster_follow_a_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout for instruction A.">
+                <video data-slot="a-zero" data-autoplay data-poster="assets/img/poster_follow_a_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout for instruction A.">
                   <source src="assets/video/follow_a_zero.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause Zero-WAM video A">
@@ -281,7 +286,7 @@
           <div class="follow-cells">
             <figure class="compare-cell" data-kind="human">
               <div class="video-frame">
-                <video data-slot="b-human" data-autoplay poster="assets/img/poster_follow_b_human.jpg" muted playsinline loop preload="none" aria-label="Human demonstration for instruction B.">
+                <video data-slot="b-human" data-autoplay data-poster="assets/img/poster_follow_b_human.jpg" muted playsinline loop preload="none" aria-label="Human demonstration for instruction B.">
                   <source src="assets/video/follow_b_human.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause human reference video B">
@@ -294,7 +299,7 @@
 
             <figure class="compare-cell" data-kind="robot">
               <div class="video-frame">
-                <video data-slot="b-lac" data-autoplay poster="assets/img/poster_follow_b_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout for instruction B.">
+                <video data-slot="b-lac" data-autoplay data-poster="assets/img/poster_follow_b_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout for instruction B.">
                   <source src="assets/video/follow_b_lac.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause LAC video B">
@@ -308,14 +313,14 @@
 
             <figure class="compare-cell" data-kind="robot">
               <div class="video-frame">
-                <video data-slot="b-zero" data-autoplay poster="assets/img/poster_follow_b_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout for instruction B.">
+                <video data-slot="b-zero" data-autoplay data-poster="assets/img/poster_follow_b_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout for instruction B.">
                   <source src="assets/video/follow_b_zero.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause Zero-WAM video B">
                   <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
                   <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
                 </button>
-                <span class="overlay overlay--fail">Grasps the wrong tube</span>
+                <span class="overlay overlay--fail">Tries to grasp the wrong tube</span>
               </div>
               <figcaption>Zero-WAM</figcaption>
             </figure>
@@ -342,7 +347,7 @@
           <div class="task-videos">
             <figure class="video-card">
               <div class="video-frame">
-                <video data-slot="tray-lac" data-autoplay poster="assets/img/poster_tray_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tray arrangement.">
+                <video data-slot="tray-lac" data-autoplay data-poster="assets/img/poster_tray_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tray arrangement.">
                   <source src="assets/video/tray_lac.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause LAC tray video">
@@ -354,7 +359,7 @@
             </figure>
             <figure class="video-card">
               <div class="video-frame">
-                <video data-slot="tray-zero" data-autoplay poster="assets/img/poster_tray_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tray arrangement.">
+                <video data-slot="tray-zero" data-autoplay data-poster="assets/img/poster_tray_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tray arrangement.">
                   <source src="assets/video/tray_zero.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause Zero-WAM tray video">
@@ -375,7 +380,7 @@
           <div class="task-videos">
             <figure class="video-card">
               <div class="video-frame">
-                <video data-slot="drawer-lac" data-autoplay poster="assets/img/poster_drawer_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on drawer storage.">
+                <video data-slot="drawer-lac" data-autoplay data-poster="assets/img/poster_drawer_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on drawer storage.">
                   <source src="assets/video/drawer_lac.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause LAC drawer video">
@@ -387,7 +392,7 @@
             </figure>
             <figure class="video-card">
               <div class="video-frame">
-                <video data-slot="drawer-zero" data-autoplay poster="assets/img/poster_drawer_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on drawer storage.">
+                <video data-slot="drawer-zero" data-autoplay data-poster="assets/img/poster_drawer_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on drawer storage.">
                   <source src="assets/video/drawer_zero.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause Zero-WAM drawer video">
@@ -408,7 +413,7 @@
           <div class="task-videos">
             <figure class="video-card">
               <div class="video-frame">
-                <video data-slot="tower-lac" data-autoplay poster="assets/img/poster_tower_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tower building.">
+                <video data-slot="tower-lac" data-autoplay data-poster="assets/img/poster_tower_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tower building.">
                   <source src="assets/video/tower_lac.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause LAC tower video">
@@ -420,7 +425,7 @@
             </figure>
             <figure class="video-card">
               <div class="video-frame">
-                <video data-slot="tower-zero" data-autoplay poster="assets/img/poster_tower_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tower building.">
+                <video data-slot="tower-zero" data-autoplay data-poster="assets/img/poster_tower_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tower building.">
                   <source src="assets/video/tower_zero.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause Zero-WAM tower video">
@@ -441,7 +446,7 @@
           <div class="task-videos">
             <figure class="video-card">
               <div class="video-frame">
-                <video data-slot="tube-lac" data-autoplay poster="assets/img/poster_tube_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tube transfer.">
+                <video data-slot="tube-lac" data-autoplay data-poster="assets/img/poster_tube_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tube transfer.">
                   <source src="assets/video/tube_lac.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause LAC tube video">
@@ -453,7 +458,7 @@
             </figure>
             <figure class="video-card">
               <div class="video-frame">
-                <video data-slot="tube-zero" data-autoplay poster="assets/img/poster_tube_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tube transfer.">
+                <video data-slot="tube-zero" data-autoplay data-poster="assets/img/poster_tube_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tube transfer.">
                   <source src="assets/video/tube_zero.mp4" type="video/mp4">
                 </video>
                 <button class="video-toggle" type="button" aria-label="Pause Zero-WAM tube video">
@@ -487,11 +492,11 @@
 </main>
 
 <nav id="progress-rail" aria-label="Sections">
-  <a href="#select" data-label="Select">01</a>
-  <a href="#extract" data-label="Extract">02</a>
-  <a href="#adapt" data-label="Adapt">03</a>
-  <a href="#follow" data-label="Follow">04</a>
-  <a href="#results" data-label="Results">05</a>
+  <a href="#select" data-label="Select" aria-label="Select">01</a>
+  <a href="#extract" data-label="Extract" aria-label="Extract">02</a>
+  <a href="#adapt" data-label="Adapt" aria-label="Adapt">03</a>
+  <a href="#follow" data-label="Follow" aria-label="Follow">04</a>
+  <a href="#results" data-label="Results" aria-label="Results">05</a>
 </nav>
 <script src="assets/js/main.js" defer></script>
 </body>

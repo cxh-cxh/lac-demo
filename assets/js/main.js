@@ -35,13 +35,31 @@ function setupVideos() {
   videos.forEach(function (video) {
     var frame = video.parentElement;
     var button = frame.querySelector(".video-toggle");
+
+    var poster = video.getAttribute("data-poster");
+    if (poster && !video.getAttribute("poster")) {
+      if ("IntersectionObserver" in window) {
+        var posterObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            video.setAttribute("poster", poster);
+            posterObserver.unobserve(video);
+          });
+        }, { rootMargin: "800px 0px" });
+        posterObserver.observe(video);
+      } else {
+        video.setAttribute("poster", poster);
+      }
+    }
+
     if (!button) return;
 
     var pauseLabel = button.getAttribute("aria-label") || "Pause video";
+    var playLabel = pauseLabel.replace(/^Pause/, "Play");
 
     function sync() {
       button.classList.toggle("is-playing", !video.paused);
-      button.setAttribute("aria-label", video.paused ? "Play video" : pauseLabel);
+      button.setAttribute("aria-label", video.paused ? playLabel : pauseLabel);
     }
 
     button.addEventListener("click", function () {
@@ -100,10 +118,15 @@ function setupRail() {
   var current = null;
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      if (current) current.removeAttribute("aria-current");
-      current = links[entry.target.id] || null;
-      if (current) current.setAttribute("aria-current", "true");
+      var link = links[entry.target.id] || null;
+      if (entry.isIntersecting) {
+        if (current) current.removeAttribute("aria-current");
+        current = link;
+        if (current) current.setAttribute("aria-current", "true");
+      } else if (link && link === current) {
+        link.removeAttribute("aria-current");
+        current = null;
+      }
     });
   }, { threshold: 0, rootMargin: "-20% 0px -55% 0px" });
 
