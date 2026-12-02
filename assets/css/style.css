@@ -713,3 +713,99 @@ a{color:inherit}
   .wrap{padding-inline:16px}
   .lede{font-size:16px}
 }
+
+/* ---------- progress rail ---------- */
+
+#progress-rail{
+  position:fixed;
+  right:22px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  z-index:40;
+}
+#progress-rail a{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:var(--card);
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-decoration:none;
+  transition:background .2s, color .2s, border-color .2s;
+}
+#progress-rail a:hover{border-color:var(--ink);color:var(--ink)}
+#progress-rail a[aria-current="true"]{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:#fff;
+}
+#progress-rail a::before{
+  content:attr(data-label);
+  position:absolute;
+  right:44px;
+  top:50%;
+  transform:translateY(-50%);
+  padding:4px 9px;
+  border-radius:6px;
+  background:var(--ink);
+  color:#fff;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.02em;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .15s;
+}
+#progress-rail a:hover::before,
+#progress-rail a:focus-visible::before{opacity:1}
+
+/* ---------- closing ---------- */
+
+.closing-line{
+  margin:0 0 30px;
+  max-width:20ch;
+  font-size:clamp(32px,4.6vw,58px);
+  line-height:1.08;
+  letter-spacing:-.03em;
+  font-weight:700;
+}
+.closing-actions{display:flex;gap:10px;flex-wrap:wrap}
+.site-footer{
+  margin-top:clamp(48px,6vw,80px);
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ---------- reveal + reduced motion ---------- */
+
+.section,
+.hero{scroll-margin-top:76px}
+
+.reveal{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .45s ease, transform .45s ease;
+}
+.reveal.is-visible{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .bracket{transition:none}
+}
+
+@media (max-width:1024px){
+  #progress-rail{display:none}
+}

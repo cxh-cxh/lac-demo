@@ -83,3 +83,17 @@ class TestVideos(unittest.TestCase):
     def test_every_video_has_a_toggle(self):
         for v in soup.select("video"):
             self.assertIsNotNone(v.parent.select_one("button.video-toggle"))
+
+
+class TestRailAndClosing(unittest.TestCase):
+    def test_rail_links(self):
+        hrefs = [a["href"] for a in soup.select("#progress-rail a")]
+        self.assertEqual(hrefs, ["#select", "#extract", "#adapt", "#follow", "#results"])
+
+    def test_closing_copy(self):
+        text = soup.select_one("#closing").get_text(" ", strip=True)
+        self.assertIn("One video. No action labels. No fine-tuning.", text)
+
+    def test_reduced_motion_css(self):
+        css = (ROOT / "assets/css/style.css").read_text(encoding="utf8")
+        self.assertIn("prefers-reduced-motion", css)

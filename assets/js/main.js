@@ -85,8 +85,56 @@ function setupVideos() {
 window.setupLocator = setupLocator;
 window.setupVideos = setupVideos;
 
+function setupRail() {
+  var links = {};
+  Array.prototype.forEach.call(document.querySelectorAll("#progress-rail a"), function (link) {
+    links[link.getAttribute("href").slice(1)] = link;
+  });
+
+  var sections = Object.keys(links)
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+
+  if (!sections.length || !("IntersectionObserver" in window)) return;
+
+  var current = null;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      if (current) current.removeAttribute("aria-current");
+      current = links[entry.target.id] || null;
+      if (current) current.setAttribute("aria-current", "true");
+    });
+  }, { threshold: 0, rootMargin: "-20% 0px -55% 0px" });
+
+  sections.forEach(function (section) { observer.observe(section); });
+}
+
+function setupReveal() {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) return;
+
+  var wraps = Array.prototype.slice.call(document.querySelectorAll(".section > .wrap"));
+  wraps.forEach(function (wrap) { wrap.classList.add("reveal"); });
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08 });
+
+  wraps.forEach(function (wrap) { observer.observe(wrap); });
+}
+
+window.setupRail = setupRail;
+window.setupReveal = setupReveal;
+
 document.addEventListener("DOMContentLoaded", function () {
   var select = document.getElementById("select");
   if (select) setupLocator(select);
   setupVideos();
+  setupRail();
+  setupReveal();
 });
