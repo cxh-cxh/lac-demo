@@ -3,7 +3,6 @@
 function setupLocator(root) {
   var bracket = root.querySelector(".bracket");
   if (!bracket) return;
-  var timeline = bracket.parentElement;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var states = [
     { start: 12, end: 38 },
@@ -29,9 +28,65 @@ function setupLocator(root) {
   }, 5000);
 }
 
+function setupVideos() {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var videos = Array.prototype.slice.call(document.querySelectorAll("video[data-autoplay]"));
+
+  videos.forEach(function (video) {
+    var frame = video.parentElement;
+    var button = frame.querySelector(".video-toggle");
+    if (!button) return;
+
+    var pauseLabel = button.getAttribute("aria-label") || "Pause video";
+
+    function sync() {
+      button.classList.toggle("is-playing", !video.paused);
+      button.setAttribute("aria-label", video.paused ? "Play video" : pauseLabel);
+    }
+
+    button.addEventListener("click", function () {
+      if (video.paused) {
+        video.play().catch(function () {});
+      } else {
+        video.pause();
+      }
+    });
+
+    video.addEventListener("play", sync);
+    video.addEventListener("pause", sync);
+
+    if (!reduced && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            video.play().catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.35 }).observe(video);
+    }
+
+    sync();
+  });
+
+  if (!reduced) {
+    window.addEventListener("load", function () {
+      videos.forEach(function (video) {
+        var rect = video.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          video.play().catch(function () {});
+        }
+      });
+    });
+  }
+}
+
 window.setupLocator = setupLocator;
+window.setupVideos = setupVideos;
 
 document.addEventListener("DOMContentLoaded", function () {
   var select = document.getElementById("select");
   if (select) setupLocator(select);
+  setupVideos();
 });

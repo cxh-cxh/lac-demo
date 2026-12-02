@@ -27,7 +27,13 @@
       <h1>Contextualizing Latent Actions for In-Context Robot Manipulation</h1>
       <p class="lede">One human video is enough. LAC selects the matching stage, extracts its latent action, and adapts it to the robot's current scene — no action labels, no fine-tuning.</p>
       <div class="hero-media" data-slot="hero">
-        <img src="assets/img/poster_tube_lac.jpg" alt="A robot arm moving a tube during a real-robot rollout." width="1280" height="720">
+        <video data-slot="hero" data-autoplay poster="assets/img/poster_tube_lac.jpg" muted playsinline loop preload="none" aria-label="A LAC robot arm moving a tube during a real-robot rollout.">
+          <source src="assets/video/tube_lac.mp4" type="video/mp4">
+        </video>
+        <button class="video-toggle" type="button" aria-label="Pause hero video">
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+        </button>
         <span class="hero-media-tag">Real robot · Tube transfer</span>
       </div>
     </div>
@@ -212,11 +218,257 @@
   </section>
 
   <section id="follow" class="section">
-    <div class="wrap"></div>
+    <div class="wrap">
+      <p class="kicker">04 · FOLLOW</p>
+      <h2 class="h2">LAC follows the human reference.</h2>
+      <p class="lede">Same instruction, two different references. LAC follows the demonstrated object; Zero-WAM follows the wrong one.</p>
+
+      <div class="follow-grid">
+        <div class="follow-head">
+          <span>Human ref</span>
+          <span class="method method--lac">LAC</span>
+          <span class="method method--zero">Zero-WAM</span>
+        </div>
+
+        <div class="follow-row">
+          <p class="follow-instruction"><span>A</span> Move the orange tube into the corresponding slot of the blue tube in the upper rack.</p>
+          <div class="follow-cells">
+            <figure class="compare-cell" data-kind="human">
+              <div class="video-frame">
+                <video data-slot="a-human" data-autoplay poster="assets/img/poster_follow_a_human.jpg" muted playsinline loop preload="none" aria-label="Human demonstration for instruction A.">
+                  <source src="assets/video/follow_a_human.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause human reference video A">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+              </div>
+              <figcaption>Human ref</figcaption>
+            </figure>
+
+            <figure class="compare-cell" data-kind="robot">
+              <div class="video-frame">
+                <video data-slot="a-lac" data-autoplay poster="assets/img/poster_follow_a_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout for instruction A.">
+                  <source src="assets/video/follow_a_lac.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause LAC video A">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+                <span class="overlay overlay--ok">Succeeds in following</span>
+              </div>
+              <figcaption>LAC</figcaption>
+            </figure>
+
+            <figure class="compare-cell" data-kind="robot">
+              <div class="video-frame">
+                <video data-slot="a-zero" data-autoplay poster="assets/img/poster_follow_a_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout for instruction A.">
+                  <source src="assets/video/follow_a_zero.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause Zero-WAM video A">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+                <span class="overlay overlay--fail">Fails to grasp the correct tube</span>
+              </div>
+              <figcaption>Zero-WAM</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="follow-row">
+          <p class="follow-instruction"><span>B</span> Move the blue tube into the corresponding slot of the orange tube in the upper rack.</p>
+          <div class="follow-cells">
+            <figure class="compare-cell" data-kind="human">
+              <div class="video-frame">
+                <video data-slot="b-human" data-autoplay poster="assets/img/poster_follow_b_human.jpg" muted playsinline loop preload="none" aria-label="Human demonstration for instruction B.">
+                  <source src="assets/video/follow_b_human.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause human reference video B">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+              </div>
+              <figcaption>Human ref</figcaption>
+            </figure>
+
+            <figure class="compare-cell" data-kind="robot">
+              <div class="video-frame">
+                <video data-slot="b-lac" data-autoplay poster="assets/img/poster_follow_b_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout for instruction B.">
+                  <source src="assets/video/follow_b_lac.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause LAC video B">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+                <span class="overlay overlay--ok">Succeeds in following</span>
+              </div>
+              <figcaption>LAC</figcaption>
+            </figure>
+
+            <figure class="compare-cell" data-kind="robot">
+              <div class="video-frame">
+                <video data-slot="b-zero" data-autoplay poster="assets/img/poster_follow_b_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout for instruction B.">
+                  <source src="assets/video/follow_b_zero.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause Zero-WAM video B">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+                <span class="overlay overlay--fail">Grasps the wrong tube</span>
+              </div>
+              <figcaption>Zero-WAM</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <p class="fine-print">Robot videos speed up by 2×.</p>
+    </div>
   </section>
 
   <section id="results" class="section">
-    <div class="wrap"></div>
+    <div class="wrap">
+      <p class="kicker">05 · RESULTS</p>
+      <h2 class="h2">LAC generally performs better than Zero-WAM.</h2>
+      <p class="lede">Each card shows one rollout per method. The badge is the average score improvement over 40 rollouts per task.</p>
+
+      <div class="results-grid">
+        <article class="task-card">
+          <header class="task-head">
+            <h3>Tray arrangement</h3>
+            <span class="badge">+17.5%</span>
+          </header>
+          <div class="task-videos">
+            <figure class="video-card">
+              <div class="video-frame">
+                <video data-slot="tray-lac" data-autoplay poster="assets/img/poster_tray_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tray arrangement.">
+                  <source src="assets/video/tray_lac.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause LAC tray video">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+              </div>
+              <figcaption><span class="method method--lac">LAC</span><span class="stat">1.0 · 33.4s</span></figcaption>
+            </figure>
+            <figure class="video-card">
+              <div class="video-frame">
+                <video data-slot="tray-zero" data-autoplay poster="assets/img/poster_tray_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tray arrangement.">
+                  <source src="assets/video/tray_zero.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause Zero-WAM tray video">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+              </div>
+              <figcaption><span class="method method--zero">Zero-WAM</span><span class="stat">1.0 · 64.4s</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="task-card">
+          <header class="task-head">
+            <h3>Drawer storage</h3>
+            <span class="badge">+43.4%</span>
+          </header>
+          <div class="task-videos">
+            <figure class="video-card">
+              <div class="video-frame">
+                <video data-slot="drawer-lac" data-autoplay poster="assets/img/poster_drawer_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on drawer storage.">
+                  <source src="assets/video/drawer_lac.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause LAC drawer video">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+              </div>
+              <figcaption><span class="method method--lac">LAC</span><span class="stat">1.0 · 44.0s</span></figcaption>
+            </figure>
+            <figure class="video-card">
+              <div class="video-frame">
+                <video data-slot="drawer-zero" data-autoplay poster="assets/img/poster_drawer_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on drawer storage.">
+                  <source src="assets/video/drawer_zero.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause Zero-WAM drawer video">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+              </div>
+              <figcaption><span class="method method--zero">Zero-WAM</span><span class="stat">0.0 · 59.6s</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="task-card">
+          <header class="task-head">
+            <h3>Tower building</h3>
+            <span class="badge">+43.8%</span>
+          </header>
+          <div class="task-videos">
+            <figure class="video-card">
+              <div class="video-frame">
+                <video data-slot="tower-lac" data-autoplay poster="assets/img/poster_tower_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tower building.">
+                  <source src="assets/video/tower_lac.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause LAC tower video">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+              </div>
+              <figcaption><span class="method method--lac">LAC</span><span class="stat">0.875 · 88.0s</span></figcaption>
+            </figure>
+            <figure class="video-card">
+              <div class="video-frame">
+                <video data-slot="tower-zero" data-autoplay poster="assets/img/poster_tower_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tower building.">
+                  <source src="assets/video/tower_zero.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause Zero-WAM tower video">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+              </div>
+              <figcaption><span class="method method--zero">Zero-WAM</span><span class="stat">0.625 · 176.0s</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="task-card">
+          <header class="task-head">
+            <h3>Tube transfer</h3>
+            <span class="badge">+27.5%</span>
+          </header>
+          <div class="task-videos">
+            <figure class="video-card">
+              <div class="video-frame">
+                <video data-slot="tube-lac" data-autoplay poster="assets/img/poster_tube_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tube transfer.">
+                  <source src="assets/video/tube_lac.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause LAC tube video">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+              </div>
+              <figcaption><span class="method method--lac">LAC</span><span class="stat">1.0 · 25.7s</span></figcaption>
+            </figure>
+            <figure class="video-card">
+              <div class="video-frame">
+                <video data-slot="tube-zero" data-autoplay poster="assets/img/poster_tube_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tube transfer.">
+                  <source src="assets/video/tube_zero.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" aria-label="Pause Zero-WAM tube video">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                </button>
+              </div>
+              <figcaption><span class="method method--zero">Zero-WAM</span><span class="stat">1.0 · 50.7s</span></figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <p class="fine-print">Robot videos speed up by 2×. Shown clips are representative rollouts, not the success rate.</p>
+    </div>
   </section>
 
   <section id="closing" class="section">
