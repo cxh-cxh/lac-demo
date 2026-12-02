@@ -24,3 +24,24 @@ class TestHero(unittest.TestCase):
     def test_links_hidden(self):
         for key in ("paper", "code"):
             self.assertTrue(soup.select_one(f'[data-link="{key}"]').has_attr("hidden"))
+
+
+class TestSelect(unittest.TestCase):
+    def test_timeline_has_ten_frames(self):
+        self.assertEqual(len(soup.select("#select img.ref-frame")), 10)
+        self.assertTrue(all(img.has_attr("alt") for img in soup.select("#select img.ref-frame")))
+
+    def test_select_copy_and_assets(self):
+        text = soup.select_one("#select").get_text(" ", strip=True)
+        self.assertIn("re-localized from every new frame", text.lower())
+        for name in ("observation.png", "attention_current.png"):
+            self.assertIn(name, str(soup.select_one("#select")))
+
+
+class TestExtract(unittest.TestCase):
+    def test_endpoints_and_latent(self):
+        imgs = soup.select("#extract img")
+        self.assertGreaterEqual(len(imgs), 4)
+        text = soup.select_one("#extract").get_text(" ", strip=True)
+        for token in ("ŝ", "ê", "LAM Encoder", "z_r", "no action labels"):
+            self.assertIn(token, text)

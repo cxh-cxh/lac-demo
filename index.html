@@ -59,11 +59,102 @@
   </section>
 
   <section id="select" class="section">
-    <div class="wrap"></div>
+    <div class="wrap">
+      <p class="kicker">01 · SELECT</p>
+      <h2 class="h2">Which stage should the robot consult?</h2>
+      <p class="lede">The locator reads the current observation and predicts the matching interval in the human video. The interval is re-localized from every new frame — not advanced at a fixed rate.</p>
+
+      <div class="select-grid">
+        <figure class="panel timeline-panel">
+          <figcaption class="panel-label">Human reference</figcaption>
+          <div class="timeline">
+            <img class="ref-frame" src="assets/img/ref_frame_01.jpg" alt="Human demonstration frame 1" width="640" height="480">
+            <img class="ref-frame" src="assets/img/ref_frame_02.jpg" alt="Human demonstration frame 2" width="640" height="480">
+            <img class="ref-frame" src="assets/img/ref_frame_03.jpg" alt="Human demonstration frame 3" width="640" height="480">
+            <img class="ref-frame" src="assets/img/ref_frame_04.jpg" alt="Human demonstration frame 4" width="640" height="480">
+            <img class="ref-frame" src="assets/img/ref_frame_05.jpg" alt="Human demonstration frame 5" width="640" height="480">
+            <img class="ref-frame" src="assets/img/ref_frame_06.jpg" alt="Human demonstration frame 6" width="640" height="480">
+            <img class="ref-frame" src="assets/img/ref_frame_07.jpg" alt="Human demonstration frame 7" width="640" height="480">
+            <img class="ref-frame" src="assets/img/ref_frame_08.jpg" alt="Human demonstration frame 8" width="640" height="480">
+            <img class="ref-frame" src="assets/img/ref_frame_09.jpg" alt="Human demonstration frame 9" width="640" height="480">
+            <img class="ref-frame" src="assets/img/ref_frame_10.jpg" alt="Human demonstration frame 10" width="640" height="480">
+            <div class="bracket" data-start="12" data-end="38">
+              <span class="bracket-tag">ŝ – ê</span>
+            </div>
+          </div>
+          <p class="panel-caption">The bracket is re-predicted, not advanced on a schedule.</p>
+        </figure>
+
+        <figure class="panel">
+          <figcaption class="panel-label">Current observation</figcaption>
+          <div class="obs-stack">
+            <img src="assets/img/observation.png" alt="Current robot observation from the wrist camera." width="640" height="480">
+            <img src="assets/img/attention_current.png" alt="DINO attention heatmap over the current observation." width="640" height="480">
+          </div>
+          <p class="panel-caption">DINO attention over the current frame.</p>
+        </figure>
+      </div>
+
+      <div class="locator-flow" aria-label="Locator pipeline">
+        <span class="flow-node">Current observation</span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-node">DINO</span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-node flow-node--ref">Locator</span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-node">Reference interval ŝ – ê</span>
+      </div>
+    </div>
   </section>
 
   <section id="extract" class="section">
-    <div class="wrap"></div>
+    <div class="wrap">
+      <p class="kicker">02 · EXTRACT</p>
+      <h2 class="h2">How is the reference used for future prediction?</h2>
+      <p class="lede">A frozen latent action model encodes the selected state change into a latent action z_r. No action labels are used.</p>
+
+      <div class="extract-flow">
+        <div class="endpoint-stack">
+          <figure class="endpoint">
+            <img src="assets/img/ref_frame_02.jpg" alt="Start state of the selected reference interval." width="640" height="480">
+            <figcaption>start ŝ</figcaption>
+          </figure>
+          <figure class="endpoint">
+            <img src="assets/img/ref_frame_04.jpg" alt="End state of the selected reference interval." width="640" height="480">
+            <figcaption>end ê</figcaption>
+          </figure>
+        </div>
+
+        <span class="flow-arrow" aria-hidden="true">→</span>
+
+        <div class="attention-stack">
+          <figure class="endpoint">
+            <img src="assets/img/attention_start.png" alt="DINO attention over the start state." width="640" height="480">
+            <figcaption>ŝ attention</figcaption>
+          </figure>
+          <figure class="endpoint">
+            <img src="assets/img/attention_end.png" alt="DINO attention over the end state." width="640" height="480">
+            <figcaption>ê attention</figcaption>
+          </figure>
+        </div>
+
+        <span class="flow-arrow" aria-hidden="true">→</span>
+
+        <div class="flow-node lam-node">
+          LAM Encoder
+          <span class="node-sub">frozen</span>
+        </div>
+
+        <span class="flow-arrow" aria-hidden="true">→</span>
+
+        <div class="latent-capsule">z_r</div>
+      </div>
+
+      <div class="chips">
+        <span class="chip">frozen</span>
+        <span class="chip">no action labels</span>
+      </div>
+    </div>
   </section>
 
   <section id="adapt" class="section">
