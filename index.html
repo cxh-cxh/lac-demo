@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAC · Contextualizing Latent Actions for In-Context Robot Manipulation</title>
+<meta name="description" content="LAC turns a single human demonstration video into an in-context policy for robot manipulation — no action labels, no fine-tuning.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#questions">Skip to content</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="wordmark" href="#top">LAC</a>
+    <nav aria-label="External links">
+      <a class="btn nav-link" data-link="paper" hidden>Paper</a>
+      <a class="btn nav-link" data-link="code" hidden>Code</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="top" class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Robot in-context learning</p>
+      <h1>Contextualizing Latent Actions for In-Context Robot Manipulation</h1>
+      <p class="lede">One human video is enough. LAC selects the matching stage, extracts its latent action, and adapts it to the robot's current scene — no action labels, no fine-tuning.</p>
+      <div class="hero-media" data-slot="hero">
+        <img src="assets/img/poster_tube_lac.jpg" alt="A robot arm moving a tube during a real-robot rollout." width="1280" height="720">
+        <span class="hero-media-tag">Real robot · Tube transfer</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" class="section">
+    <div class="wrap">
+      <p class="kicker">The problem</p>
+      <h2 class="h2">A human video shows what to do. It does not say how.</h2>
+      <p class="lede">Three questions separate a video from a policy.</p>
+      <div class="questions">
+        <article class="question-card">
+          <span class="num">01</span>
+          <span class="name">SELECT</span>
+          <p>Which reference stage should the robot consult now?</p>
+        </article>
+        <article class="question-card">
+          <span class="num">02</span>
+          <span class="name">EXTRACT</span>
+          <p>How should that stage change future prediction?</p>
+        </article>
+        <article class="question-card">
+          <span class="num">03</span>
+          <span class="name">ADAPT</span>
+          <p>How should it be adapted to the current scene?</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="select" class="section">
+    <div class="wrap"></div>
+  </section>
+
+  <section id="extract" class="section">
+    <div class="wrap"></div>
+  </section>
+
+  <section id="adapt" class="section">
+    <div class="wrap"></div>
+  </section>
+
+  <section id="follow" class="section">
+    <div class="wrap"></div>
+  </section>
+
+  <section id="results" class="section">
+    <div class="wrap"></div>
+  </section>
+
+  <section id="closing" class="section">
+    <div class="wrap"></div>
+  </section>
+</main>
+
+<nav id="progress-rail" aria-label="Sections"></nav>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
