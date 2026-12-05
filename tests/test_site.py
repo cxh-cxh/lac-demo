@@ -102,6 +102,7 @@ class TestGallery(unittest.TestCase):
                          ["Standard", "Unseen objects", "Unseen backgrounds", "New tasks"])
         self.assertEqual([t.get("aria-selected") for t in tabs],
                          ["true", "false", "false", "false"])
+        self.assertEqual(soup.select_one(".gallery-label").get_text(strip=True), "Experiment")
 
     def test_panels(self):
         panels = soup.select('[role="tabpanel"]')

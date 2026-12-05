@@ -645,11 +645,25 @@ a{color:inherit}
 
 /* ---------- results gallery ---------- */
 
+#results{overflow:visible}
 .gallery{margin-top:clamp(28px,4vw,44px)}
+.gallery-label{
+  margin:0 0 8px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
 .gallery-tabs{
+  position:sticky;
+  top:65px;
+  z-index:20;
   display:flex;
   gap:8px;
-  margin-bottom:20px;
+  margin:0 0 10px;
+  padding:10px 0;
+  background:var(--bg);
 }
 .gallery-tab{
   padding:10px 16px;
