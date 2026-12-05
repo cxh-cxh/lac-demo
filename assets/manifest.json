@@ -48,68 +48,12 @@
     "duration": 24.5
   },
   {
-    "source": "ppt/media/media8.mp4",
-    "output": "assets/video/tray_lac.mp4",
-    "width": 1088,
-    "height": 720,
-    "bytes": 1620714,
-    "duration": 16.77
-  },
-  {
-    "source": "ppt/media/media12.mp4",
-    "output": "assets/video/tray_zero.mp4",
-    "width": 1088,
-    "height": 720,
-    "bytes": 2355158,
-    "duration": 32.27
-  },
-  {
-    "source": "ppt/media/media9.mp4",
-    "output": "assets/video/drawer_lac.mp4",
-    "width": 1088,
-    "height": 720,
-    "bytes": 2010852,
-    "duration": 22.03
-  },
-  {
-    "source": "ppt/media/media7.mp4",
-    "output": "assets/video/drawer_zero.mp4",
-    "width": 1088,
-    "height": 720,
-    "bytes": 1677925,
-    "duration": 29.83
-  },
-  {
-    "source": "ppt/media/media11.mp4",
-    "output": "assets/video/tower_lac.mp4",
-    "width": 1088,
-    "height": 720,
-    "bytes": 3364062,
-    "duration": 44.03
-  },
-  {
-    "source": "ppt/media/media13.mp4",
-    "output": "assets/video/tower_zero.mp4",
-    "width": 816,
-    "height": 544,
-    "bytes": 3407380,
-    "duration": 88.0
-  },
-  {
     "source": "ppt/media/media10.mp4",
     "output": "assets/video/tube_lac.mp4",
     "width": 1088,
     "height": 720,
     "bytes": 1104058,
     "duration": 12.9
-  },
-  {
-    "source": "ppt/media/media14.mp4",
-    "output": "assets/video/tube_zero.mp4",
-    "width": 1088,
-    "height": 720,
-    "bytes": 1727171,
-    "duration": 25.4
   },
   {
     "source": "ppt/media/image10.jpg",
@@ -280,67 +224,11 @@
     "duration": null
   },
   {
-    "source": "ppt/media/image27.png",
-    "output": "assets/img/poster_tray_lac.jpg",
-    "width": 1088,
-    "height": 720,
-    "bytes": 61912,
-    "duration": null
-  },
-  {
-    "source": "ppt/media/image31.png",
-    "output": "assets/img/poster_tray_zero.jpg",
-    "width": 1088,
-    "height": 720,
-    "bytes": 74122,
-    "duration": null
-  },
-  {
-    "source": "ppt/media/image28.png",
-    "output": "assets/img/poster_drawer_lac.jpg",
-    "width": 1088,
-    "height": 720,
-    "bytes": 64015,
-    "duration": null
-  },
-  {
-    "source": "ppt/media/image26.png",
-    "output": "assets/img/poster_drawer_zero.jpg",
-    "width": 1088,
-    "height": 720,
-    "bytes": 51731,
-    "duration": null
-  },
-  {
-    "source": "ppt/media/image30.png",
-    "output": "assets/img/poster_tower_lac.jpg",
-    "width": 1088,
-    "height": 720,
-    "bytes": 73188,
-    "duration": null
-  },
-  {
-    "source": "ppt/media/image32.png",
-    "output": "assets/img/poster_tower_zero.jpg",
-    "width": 816,
-    "height": 544,
-    "bytes": 67742,
-    "duration": null
-  },
-  {
     "source": "ppt/media/image29.png",
     "output": "assets/img/poster_tube_lac.jpg",
     "width": 1088,
     "height": 720,
     "bytes": 57591,
-    "duration": null
-  },
-  {
-    "source": "ppt/media/image33.png",
-    "output": "assets/img/poster_tube_zero.jpg",
-    "width": 1088,
-    "height": 720,
-    "bytes": 63527,
     "duration": null
   }
 ]

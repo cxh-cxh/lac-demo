@@ -22,32 +22,51 @@ def main() -> int:
     on_disk = asset_paths()
 
     referenced = set()
-    for node in soup.select("[src], [href], [data-poster]"):
-        value = node.get("src") or node.get("href") or node.get("data-poster") or ""
-        if not value.startswith("assets/"):
-            continue
-        referenced.add(value)
-        if value not in on_disk:
-            problems.append(f"missing asset (case-sensitive): {value}")
+    for node in soup.select("[src], [href], [data-poster], [data-video]"):
+        for value in (node.get("src"), node.get("href"), node.get("data-poster"), node.get("data-video")):
+            if not value or not value.startswith("assets/"):
+                continue
+            referenced.add(value)
+            if value not in on_disk:
+                problems.append(f"missing asset (case-sensitive): {value}")
 
     videos = soup.select("video")
-    if len(videos) != 15:
-        problems.append(f"expected 15 videos (1 hero + 6 follow + 8 results), found {len(videos)}")
-    for section, expected in (("#follow", 6), ("#results", 8)):
+    if len(videos) != 8:
+        problems.append(f"expected 8 videos (1 hero + 6 follow + 1 gallery), found {len(videos)}")
+    for section, expected in (("#follow", 6), ("#results", 1)):
         found = len(soup.select(f"{section} video"))
         if found != expected:
             problems.append(f"{section}: expected {expected} videos, found {found}")
 
     for video in videos:
+        label = video.get("data-slot") or video.get("id") or "video"
         for attr in ("preload", "muted", "playsinline"):
             if not video.has_attr(attr):
-                problems.append(f"video {video.get('data-slot')}: missing {attr}")
+                problems.append(f"{label}: missing {attr}")
         if not (video.get("poster") or video.get("data-poster")):
-            problems.append(f"video {video.get('data-slot')}: missing poster")
+            problems.append(f"{label}: missing poster")
         if video.get("preload") != "none":
-            problems.append(f"video {video.get('data-slot')}: preload is {video.get('preload')!r}")
+            problems.append(f"{label}: preload is {video.get('preload')!r}")
         if not video.parent.select_one("button.video-toggle"):
-            problems.append(f"video {video.get('data-slot')}: no .video-toggle in its frame")
+            problems.append(f"{label}: no .video-toggle in its frame")
+
+    cards = soup.select(".clip-card")
+    if len(cards) != 32:
+        problems.append(f"expected 32 gallery cards, found {len(cards)}")
+    for card in cards:
+        for attr in ("data-video", "data-poster", "data-caption"):
+            if not card.get(attr):
+                problems.append(f"gallery card: missing {attr}")
+        if not card.select_one("img[loading='lazy']"):
+            problems.append("gallery card: thumbnail is not lazy-loaded")
+        if not card.get("data-caption", "").startswith(("Standard ·", "Unseen objects ·",
+                                                       "Unseen backgrounds ·", "New tasks ·")):
+            problems.append(f"gallery card has unexpected caption: {card.get('data-caption')!r}")
+    selected = soup.select('.clip-card[aria-pressed="true"]')
+    if len(selected) != 1:
+        problems.append(f"expected 1 selected gallery card, found {len(selected)}")
+    if not soup.select_one(".gallery-badge"):
+        problems.append("gallery: missing .gallery-badge")
 
     for img in soup.select("img"):
         if img.get("loading") != "lazy":
@@ -55,8 +74,8 @@ def main() -> int:
 
     clips = sorted((ROOT / "assets" / "video").glob("*.mp4"))
     clip_names = {p.relative_to(ROOT).as_posix() for p in clips}
-    if len(clips) != 14:
-        problems.append(f"expected 14 clips on disk, found {len(clips)}")
+    if len(clips) != 39:
+        problems.append(f"expected 39 clips on disk (7 real + 32 placeholders), found {len(clips)}")
     for name in sorted(clip_names - referenced):
         problems.append(f"clip on disk but never referenced: {name}")
     for name in sorted(referenced - clip_names):

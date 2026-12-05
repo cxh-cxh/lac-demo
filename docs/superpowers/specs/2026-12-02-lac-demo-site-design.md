@@ -247,3 +247,50 @@ lac-demo/
 - Code 链接（GitHub repo）。
 - 是否要在 hero 放作者/机构（PPT 里没有）。
 - 发布时的仓库名（默认 `lac-demo`）。
+
+## 13. 修订（2026-12-06）：结果区改为视频画廊
+
+**决定**：移除 §5.7 的四张任务卡 + 8 段真实结果视频，替换为一个按实验组切换的视频画廊。用户已确认当前阶段全部使用占位视频。
+
+**结构**
+
+```
+[ Standard ] [ Unseen objects ] [ Unseen backgrounds ] [ New tasks ]
+┌──────────────────────────────────────────┐
+│ 主播放器（16:9，单 video 元素）            │
+│ 右下角：播放/暂停；左上角：Placeholder     │
+└──────────────────────────────────────────┘
+Standard · Tube transfer · LAC
+[卡片×8] [卡片×8] ...
+```
+
+- 四个实验组：`Standard`、`Unseen objects`、`Unseen backgrounds`、`New tasks`。
+- 每组 8 张卡片：4 个任务 × `LAC` / `Zero-WAM`。前三组用论文四个真机任务（Tube transfer、Tray arrangement、Drawer storage、Tower building）；新任务组用 `New task 1–4` 占位，不把仿真任务名标成真机结果。
+- 点击卡片：把该卡的 `data-video` / `data-poster` / `data-caption` 换到主播放器并播放；同一时刻只有一张卡处于选中态。
+- 切换实验组：换卡片面板，主播放器载入该组第一张卡的 poster，不自动播放。
+- 卡片是无缩略视频的 `<button>`：slate 图 + 任务名 + 方法标签，键盘可聚焦、`aria-pressed` 表达选中。
+
+**占位素材**
+
+- `scripts/build_placeholders.py` 生成 32 段 2 秒、1280×720、H.264、无音轨的 slate 视频 + 对应 JPEG poster，写入 `assets/video/ph_*.mp4`、`assets/img/ph_*.jpg`，并生成 `assets/placeholders.json`。
+- slate 文案包含实验组、任务、方法和 `PLACEHOLDER · REPLACE WITH FINAL CLIP`，避免被误认为实验结果。
+- 页面加常驻 `Placeholder` 徽标和一句说明：`Placeholder slates are not experimental results.`
+
+**文案**
+
+- H2：`Real-robot experiments.`
+- lede：`Pick a clip to play. All clips in this section are placeholders until the final media is cleared.`
+- 组说明：标准组 `Four seen tasks with the original objects and tabletop. 40 trials per task.`；unseen 物体 `Held-out object instances for the same four tasks.`；unseen 背景 `Same tasks and objects, with the tablecloth replaced.`；新任务 `Tasks held out from post-training.`
+- 不在卡片上保留旧版 Score/Time/百分比；等真实片段到位后再随片段一起加回。
+
+**素材预算**
+
+- 删除 7 段不再引用的旧结果片段（tray/drawer/tower 各 2 + tube_zero）及 7 张 poster；`tube_lac` 仍用于 hero。
+- 旧片段保留在 git 历史（`a87d04a`）并可由 `scripts/build_assets.py` 重新生成。
+- 32 段占位视频预计 < 2MB；全站视频仍受 25MB / 单段 3.5MB 约束。
+
+**非目标**
+
+- 不把占位片段伪装成实验结果，不在占位阶段新增数字或结论。
+- 不引入构建步骤或后端；画廊仍由 `main.js` 渐进增强。
+

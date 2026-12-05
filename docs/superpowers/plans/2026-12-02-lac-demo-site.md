@@ -736,6 +736,50 @@ git commit -m "docs: add site checker, README, and local preview notes"
 
 ---
 
+### Task 8: Placeholder gallery assets
+
+**Files:**
+- Create: `scripts/build_placeholders.py`
+- Create: `assets/video/ph_*.mp4` (32), `assets/img/ph_*.jpg` (32), `assets/placeholders.json`
+
+**Interfaces:**
+- Groups: `standard`, `unseen-object`, `unseen-background`, `new-task`.
+- Tasks: `tube`, `tray`, `drawer`, `tower` for the first three groups; `task-1`..`task-4` for `new-task`.
+- Methods: `lac`, `zero`.
+- Output names: `ph_<group>_<task>_<method>.mp4` / `.jpg`; captions in `assets/placeholders.json`.
+
+- [ ] **Step 1: Write `scripts/build_placeholders.py`** using PIL for the 1280×720 slate and `imageio_ffmpeg` for a 2s H.264 encode (`-crf 28 -pix_fmt yuv420p -an -movflags +faststart`). Slate includes group label, task name, method, and `PLACEHOLDER · REPLACE WITH FINAL CLIP`.
+- [ ] **Step 2: Run it and verify 32 clips + 32 posters, total < 2MB.**
+- [ ] **Step 3: Delete the seven unused result clips/posters, keep `tube_lac` + hero poster, and refresh `assets/manifest.json`.**
+- [ ] **Step 4: Commit.**
+
+### Task 9: Gallery markup, styles, and behaviour
+
+**Files:**
+- Modify: `index.html`, `assets/css/style.css`, `assets/js/main.js`
+
+**Interfaces:**
+- `#results` contains `.gallery-tabs [role=tab]` ×4, one `#gallery-video`, `.gallery-caption`, `.gallery-panel [role=tabpanel]` ×4, `.clip-card` ×8 per panel.
+- Cards expose `data-video`, `data-poster`, `data-caption`; one card carries `is-selected` + `aria-pressed="true"`.
+- `setupGallery()` handles tabs, card selection, source swap, play/pause, and `aria-pressed`.
+
+- [ ] **Step 1: Replace the old `.results-grid` markup with the gallery.**
+- [ ] **Step 2: Add gallery CSS** (tabs, stage, 16:9 player, 4/2/1-column card grid, selected state, placeholder badge, mobile tab scroll).
+- [ ] **Step 3: Implement `setupGallery()`** and call it on `DOMContentLoaded`.
+- [ ] **Step 4: Browser check** tabs, cards, play/pause, keyboard focus, 390px overflow, console clean.
+
+### Task 10: Tests, checker, docs
+
+**Files:**
+- Modify: `tests/test_site.py`, `scripts/check_site.py`, `README.md`
+
+- [ ] **Step 1: Replace the RESULTS tests** with gallery structure tests (4 tabs, 32 cards, unique slots, main video, no `.task-card`/`.badge`).
+- [ ] **Step 2: Update `check_site.py`** to expect 8 `<video>` (hero + 6 follow + 1 gallery), 32 placeholder clips, `data-video` references, and the placeholder-badge copy.
+- [ ] **Step 3: Update README** with the gallery, placeholder status, and how to swap in final clips.
+- [ ] **Step 4: Run `python -m unittest discover -s tests` and `python scripts/check_site.py`; commit.**
+
+---
+
 ## Self-Review
 
 **Spec coverage:** Hero/nav/questions (Task 2), SELECT (3), EXTRACT (3), ADAPT (4), FOLLOW/RESULTS (5), closing/rail/a11y/responsive (6), asset pipeline and mapping (1), local-only deployment/README (7). Visual tokens in Task 2; video budget and lazy playback in Tasks 1/5/7; numbers from 1127 in Task 5; hidden links/authors in Task 2.

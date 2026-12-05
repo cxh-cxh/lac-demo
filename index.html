@@ -335,144 +335,218 @@
   <section id="results" class="section">
     <div class="wrap">
       <p class="kicker">05 · RESULTS</p>
-      <h2 class="h2">LAC generally performs better than Zero-WAM.</h2>
-      <p class="lede">Each card shows one rollout per method. The badge is the average score improvement over 40 rollouts per task.</p>
+      <h2 class="h2">Real-robot experiments.</h2>
+      <p class="lede">Pick a clip to play. All clips in this section are placeholders until the final media is cleared.</p>
 
-      <div class="results-grid">
-        <article class="task-card">
-          <header class="task-head">
-            <h3>Tray arrangement</h3>
-            <span class="badge">+17.5%</span>
-          </header>
-          <div class="task-videos">
-            <figure class="video-card">
-              <div class="video-frame">
-                <video data-slot="tray-lac" data-autoplay data-poster="assets/img/poster_tray_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tray arrangement.">
-                  <source src="assets/video/tray_lac.mp4" type="video/mp4">
-                </video>
-                <button class="video-toggle" type="button" aria-label="Pause LAC tray video">
-                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
-                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-                </button>
-              </div>
-              <figcaption><span class="method method--lac">LAC</span><span class="stat">1.0 · 33.4s</span></figcaption>
-            </figure>
-            <figure class="video-card">
-              <div class="video-frame">
-                <video data-slot="tray-zero" data-autoplay data-poster="assets/img/poster_tray_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tray arrangement.">
-                  <source src="assets/video/tray_zero.mp4" type="video/mp4">
-                </video>
-                <button class="video-toggle" type="button" aria-label="Pause Zero-WAM tray video">
-                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
-                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-                </button>
-              </div>
-              <figcaption><span class="method method--zero">Zero-WAM</span><span class="stat">1.0 · 64.4s</span></figcaption>
-            </figure>
-          </div>
-        </article>
+      <div class="gallery">
+        <div class="gallery-tabs" role="tablist" aria-label="Real-robot experiments">
+        <button class="gallery-tab is-active" id="tab-standard" type="button" role="tab"
+          aria-selected="true" aria-controls="panel-standard">Standard</button>
+        <button class="gallery-tab" id="tab-unseen-object" type="button" role="tab"
+          aria-selected="false" aria-controls="panel-unseen-object">Unseen objects</button>
+        <button class="gallery-tab" id="tab-unseen-background" type="button" role="tab"
+          aria-selected="false" aria-controls="panel-unseen-background">Unseen backgrounds</button>
+        <button class="gallery-tab" id="tab-new-task" type="button" role="tab"
+          aria-selected="false" aria-controls="panel-new-task">New tasks</button>
+        </div>
 
-        <article class="task-card">
-          <header class="task-head">
-            <h3>Drawer storage</h3>
-            <span class="badge">+43.4%</span>
-          </header>
-          <div class="task-videos">
-            <figure class="video-card">
-              <div class="video-frame">
-                <video data-slot="drawer-lac" data-autoplay data-poster="assets/img/poster_drawer_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on drawer storage.">
-                  <source src="assets/video/drawer_lac.mp4" type="video/mp4">
-                </video>
-                <button class="video-toggle" type="button" aria-label="Pause LAC drawer video">
-                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
-                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-                </button>
-              </div>
-              <figcaption><span class="method method--lac">LAC</span><span class="stat">1.0 · 44.0s</span></figcaption>
-            </figure>
-            <figure class="video-card">
-              <div class="video-frame">
-                <video data-slot="drawer-zero" data-autoplay data-poster="assets/img/poster_drawer_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on drawer storage.">
-                  <source src="assets/video/drawer_zero.mp4" type="video/mp4">
-                </video>
-                <button class="video-toggle" type="button" aria-label="Pause Zero-WAM drawer video">
-                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
-                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-                </button>
-              </div>
-              <figcaption><span class="method method--zero">Zero-WAM</span><span class="stat">0.0 · 59.6s</span></figcaption>
-            </figure>
+        <div class="gallery-stage">
+          <div class="video-frame gallery-player">
+            <video id="gallery-video" src="assets/video/ph_standard_tube_lac.mp4" poster="assets/img/ph_standard_tube_lac.jpg" muted playsinline loop preload="none" aria-label="Placeholder: Standard · Tube transfer · LAC."></video>
+            <button class="video-toggle" id="gallery-toggle" type="button" aria-label="Play selected clip">
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+            </button>
           </div>
-        </article>
+          <p class="gallery-meta"><span class="gallery-caption" id="gallery-caption" aria-live="polite">Standard · Tube transfer · LAC</span><span class="gallery-badge">Placeholder</span></p>
+          <p class="gallery-honesty">Placeholder slates are not experimental results.</p>
+        </div>
 
-        <article class="task-card">
-          <header class="task-head">
-            <h3>Tower building</h3>
-            <span class="badge">+43.8%</span>
-          </header>
-          <div class="task-videos">
-            <figure class="video-card">
-              <div class="video-frame">
-                <video data-slot="tower-lac" data-autoplay data-poster="assets/img/poster_tower_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tower building.">
-                  <source src="assets/video/tower_lac.mp4" type="video/mp4">
-                </video>
-                <button class="video-toggle" type="button" aria-label="Pause LAC tower video">
-                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
-                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-                </button>
-              </div>
-              <figcaption><span class="method method--lac">LAC</span><span class="stat">0.875 · 88.0s</span></figcaption>
-            </figure>
-            <figure class="video-card">
-              <div class="video-frame">
-                <video data-slot="tower-zero" data-autoplay data-poster="assets/img/poster_tower_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tower building.">
-                  <source src="assets/video/tower_zero.mp4" type="video/mp4">
-                </video>
-                <button class="video-toggle" type="button" aria-label="Pause Zero-WAM tower video">
-                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
-                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-                </button>
-              </div>
-              <figcaption><span class="method method--zero">Zero-WAM</span><span class="stat">0.625 · 176.0s</span></figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="task-card">
-          <header class="task-head">
-            <h3>Tube transfer</h3>
-            <span class="badge">+27.5%</span>
-          </header>
-          <div class="task-videos">
-            <figure class="video-card">
-              <div class="video-frame">
-                <video data-slot="tube-lac" data-autoplay data-poster="assets/img/poster_tube_lac.jpg" muted playsinline loop preload="none" aria-label="LAC rollout on tube transfer.">
-                  <source src="assets/video/tube_lac.mp4" type="video/mp4">
-                </video>
-                <button class="video-toggle" type="button" aria-label="Pause LAC tube video">
-                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
-                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-                </button>
-              </div>
-              <figcaption><span class="method method--lac">LAC</span><span class="stat">1.0 · 25.7s</span></figcaption>
-            </figure>
-            <figure class="video-card">
-              <div class="video-frame">
-                <video data-slot="tube-zero" data-autoplay data-poster="assets/img/poster_tube_zero.jpg" muted playsinline loop preload="none" aria-label="Zero-WAM rollout on tube transfer.">
-                  <source src="assets/video/tube_zero.mp4" type="video/mp4">
-                </video>
-                <button class="video-toggle" type="button" aria-label="Pause Zero-WAM tube video">
-                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
-                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-                </button>
-              </div>
-              <figcaption><span class="method method--zero">Zero-WAM</span><span class="stat">1.0 · 50.7s</span></figcaption>
-            </figure>
-          </div>
-        </article>
+        <div class="gallery-panels">
+      <div class="gallery-panel" id="panel-standard" role="tabpanel" aria-labelledby="tab-standard">
+        <p class="gallery-note">Four seen tasks with the original objects and tabletop.</p>
+        <div class="gallery-grid">
+            <button class="clip-card is-selected" type="button" aria-pressed="true"
+              data-video="assets/video/ph_standard_tube_lac.mp4" data-poster="assets/img/ph_standard_tube_lac.jpg" data-caption="Standard · Tube transfer · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tube_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_standard_tube_zero.mp4" data-poster="assets/img/ph_standard_tube_zero.jpg" data-caption="Standard · Tube transfer · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tube_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_standard_tray_lac.mp4" data-poster="assets/img/ph_standard_tray_lac.jpg" data-caption="Standard · Tray arrangement · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tray_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_standard_tray_zero.mp4" data-poster="assets/img/ph_standard_tray_zero.jpg" data-caption="Standard · Tray arrangement · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tray_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_standard_drawer_lac.mp4" data-poster="assets/img/ph_standard_drawer_lac.jpg" data-caption="Standard · Drawer storage · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_drawer_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_standard_drawer_zero.mp4" data-poster="assets/img/ph_standard_drawer_zero.jpg" data-caption="Standard · Drawer storage · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_drawer_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_standard_tower_lac.mp4" data-poster="assets/img/ph_standard_tower_lac.jpg" data-caption="Standard · Tower building · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tower_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_standard_tower_zero.mp4" data-poster="assets/img/ph_standard_tower_zero.jpg" data-caption="Standard · Tower building · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tower_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+        </div>
+      </div>
+      <div class="gallery-panel" id="panel-unseen-object" role="tabpanel" aria-labelledby="tab-unseen-object" hidden>
+        <p class="gallery-note">Held-out object instances for the same four tasks.</p>
+        <div class="gallery-grid">
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-object_tube_lac.mp4" data-poster="assets/img/ph_unseen-object_tube_lac.jpg" data-caption="Unseen objects · Tube transfer · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tube_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-object_tube_zero.mp4" data-poster="assets/img/ph_unseen-object_tube_zero.jpg" data-caption="Unseen objects · Tube transfer · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tube_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-object_tray_lac.mp4" data-poster="assets/img/ph_unseen-object_tray_lac.jpg" data-caption="Unseen objects · Tray arrangement · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tray_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-object_tray_zero.mp4" data-poster="assets/img/ph_unseen-object_tray_zero.jpg" data-caption="Unseen objects · Tray arrangement · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tray_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-object_drawer_lac.mp4" data-poster="assets/img/ph_unseen-object_drawer_lac.jpg" data-caption="Unseen objects · Drawer storage · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_drawer_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-object_drawer_zero.mp4" data-poster="assets/img/ph_unseen-object_drawer_zero.jpg" data-caption="Unseen objects · Drawer storage · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_drawer_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-object_tower_lac.mp4" data-poster="assets/img/ph_unseen-object_tower_lac.jpg" data-caption="Unseen objects · Tower building · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tower_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-object_tower_zero.mp4" data-poster="assets/img/ph_unseen-object_tower_zero.jpg" data-caption="Unseen objects · Tower building · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tower_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+        </div>
+      </div>
+      <div class="gallery-panel" id="panel-unseen-background" role="tabpanel" aria-labelledby="tab-unseen-background" hidden>
+        <p class="gallery-note">Same tasks and objects, with the tablecloth replaced.</p>
+        <div class="gallery-grid">
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-background_tube_lac.mp4" data-poster="assets/img/ph_unseen-background_tube_lac.jpg" data-caption="Unseen backgrounds · Tube transfer · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tube_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-background_tube_zero.mp4" data-poster="assets/img/ph_unseen-background_tube_zero.jpg" data-caption="Unseen backgrounds · Tube transfer · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tube_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-background_tray_lac.mp4" data-poster="assets/img/ph_unseen-background_tray_lac.jpg" data-caption="Unseen backgrounds · Tray arrangement · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tray_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-background_tray_zero.mp4" data-poster="assets/img/ph_unseen-background_tray_zero.jpg" data-caption="Unseen backgrounds · Tray arrangement · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tray_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-background_drawer_lac.mp4" data-poster="assets/img/ph_unseen-background_drawer_lac.jpg" data-caption="Unseen backgrounds · Drawer storage · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_drawer_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-background_drawer_zero.mp4" data-poster="assets/img/ph_unseen-background_drawer_zero.jpg" data-caption="Unseen backgrounds · Drawer storage · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_drawer_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-background_tower_lac.mp4" data-poster="assets/img/ph_unseen-background_tower_lac.jpg" data-caption="Unseen backgrounds · Tower building · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tower_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_unseen-background_tower_zero.mp4" data-poster="assets/img/ph_unseen-background_tower_zero.jpg" data-caption="Unseen backgrounds · Tower building · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tower_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+        </div>
+      </div>
+      <div class="gallery-panel" id="panel-new-task" role="tabpanel" aria-labelledby="tab-new-task" hidden>
+        <p class="gallery-note">Tasks held out from post-training.</p>
+        <div class="gallery-grid">
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_new-task_task-1_lac.mp4" data-poster="assets/img/ph_new-task_task-1_lac.jpg" data-caption="New tasks · New task 1 · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-1_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">New task 1</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_new-task_task-1_zero.mp4" data-poster="assets/img/ph_new-task_task-1_zero.jpg" data-caption="New tasks · New task 1 · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-1_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">New task 1</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_new-task_task-2_lac.mp4" data-poster="assets/img/ph_new-task_task-2_lac.jpg" data-caption="New tasks · New task 2 · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-2_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">New task 2</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_new-task_task-2_zero.mp4" data-poster="assets/img/ph_new-task_task-2_zero.jpg" data-caption="New tasks · New task 2 · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-2_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">New task 2</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_new-task_task-3_lac.mp4" data-poster="assets/img/ph_new-task_task-3_lac.jpg" data-caption="New tasks · New task 3 · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-3_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">New task 3</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_new-task_task-3_zero.mp4" data-poster="assets/img/ph_new-task_task-3_zero.jpg" data-caption="New tasks · New task 3 · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-3_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">New task 3</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_new-task_task-4_lac.mp4" data-poster="assets/img/ph_new-task_task-4_lac.jpg" data-caption="New tasks · New task 4 · LAC">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-4_lac.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">New task 4</span><span class="method method--lac">LAC</span></span>
+            </button>
+            <button class="clip-card" type="button" aria-pressed="false"
+              data-video="assets/video/ph_new-task_task-4_zero.mp4" data-poster="assets/img/ph_new-task_task-4_zero.jpg" data-caption="New tasks · New task 4 · Zero-WAM">
+              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-4_zero.jpg" alt="" width="640" height="360"></span>
+              <span class="clip-meta"><span class="clip-task">New task 4</span><span class="method method--zero">Zero-WAM</span></span>
+            </button>
+        </div>
+      </div>
+        </div>
       </div>
 
-      <p class="fine-print">Robot videos speed up by 2×. Shown clips are representative rollouts, not the success rate.</p>
+      <p class="fine-print">Final clips will be added when the media is cleared for release.</p>
     </div>
   </section>
 

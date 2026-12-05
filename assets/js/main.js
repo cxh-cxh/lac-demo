@@ -103,6 +103,88 @@ function setupVideos() {
 window.setupLocator = setupLocator;
 window.setupVideos = setupVideos;
 
+function setupGallery() {
+  var root = document.querySelector(".gallery");
+  if (!root) return;
+  var video = root.querySelector("#gallery-video");
+  var toggle = root.querySelector("#gallery-toggle");
+  var caption = root.querySelector("#gallery-caption");
+  var tabs = Array.prototype.slice.call(root.querySelectorAll("[role=tab]"));
+  var panels = Array.prototype.slice.call(root.querySelectorAll("[role=tabpanel]"));
+  var cards = Array.prototype.slice.call(root.querySelectorAll(".clip-card"));
+  var selected = root.querySelector(".clip-card.is-selected");
+
+  function sync() {
+    toggle.classList.toggle("is-playing", !video.paused);
+    toggle.setAttribute("aria-label", video.paused ? "Play selected clip" : "Pause selected clip");
+  }
+
+  function select(card, autoplay) {
+    if (!card) return;
+    cards.forEach(function (c) {
+      var on = c === card;
+      c.classList.toggle("is-selected", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    selected = card;
+    caption.textContent = card.getAttribute("data-caption");
+    video.setAttribute("aria-label", "Placeholder: " + card.getAttribute("data-caption") + ".");
+    video.pause();
+    video.setAttribute("src", card.getAttribute("data-video"));
+    video.setAttribute("poster", card.getAttribute("data-poster"));
+    video.load();
+    sync();
+    if (autoplay) video.play().catch(function () {});
+  }
+
+  function activateTab(tab) {
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-selected", t === tab ? "true" : "false");
+    });
+    panels.forEach(function (panel) {
+      panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+    });
+    var panel = document.getElementById(tab.getAttribute("aria-controls"));
+    select(panel && panel.querySelector(".clip-card"), false);
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () { activateTab(tab); });
+    tab.addEventListener("keydown", function (event) {
+      var next = null;
+      if (event.key === "ArrowRight") next = tabs[(index + 1) % tabs.length];
+      if (event.key === "ArrowLeft") next = tabs[(index - 1 + tabs.length) % tabs.length];
+      if (!next) return;
+      event.preventDefault();
+      next.focus();
+      activateTab(next);
+    });
+  });
+
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      if (card === selected) {
+        if (video.paused) video.play().catch(function () {});
+        else video.pause();
+        return;
+      }
+      select(card, true);
+    });
+  });
+
+  toggle.addEventListener("click", function () {
+    if (video.paused) video.play().catch(function () {});
+    else video.pause();
+  });
+  video.addEventListener("play", sync);
+  video.addEventListener("pause", sync);
+  video.addEventListener("ended", sync);
+
+  sync();
+}
+
+window.setupGallery = setupGallery;
+
 function setupRail() {
   var links = {};
   Array.prototype.forEach.call(document.querySelectorAll("#progress-rail a"), function (link) {
@@ -158,6 +240,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var select = document.getElementById("select");
   if (select) setupLocator(select);
   setupVideos();
+  setupGallery();
   setupRail();
   setupReveal();
 });

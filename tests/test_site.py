@@ -68,51 +68,91 @@ class TestVideos(unittest.TestCase):
         self.assertEqual({v["data-slot"] for v in vids},
                          {"a-human", "a-lac", "a-zero", "b-human", "b-lac", "b-zero"})
 
-    def test_results_has_eight_videos(self):
-        self.assertEqual(len(soup.select("#results video")), 8)
-        for v in soup.select("#results video"):
-            self.assertTrue(v.get("poster") or v.get("data-poster"))
-            self.assertEqual(v.get("preload"), "none")
-            self.assertTrue(v.has_attr("muted"))
-            self.assertTrue(v.has_attr("playsinline"))
-
-    def test_numbers_belong_to_their_task(self):
-        expected = {
-            "Tray arrangement": ("+17.5%", "1.0 · 33.4s", "1.0 · 64.4s"),
-            "Drawer storage": ("+43.4%", "1.0 · 44.0s", "0.0 · 59.6s"),
-            "Tower building": ("+43.8%", "0.875 · 88.0s", "0.625 · 176.0s"),
-            "Tube transfer": ("+27.5%", "1.0 · 25.7s", "1.0 · 50.7s"),
-        }
-        cards = {c.select_one("h3").get_text(strip=True): c for c in soup.select("#results .task-card")}
-        self.assertEqual(set(cards), set(expected))
-        for title, (badge, lac, zero) in expected.items():
-            card = cards[title]
-            self.assertEqual(card.select_one(".badge").get_text(strip=True), badge)
-            stats = [s.get_text(strip=True) for s in card.select(".stat")]
-            self.assertEqual(stats, [lac, zero], title)
-            methods = [m.get_text(strip=True) for m in card.select(".method")]
-            self.assertEqual(methods, ["LAC", "Zero-WAM"], title)
-
-    def test_copy(self):
-        text = soup.select_one("#results").get_text(" ", strip=True)
-        for token in ("40 rollouts per task", "representative rollouts"):
-            self.assertIn(token, text)
+    def test_gallery_has_one_player(self):
+        vids = soup.select("#results video")
+        self.assertEqual(len(vids), 1)
+        video = vids[0]
+        self.assertEqual(video.get("id"), "gallery-video")
+        self.assertEqual(video.get("preload"), "none")
+        self.assertTrue(video.has_attr("muted"))
+        self.assertTrue(video.has_attr("playsinline"))
+        self.assertTrue(video.get("poster"))
 
     def test_posters_are_deferred(self):
         deferred = soup.select("video[data-poster]")
-        self.assertEqual(len(deferred), 14)
+        self.assertEqual(len(deferred), 6)  # FOLLOW clips
         self.assertTrue(all(p["data-poster"].startswith("assets/img/poster_") for p in deferred))
-        self.assertEqual(len(soup.select("video[poster]")), 1)  # hero only
+        self.assertEqual(len(soup.select("video[poster]")), 2)  # hero + gallery player
 
     def test_below_fold_images_are_lazy(self):
         imgs = soup.select("img")
-        self.assertEqual(len(imgs), 18)
+        self.assertEqual(len(imgs), 50)  # 18 diagrams/frames + 32 clip cards
         for img in imgs:
             self.assertEqual(img.get("loading"), "lazy")
 
     def test_every_video_has_a_toggle(self):
         for v in soup.select("video"):
             self.assertIsNotNone(v.parent.select_one("button.video-toggle"))
+
+
+class TestGallery(unittest.TestCase):
+    def test_tabs(self):
+        tabs = soup.select('[role="tab"]')
+        self.assertEqual([t.get_text(strip=True) for t in tabs],
+                         ["Standard", "Unseen objects", "Unseen backgrounds", "New tasks"])
+        self.assertEqual([t.get("aria-selected") for t in tabs],
+                         ["true", "false", "false", "false"])
+
+    def test_panels(self):
+        panels = soup.select('[role="tabpanel"]')
+        self.assertEqual([p.get("id") for p in panels],
+                         ["panel-standard", "panel-unseen-object",
+                          "panel-unseen-background", "panel-new-task"])
+        self.assertFalse(panels[0].has_attr("hidden"))
+        for panel in panels[1:]:
+            self.assertTrue(panel.has_attr("hidden"))
+
+    def test_eight_cards_per_group(self):
+        panels = soup.select('[role="tabpanel"]')
+        for panel in panels:
+            self.assertEqual(len(panel.select(".clip-card")), 8, panel.get("id"))
+
+    def test_card_data_and_selection(self):
+        cards = soup.select(".clip-card")
+        self.assertEqual(len(cards), 32)
+        videos = {c["data-video"] for c in cards}
+        self.assertEqual(len(videos), 32)
+        for card in cards:
+            self.assertTrue(card["data-video"].startswith("assets/video/ph_"))
+            self.assertTrue(card["data-poster"].startswith("assets/img/ph_"))
+            self.assertIn("·", card["data-caption"])
+            self.assertEqual(card.select_one("img")["loading"], "lazy")
+        selected = soup.select('.clip-card[aria-pressed="true"]')
+        self.assertEqual(len(selected), 1)
+
+    def test_player_matches_first_card(self):
+        first = soup.select_one(".clip-card")
+        video = soup.select_one("#gallery-video")
+        self.assertEqual(video.get("src"), first["data-video"])
+        self.assertEqual(video.get("poster"), first["data-poster"])
+        self.assertIsNotNone(soup.select_one("#gallery-toggle"))
+
+    def test_placeholder_copy(self):
+        text = soup.select_one("#results").get_text(" ", strip=True)
+        self.assertIn("Real-robot experiments.", text)
+        self.assertIn("Placeholder slates are not experimental results.", text)
+        for note in ("Four seen tasks with the original objects and tabletop.",
+                     "Held-out object instances for the same four tasks.",
+                     "Same tasks and objects, with the tablecloth replaced.",
+                     "Tasks held out from post-training."):
+            self.assertIn(note, text)
+
+    def test_old_result_cards_removed(self):
+        self.assertEqual(soup.select(".task-card"), [])
+        self.assertEqual(soup.select(".badge"), [])
+        text = soup.get_text(" ", strip=True)
+        for token in ("+17.5%", "33.4s", "40 rollouts per task"):
+            self.assertNotIn(token, text)
 
 
 class TestRailAndClosing(unittest.TestCase):
