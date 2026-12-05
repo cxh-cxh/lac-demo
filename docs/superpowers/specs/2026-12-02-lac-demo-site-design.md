@@ -258,22 +258,27 @@ lac-demo/
 [ Standard ] [ Unseen objects ] [ Unseen backgrounds ] [ New tasks ]
 ┌──────────────────────────────────────────┐
 │ 主播放器（16:9，单 video 元素）            │
-│ 右下角：播放/暂停；左上角：Placeholder     │
+│ 右下角：播放/暂停；caption 旁：Placeholder │
 └──────────────────────────────────────────┘
-Standard · Tube transfer · LAC
-[卡片×8] [卡片×8] ...
+Standard · Tube transfer · LAC  [PLACEHOLDER]
+Placeholder slates are not experimental results.
+
+MODEL   [ LAC ] [ Zero-WAM ]
+TASK    [ Tube transfer ] [ Tray arrangement ] [ Drawer storage ] [ Tower building ]
 ```
 
 - 四个实验组：`Standard`、`Unseen objects`、`Unseen backgrounds`、`New tasks`。
-- 每组 8 张卡片：4 个任务 × `LAC` / `Zero-WAM`。前三组用论文四个真机任务（Tube transfer、Tray arrangement、Drawer storage、Tower building）；新任务组用 `New task 1–4` 占位，不把仿真任务名标成真机结果。
-- 点击卡片：把该卡的 `data-video` / `data-poster` / `data-caption` 换到主播放器并播放；同一时刻只有一张卡处于选中态。
-- 切换实验组：换卡片面板，主播放器载入该组第一张卡的 poster，不自动播放。
-- 卡片是无缩略视频的 `<button>`：slate 图 + 任务名 + 方法标签，键盘可聚焦、`aria-pressed` 表达选中。
+- 每组两行标签选项，和实验组切换键同一套 pill 样式：
+  - `MODEL`：`LAC` / `Zero-WAM`
+  - `TASK`：前三组用论文四个真机任务（Tube transfer、Tray arrangement、Drawer storage、Tower building）；新任务组用 `New task 1–4` 占位，不把仿真任务名标成真机结果。
+- 点击任一选项：按 `组 + 任务 + 方法` 组合把对应 `data-video-*` / `data-poster-*` 换到主播放器并播放；同一时刻每组只有一行中的一个选中项。
+- 切换实验组：换出该组的 Task 行，保留当前 Model 选择，主播放器载入该组第一个任务的 poster，不自动播放。
+- 选项是原生 `<button>`，视觉与实验组 pill 一致，键盘可聚焦、`aria-pressed` 表达选中；Task 按钮自带 `lac` / `zero` 两套视频与 poster 路径。
 
 **占位素材**
 
 - `scripts/build_placeholders.py` 生成 32 段 2 秒、1280×720、H.264、无音轨的 slate 视频 + 对应 JPEG poster，写入 `assets/video/ph_*.mp4`、`assets/img/ph_*.jpg`，并生成 `assets/placeholders.json`。
-- slate 文案包含实验组、任务、方法和 `PLACEHOLDER · REPLACE WITH FINAL CLIP`，避免被误认为实验结果。
+- slate 文案包含实验组、任务、方法和右上角 `PLACEHOLDER`，避免被误认为实验结果。
 - 页面加常驻 `Placeholder` 徽标和一句说明：`Placeholder slates are not experimental results.`
 
 **文案**
@@ -281,7 +286,7 @@ Standard · Tube transfer · LAC
 - H2：`Real-robot experiments.`
 - lede：`Pick a clip to play. All clips in this section are placeholders until the final media is cleared.`
 - 组说明：标准组 `Four seen tasks with the original objects and tabletop. 40 trials per task.`；unseen 物体 `Held-out object instances for the same four tasks.`；unseen 背景 `Same tasks and objects, with the tablecloth replaced.`；新任务 `Tasks held out from post-training.`
-- 不在卡片上保留旧版 Score/Time/百分比；等真实片段到位后再随片段一起加回。
+- 不在选项上保留旧版 Score/Time/百分比；等真实片段到位后再随片段一起加回。
 
 **素材预算**
 

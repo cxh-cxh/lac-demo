@@ -22,9 +22,12 @@ def main() -> int:
     on_disk = asset_paths()
 
     referenced = set()
-    for node in soup.select("[src], [href], [data-poster], [data-video]"):
-        for value in (node.get("src"), node.get("href"), node.get("data-poster"), node.get("data-video")):
-            if not value or not value.startswith("assets/"):
+    ref_attrs = ("src", "href", "data-poster", "data-video",
+                 "data-poster-lac", "data-poster-zero", "data-video-lac", "data-video-zero")
+    for node in soup.select(", ".join(f"[{attr}]" for attr in ref_attrs)):
+        for attr in ref_attrs:
+            value = node.get(attr)
+            if not value or not str(value).startswith("assets/"):
                 continue
             referenced.add(value)
             if value not in on_disk:
@@ -50,21 +53,22 @@ def main() -> int:
         if not video.parent.select_one("button.video-toggle"):
             problems.append(f"{label}: no .video-toggle in its frame")
 
-    cards = soup.select(".clip-card")
-    if len(cards) != 32:
-        problems.append(f"expected 32 gallery cards, found {len(cards)}")
-    for card in cards:
-        for attr in ("data-video", "data-poster", "data-caption"):
-            if not card.get(attr):
-                problems.append(f"gallery card: missing {attr}")
-        if not card.select_one("img[loading='lazy']"):
-            problems.append("gallery card: thumbnail is not lazy-loaded")
-        if not card.get("data-caption", "").startswith(("Standard ·", "Unseen objects ·",
-                                                       "Unseen backgrounds ·", "New tasks ·")):
-            problems.append(f"gallery card has unexpected caption: {card.get('data-caption')!r}")
-    selected = soup.select('.clip-card[aria-pressed="true"]')
-    if len(selected) != 1:
-        problems.append(f"expected 1 selected gallery card, found {len(selected)}")
+    options = soup.select(".gallery-option")
+    if len(options) != 24:
+        problems.append(f"expected 24 gallery options (8 model + 16 task), found {len(options)}")
+    task_options = soup.select(".gallery-option[data-task]")
+    if len(task_options) != 16:
+        problems.append(f"expected 16 task options, found {len(task_options)}")
+    for task in task_options:
+        for method in ("lac", "zero"):
+            for attr in (f"data-video-{method}", f"data-poster-{method}"):
+                if not task.get(attr):
+                    problems.append(f"task option: missing {attr}")
+    for panel in soup.select('[role="tabpanel"]'):
+        for attr in ("data-method", "data-task"):
+            selected = panel.select(f'.gallery-option[{attr}][aria-pressed="true"]')
+            if len(selected) != 1:
+                problems.append(f"{panel.get('id')}: expected 1 selected {attr}, found {len(selected)}")
     if not soup.select_one(".gallery-badge"):
         problems.append("gallery: missing .gallery-badge")
 

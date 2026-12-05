@@ -86,7 +86,7 @@ class TestVideos(unittest.TestCase):
 
     def test_below_fold_images_are_lazy(self):
         imgs = soup.select("img")
-        self.assertEqual(len(imgs), 50)  # 18 diagrams/frames + 32 clip cards
+        self.assertEqual(len(imgs), 18)  # diagrams and reference frames
         for img in imgs:
             self.assertEqual(img.get("loading"), "lazy")
 
@@ -113,29 +113,34 @@ class TestGallery(unittest.TestCase):
         for panel in panels[1:]:
             self.assertTrue(panel.has_attr("hidden"))
 
-    def test_eight_cards_per_group(self):
+    def test_two_option_rows_per_group(self):
         panels = soup.select('[role="tabpanel"]')
         for panel in panels:
-            self.assertEqual(len(panel.select(".clip-card")), 8, panel.get("id"))
+            self.assertEqual(len(panel.select(".gallery-option[data-method]")), 2, panel.get("id"))
+            self.assertEqual(len(panel.select(".gallery-option[data-task]")), 4, panel.get("id"))
+            labels = [l.get_text(strip=True) for l in panel.select(".control-label")]
+            self.assertEqual(labels, ["Model", "Task"])
 
-    def test_card_data_and_selection(self):
-        cards = soup.select(".clip-card")
-        self.assertEqual(len(cards), 32)
-        videos = {c["data-video"] for c in cards}
-        self.assertEqual(len(videos), 32)
-        for card in cards:
-            self.assertTrue(card["data-video"].startswith("assets/video/ph_"))
-            self.assertTrue(card["data-poster"].startswith("assets/img/ph_"))
-            self.assertIn("·", card["data-caption"])
-            self.assertEqual(card.select_one("img")["loading"], "lazy")
-        selected = soup.select('.clip-card[aria-pressed="true"]')
-        self.assertEqual(len(selected), 1)
+    def test_task_options_carry_all_four_variants(self):
+        tasks = soup.select(".gallery-option[data-task]")
+        self.assertEqual(len(tasks), 16)
+        for task in tasks:
+            for method in ("lac", "zero"):
+                self.assertTrue(task["data-video-" + method].startswith("assets/video/ph_"))
+                self.assertTrue(task["data-poster-" + method].startswith("assets/img/ph_"))
+        methods = [m.get_text(strip=True) for m in soup.select(".gallery-option[data-method]")]
+        self.assertEqual(methods, ["LAC", "Zero-WAM"] * 4)
 
-    def test_player_matches_first_card(self):
-        first = soup.select_one(".clip-card")
+    def test_one_selection_per_row(self):
+        for panel in soup.select('[role="tabpanel"]'):
+            self.assertEqual(len(panel.select('.gallery-option[data-method][aria-pressed="true"]')), 1)
+            self.assertEqual(len(panel.select('.gallery-option[data-task][aria-pressed="true"]')), 1)
+
+    def test_player_matches_first_task(self):
+        first = soup.select_one('.gallery-panel:not([hidden]) .gallery-option[data-task][aria-pressed="true"]')
         video = soup.select_one("#gallery-video")
-        self.assertEqual(video.get("src"), first["data-video"])
-        self.assertEqual(video.get("poster"), first["data-poster"])
+        self.assertEqual(video.get("src"), first["data-video-lac"])
+        self.assertEqual(video.get("poster"), first["data-poster-lac"])
         self.assertIsNotNone(soup.select_one("#gallery-toggle"))
 
     def test_placeholder_copy(self):

@@ -111,41 +111,61 @@ function setupGallery() {
   var caption = root.querySelector("#gallery-caption");
   var tabs = Array.prototype.slice.call(root.querySelectorAll("[role=tab]"));
   var panels = Array.prototype.slice.call(root.querySelectorAll("[role=tabpanel]"));
-  var cards = Array.prototype.slice.call(root.querySelectorAll(".clip-card"));
-  var selected = root.querySelector(".clip-card.is-selected");
+
+  function activePanel() {
+    for (var i = 0; i < panels.length; i++) {
+      if (!panels[i].hidden) return panels[i];
+    }
+    return panels[0];
+  }
+
+  function pressed(panel, attr) {
+    return panel.querySelector(".gallery-option[" + attr + '][aria-pressed="true"]');
+  }
+
+  function setPressed(button) {
+    var group = button.parentElement;
+    Array.prototype.forEach.call(group.querySelectorAll(".gallery-option"), function (b) {
+      b.setAttribute("aria-pressed", b === button ? "true" : "false");
+    });
+  }
 
   function sync() {
     toggle.classList.toggle("is-playing", !video.paused);
     toggle.setAttribute("aria-label", video.paused ? "Play selected clip" : "Pause selected clip");
   }
 
-  function select(card, autoplay) {
-    if (!card) return;
-    cards.forEach(function (c) {
-      var on = c === card;
-      c.classList.toggle("is-selected", on);
-      c.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    selected = card;
-    caption.textContent = card.getAttribute("data-caption");
-    video.setAttribute("aria-label", "Placeholder: " + card.getAttribute("data-caption") + ".");
+  function apply(autoplay) {
+    var panel = activePanel();
+    var method = pressed(panel, "data-method");
+    var task = pressed(panel, "data-task");
+    if (!panel || !method || !task) return;
+    var key = method.getAttribute("data-method");
+    var text = panel.getAttribute("data-group-label") + " · " +
+      task.textContent.trim() + " · " + method.textContent.trim();
+    caption.textContent = text;
+    video.setAttribute("aria-label", "Placeholder: " + text + ".");
     video.pause();
-    video.setAttribute("src", card.getAttribute("data-video"));
-    video.setAttribute("poster", card.getAttribute("data-poster"));
+    video.setAttribute("src", task.getAttribute("data-video-" + key));
+    video.setAttribute("poster", task.getAttribute("data-poster-" + key));
     video.load();
     sync();
     if (autoplay) video.play().catch(function () {});
   }
 
   function activateTab(tab) {
+    var current = pressed(activePanel(), "data-method");
+    var methodKey = current ? current.getAttribute("data-method") : "lac";
     tabs.forEach(function (t) {
       t.setAttribute("aria-selected", t === tab ? "true" : "false");
     });
     panels.forEach(function (panel) {
       panel.hidden = panel.id !== tab.getAttribute("aria-controls");
     });
-    var panel = document.getElementById(tab.getAttribute("aria-controls"));
-    select(panel && panel.querySelector(".clip-card"), false);
+    var panel = activePanel();
+    var method = panel.querySelector('[data-method="' + methodKey + '"]');
+    if (method) setPressed(method);
+    apply(false);
   }
 
   tabs.forEach(function (tab, index) {
@@ -161,14 +181,10 @@ function setupGallery() {
     });
   });
 
-  cards.forEach(function (card) {
-    card.addEventListener("click", function () {
-      if (card === selected) {
-        if (video.paused) video.play().catch(function () {});
-        else video.pause();
-        return;
-      }
-      select(card, true);
+  Array.prototype.forEach.call(root.querySelectorAll(".gallery-option"), function (button) {
+    button.addEventListener("click", function () {
+      setPressed(button);
+      apply(true);
     });
   });
 

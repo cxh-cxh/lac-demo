@@ -759,22 +759,22 @@ git commit -m "docs: add site checker, README, and local preview notes"
 - Modify: `index.html`, `assets/css/style.css`, `assets/js/main.js`
 
 **Interfaces:**
-- `#results` contains `.gallery-tabs [role=tab]` ×4, one `#gallery-video`, `.gallery-caption`, `.gallery-panel [role=tabpanel]` ×4, `.clip-card` ×8 per panel.
-- Cards expose `data-video`, `data-poster`, `data-caption`; one card carries `is-selected` + `aria-pressed="true"`.
-- `setupGallery()` handles tabs, card selection, source swap, play/pause, and `aria-pressed`.
+- `#results` contains `.gallery-tabs [role=tab]` ×4, one `#gallery-video`, `.gallery-caption`, `.gallery-panel [role=tabpanel]` ×4, and two `.control-row` groups per panel (Model ×2, Task ×4).
+- Task options expose `data-video-lac`, `data-poster-lac`, `data-video-zero`, `data-poster-zero`; one option per row carries `aria-pressed="true"`.
+- `setupGallery()` handles tabs, option selection, source swap, play/pause, and `aria-pressed`.
 
 - [ ] **Step 1: Replace the old `.results-grid` markup with the gallery.**
-- [ ] **Step 2: Add gallery CSS** (tabs, stage, 16:9 player, 4/2/1-column card grid, selected state, placeholder badge, mobile tab scroll).
+- [ ] **Step 2: Add gallery CSS** (tabs, stage, 16:9 player, pill option rows, placeholder badge, mobile tab scroll).
 - [ ] **Step 3: Implement `setupGallery()`** and call it on `DOMContentLoaded`.
-- [ ] **Step 4: Browser check** tabs, cards, play/pause, keyboard focus, 390px overflow, console clean.
+- [ ] **Step 4: Browser check** tabs, options, play/pause, keyboard focus, 390px overflow, console clean.
 
 ### Task 10: Tests, checker, docs
 
 **Files:**
 - Modify: `tests/test_site.py`, `scripts/check_site.py`, `README.md`
 
-- [ ] **Step 1: Replace the RESULTS tests** with gallery structure tests (4 tabs, 32 cards, unique slots, main video, no `.task-card`/`.badge`).
-- [ ] **Step 2: Update `check_site.py`** to expect 8 `<video>` (hero + 6 follow + 1 gallery), 32 placeholder clips, `data-video` references, and the placeholder-badge copy.
+- [ ] **Step 1: Replace the RESULTS tests** with gallery structure tests (4 tabs, 24 options, 16 task buttons with four variants, main video, no `.task-card`/`.badge`).
+- [ ] **Step 2: Update `check_site.py`** to expect 8 `<video>` (hero + 6 follow + 1 gallery), 32 placeholder clips, per-task `data-video-*` references, and the placeholder-badge copy.
 - [ ] **Step 3: Update README** with the gallery, placeholder status, and how to swap in final clips.
 - [ ] **Step 4: Run `python -m unittest discover -s tests` and `python scripts/check_site.py`; commit.**
 

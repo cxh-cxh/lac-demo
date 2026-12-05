@@ -341,7 +341,7 @@
       <div class="gallery">
         <p class="gallery-label">Experiment</p>
         <div class="gallery-tabs" role="tablist" aria-label="Real-robot experiments">
-        <button class="gallery-tab is-active" id="tab-standard" type="button" role="tab"
+        <button class="gallery-tab" id="tab-standard" type="button" role="tab"
           aria-selected="true" aria-controls="panel-standard">Standard</button>
         <button class="gallery-tab" id="tab-unseen-object" type="button" role="tab"
           aria-selected="false" aria-controls="panel-unseen-object">Unseen objects</button>
@@ -363,185 +363,129 @@
           <p class="gallery-honesty">Placeholder slates are not experimental results.</p>
         </div>
 
-        <div class="gallery-panels">
-      <div class="gallery-panel" id="panel-standard" role="tabpanel" aria-labelledby="tab-standard">
+        <div class="gallery-controls">
+      <div class="gallery-panel" id="panel-standard" role="tabpanel" aria-labelledby="tab-standard" data-group-label="Standard">
         <p class="gallery-note">Four seen tasks with the original objects and tabletop.</p>
-        <div class="gallery-grid">
-            <button class="clip-card is-selected" type="button" aria-pressed="true"
-              data-video="assets/video/ph_standard_tube_lac.mp4" data-poster="assets/img/ph_standard_tube_lac.jpg" data-caption="Standard · Tube transfer · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tube_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_standard_tube_zero.mp4" data-poster="assets/img/ph_standard_tube_zero.jpg" data-caption="Standard · Tube transfer · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tube_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_standard_tray_lac.mp4" data-poster="assets/img/ph_standard_tray_lac.jpg" data-caption="Standard · Tray arrangement · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tray_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_standard_tray_zero.mp4" data-poster="assets/img/ph_standard_tray_zero.jpg" data-caption="Standard · Tray arrangement · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tray_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_standard_drawer_lac.mp4" data-poster="assets/img/ph_standard_drawer_lac.jpg" data-caption="Standard · Drawer storage · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_drawer_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_standard_drawer_zero.mp4" data-poster="assets/img/ph_standard_drawer_zero.jpg" data-caption="Standard · Drawer storage · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_drawer_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_standard_tower_lac.mp4" data-poster="assets/img/ph_standard_tower_lac.jpg" data-caption="Standard · Tower building · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tower_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_standard_tower_zero.mp4" data-poster="assets/img/ph_standard_tower_zero.jpg" data-caption="Standard · Tower building · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_standard_tower_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
+        <div class="control-row">
+          <span class="control-label">Model</span>
+          <div class="option-group" role="group" aria-label="Model">
+            <button class="gallery-option" type="button" data-method="lac" aria-pressed="true">LAC</button>
+            <button class="gallery-option" type="button" data-method="zero" aria-pressed="false">Zero-WAM</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Task</span>
+          <div class="option-group" role="group" aria-label="Task">
+            <button class="gallery-option" type="button" data-task="tube"
+              data-video-lac="assets/video/ph_standard_tube_lac.mp4" data-poster-lac="assets/img/ph_standard_tube_lac.jpg"
+              data-video-zero="assets/video/ph_standard_tube_zero.mp4" data-poster-zero="assets/img/ph_standard_tube_zero.jpg"
+              aria-pressed="true">Tube transfer</button>
+            <button class="gallery-option" type="button" data-task="tray"
+              data-video-lac="assets/video/ph_standard_tray_lac.mp4" data-poster-lac="assets/img/ph_standard_tray_lac.jpg"
+              data-video-zero="assets/video/ph_standard_tray_zero.mp4" data-poster-zero="assets/img/ph_standard_tray_zero.jpg"
+              aria-pressed="false">Tray arrangement</button>
+            <button class="gallery-option" type="button" data-task="drawer"
+              data-video-lac="assets/video/ph_standard_drawer_lac.mp4" data-poster-lac="assets/img/ph_standard_drawer_lac.jpg"
+              data-video-zero="assets/video/ph_standard_drawer_zero.mp4" data-poster-zero="assets/img/ph_standard_drawer_zero.jpg"
+              aria-pressed="false">Drawer storage</button>
+            <button class="gallery-option" type="button" data-task="tower"
+              data-video-lac="assets/video/ph_standard_tower_lac.mp4" data-poster-lac="assets/img/ph_standard_tower_lac.jpg"
+              data-video-zero="assets/video/ph_standard_tower_zero.mp4" data-poster-zero="assets/img/ph_standard_tower_zero.jpg"
+              aria-pressed="false">Tower building</button>
+          </div>
         </div>
       </div>
-      <div class="gallery-panel" id="panel-unseen-object" role="tabpanel" aria-labelledby="tab-unseen-object" hidden>
+      <div class="gallery-panel" id="panel-unseen-object" role="tabpanel" aria-labelledby="tab-unseen-object" data-group-label="Unseen objects" hidden>
         <p class="gallery-note">Held-out object instances for the same four tasks.</p>
-        <div class="gallery-grid">
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-object_tube_lac.mp4" data-poster="assets/img/ph_unseen-object_tube_lac.jpg" data-caption="Unseen objects · Tube transfer · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tube_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-object_tube_zero.mp4" data-poster="assets/img/ph_unseen-object_tube_zero.jpg" data-caption="Unseen objects · Tube transfer · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tube_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-object_tray_lac.mp4" data-poster="assets/img/ph_unseen-object_tray_lac.jpg" data-caption="Unseen objects · Tray arrangement · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tray_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-object_tray_zero.mp4" data-poster="assets/img/ph_unseen-object_tray_zero.jpg" data-caption="Unseen objects · Tray arrangement · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tray_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-object_drawer_lac.mp4" data-poster="assets/img/ph_unseen-object_drawer_lac.jpg" data-caption="Unseen objects · Drawer storage · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_drawer_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-object_drawer_zero.mp4" data-poster="assets/img/ph_unseen-object_drawer_zero.jpg" data-caption="Unseen objects · Drawer storage · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_drawer_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-object_tower_lac.mp4" data-poster="assets/img/ph_unseen-object_tower_lac.jpg" data-caption="Unseen objects · Tower building · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tower_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-object_tower_zero.mp4" data-poster="assets/img/ph_unseen-object_tower_zero.jpg" data-caption="Unseen objects · Tower building · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-object_tower_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
+        <div class="control-row">
+          <span class="control-label">Model</span>
+          <div class="option-group" role="group" aria-label="Model">
+            <button class="gallery-option" type="button" data-method="lac" aria-pressed="true">LAC</button>
+            <button class="gallery-option" type="button" data-method="zero" aria-pressed="false">Zero-WAM</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Task</span>
+          <div class="option-group" role="group" aria-label="Task">
+            <button class="gallery-option" type="button" data-task="tube"
+              data-video-lac="assets/video/ph_unseen-object_tube_lac.mp4" data-poster-lac="assets/img/ph_unseen-object_tube_lac.jpg"
+              data-video-zero="assets/video/ph_unseen-object_tube_zero.mp4" data-poster-zero="assets/img/ph_unseen-object_tube_zero.jpg"
+              aria-pressed="true">Tube transfer</button>
+            <button class="gallery-option" type="button" data-task="tray"
+              data-video-lac="assets/video/ph_unseen-object_tray_lac.mp4" data-poster-lac="assets/img/ph_unseen-object_tray_lac.jpg"
+              data-video-zero="assets/video/ph_unseen-object_tray_zero.mp4" data-poster-zero="assets/img/ph_unseen-object_tray_zero.jpg"
+              aria-pressed="false">Tray arrangement</button>
+            <button class="gallery-option" type="button" data-task="drawer"
+              data-video-lac="assets/video/ph_unseen-object_drawer_lac.mp4" data-poster-lac="assets/img/ph_unseen-object_drawer_lac.jpg"
+              data-video-zero="assets/video/ph_unseen-object_drawer_zero.mp4" data-poster-zero="assets/img/ph_unseen-object_drawer_zero.jpg"
+              aria-pressed="false">Drawer storage</button>
+            <button class="gallery-option" type="button" data-task="tower"
+              data-video-lac="assets/video/ph_unseen-object_tower_lac.mp4" data-poster-lac="assets/img/ph_unseen-object_tower_lac.jpg"
+              data-video-zero="assets/video/ph_unseen-object_tower_zero.mp4" data-poster-zero="assets/img/ph_unseen-object_tower_zero.jpg"
+              aria-pressed="false">Tower building</button>
+          </div>
         </div>
       </div>
-      <div class="gallery-panel" id="panel-unseen-background" role="tabpanel" aria-labelledby="tab-unseen-background" hidden>
+      <div class="gallery-panel" id="panel-unseen-background" role="tabpanel" aria-labelledby="tab-unseen-background" data-group-label="Unseen backgrounds" hidden>
         <p class="gallery-note">Same tasks and objects, with the tablecloth replaced.</p>
-        <div class="gallery-grid">
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-background_tube_lac.mp4" data-poster="assets/img/ph_unseen-background_tube_lac.jpg" data-caption="Unseen backgrounds · Tube transfer · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tube_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-background_tube_zero.mp4" data-poster="assets/img/ph_unseen-background_tube_zero.jpg" data-caption="Unseen backgrounds · Tube transfer · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tube_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tube transfer</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-background_tray_lac.mp4" data-poster="assets/img/ph_unseen-background_tray_lac.jpg" data-caption="Unseen backgrounds · Tray arrangement · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tray_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-background_tray_zero.mp4" data-poster="assets/img/ph_unseen-background_tray_zero.jpg" data-caption="Unseen backgrounds · Tray arrangement · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tray_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tray arrangement</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-background_drawer_lac.mp4" data-poster="assets/img/ph_unseen-background_drawer_lac.jpg" data-caption="Unseen backgrounds · Drawer storage · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_drawer_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-background_drawer_zero.mp4" data-poster="assets/img/ph_unseen-background_drawer_zero.jpg" data-caption="Unseen backgrounds · Drawer storage · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_drawer_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Drawer storage</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-background_tower_lac.mp4" data-poster="assets/img/ph_unseen-background_tower_lac.jpg" data-caption="Unseen backgrounds · Tower building · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tower_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_unseen-background_tower_zero.mp4" data-poster="assets/img/ph_unseen-background_tower_zero.jpg" data-caption="Unseen backgrounds · Tower building · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_unseen-background_tower_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">Tower building</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
+        <div class="control-row">
+          <span class="control-label">Model</span>
+          <div class="option-group" role="group" aria-label="Model">
+            <button class="gallery-option" type="button" data-method="lac" aria-pressed="true">LAC</button>
+            <button class="gallery-option" type="button" data-method="zero" aria-pressed="false">Zero-WAM</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Task</span>
+          <div class="option-group" role="group" aria-label="Task">
+            <button class="gallery-option" type="button" data-task="tube"
+              data-video-lac="assets/video/ph_unseen-background_tube_lac.mp4" data-poster-lac="assets/img/ph_unseen-background_tube_lac.jpg"
+              data-video-zero="assets/video/ph_unseen-background_tube_zero.mp4" data-poster-zero="assets/img/ph_unseen-background_tube_zero.jpg"
+              aria-pressed="true">Tube transfer</button>
+            <button class="gallery-option" type="button" data-task="tray"
+              data-video-lac="assets/video/ph_unseen-background_tray_lac.mp4" data-poster-lac="assets/img/ph_unseen-background_tray_lac.jpg"
+              data-video-zero="assets/video/ph_unseen-background_tray_zero.mp4" data-poster-zero="assets/img/ph_unseen-background_tray_zero.jpg"
+              aria-pressed="false">Tray arrangement</button>
+            <button class="gallery-option" type="button" data-task="drawer"
+              data-video-lac="assets/video/ph_unseen-background_drawer_lac.mp4" data-poster-lac="assets/img/ph_unseen-background_drawer_lac.jpg"
+              data-video-zero="assets/video/ph_unseen-background_drawer_zero.mp4" data-poster-zero="assets/img/ph_unseen-background_drawer_zero.jpg"
+              aria-pressed="false">Drawer storage</button>
+            <button class="gallery-option" type="button" data-task="tower"
+              data-video-lac="assets/video/ph_unseen-background_tower_lac.mp4" data-poster-lac="assets/img/ph_unseen-background_tower_lac.jpg"
+              data-video-zero="assets/video/ph_unseen-background_tower_zero.mp4" data-poster-zero="assets/img/ph_unseen-background_tower_zero.jpg"
+              aria-pressed="false">Tower building</button>
+          </div>
         </div>
       </div>
-      <div class="gallery-panel" id="panel-new-task" role="tabpanel" aria-labelledby="tab-new-task" hidden>
+      <div class="gallery-panel" id="panel-new-task" role="tabpanel" aria-labelledby="tab-new-task" data-group-label="New tasks" hidden>
         <p class="gallery-note">Tasks held out from post-training.</p>
-        <div class="gallery-grid">
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_new-task_task-1_lac.mp4" data-poster="assets/img/ph_new-task_task-1_lac.jpg" data-caption="New tasks · New task 1 · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-1_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">New task 1</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_new-task_task-1_zero.mp4" data-poster="assets/img/ph_new-task_task-1_zero.jpg" data-caption="New tasks · New task 1 · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-1_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">New task 1</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_new-task_task-2_lac.mp4" data-poster="assets/img/ph_new-task_task-2_lac.jpg" data-caption="New tasks · New task 2 · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-2_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">New task 2</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_new-task_task-2_zero.mp4" data-poster="assets/img/ph_new-task_task-2_zero.jpg" data-caption="New tasks · New task 2 · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-2_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">New task 2</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_new-task_task-3_lac.mp4" data-poster="assets/img/ph_new-task_task-3_lac.jpg" data-caption="New tasks · New task 3 · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-3_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">New task 3</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_new-task_task-3_zero.mp4" data-poster="assets/img/ph_new-task_task-3_zero.jpg" data-caption="New tasks · New task 3 · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-3_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">New task 3</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_new-task_task-4_lac.mp4" data-poster="assets/img/ph_new-task_task-4_lac.jpg" data-caption="New tasks · New task 4 · LAC">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-4_lac.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">New task 4</span><span class="method method--lac">LAC</span></span>
-            </button>
-            <button class="clip-card" type="button" aria-pressed="false"
-              data-video="assets/video/ph_new-task_task-4_zero.mp4" data-poster="assets/img/ph_new-task_task-4_zero.jpg" data-caption="New tasks · New task 4 · Zero-WAM">
-              <span class="clip-thumb"><img loading="lazy" src="assets/img/ph_new-task_task-4_zero.jpg" alt="" width="640" height="360"></span>
-              <span class="clip-meta"><span class="clip-task">New task 4</span><span class="method method--zero">Zero-WAM</span></span>
-            </button>
+        <div class="control-row">
+          <span class="control-label">Model</span>
+          <div class="option-group" role="group" aria-label="Model">
+            <button class="gallery-option" type="button" data-method="lac" aria-pressed="true">LAC</button>
+            <button class="gallery-option" type="button" data-method="zero" aria-pressed="false">Zero-WAM</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Task</span>
+          <div class="option-group" role="group" aria-label="Task">
+            <button class="gallery-option" type="button" data-task="task-1"
+              data-video-lac="assets/video/ph_new-task_task-1_lac.mp4" data-poster-lac="assets/img/ph_new-task_task-1_lac.jpg"
+              data-video-zero="assets/video/ph_new-task_task-1_zero.mp4" data-poster-zero="assets/img/ph_new-task_task-1_zero.jpg"
+              aria-pressed="true">New task 1</button>
+            <button class="gallery-option" type="button" data-task="task-2"
+              data-video-lac="assets/video/ph_new-task_task-2_lac.mp4" data-poster-lac="assets/img/ph_new-task_task-2_lac.jpg"
+              data-video-zero="assets/video/ph_new-task_task-2_zero.mp4" data-poster-zero="assets/img/ph_new-task_task-2_zero.jpg"
+              aria-pressed="false">New task 2</button>
+            <button class="gallery-option" type="button" data-task="task-3"
+              data-video-lac="assets/video/ph_new-task_task-3_lac.mp4" data-poster-lac="assets/img/ph_new-task_task-3_lac.jpg"
+              data-video-zero="assets/video/ph_new-task_task-3_zero.mp4" data-poster-zero="assets/img/ph_new-task_task-3_zero.jpg"
+              aria-pressed="false">New task 3</button>
+            <button class="gallery-option" type="button" data-task="task-4"
+              data-video-lac="assets/video/ph_new-task_task-4_lac.mp4" data-poster-lac="assets/img/ph_new-task_task-4_lac.jpg"
+              data-video-zero="assets/video/ph_new-task_task-4_zero.mp4" data-poster-zero="assets/img/ph_new-task_task-4_zero.jpg"
+              aria-pressed="false">New task 4</button>
+          </div>
         </div>
       </div>
         </div>
