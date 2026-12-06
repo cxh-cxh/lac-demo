@@ -1,0 +1,102 @@
+{
+  "source": {
+    "viz": "episode_0011_reference_viz.png",
+    "video": "WIN_20261025_19_19_38_Pro.mp4",
+    "fps": 29.97,
+    "max_frame": 190
+  },
+  "queries": [
+    {
+      "t": "t0",
+      "step": 0,
+      "start": 15.4,
+      "end": 33.9,
+      "start_frame": 15,
+      "end_frame": 34,
+      "obs": "assets/img/select_obs_01.jpg",
+      "start_img": "assets/img/select_start_01.jpg",
+      "end_img": "assets/img/select_end_01.jpg"
+    },
+    {
+      "t": "t2",
+      "step": 60,
+      "start": 41.9,
+      "end": 55.6,
+      "start_frame": 42,
+      "end_frame": 56,
+      "obs": "assets/img/select_obs_02.jpg",
+      "start_img": "assets/img/select_start_02.jpg",
+      "end_img": "assets/img/select_end_02.jpg"
+    },
+    {
+      "t": "t4",
+      "step": 120,
+      "start": 70.7,
+      "end": 84.6,
+      "start_frame": 71,
+      "end_frame": 85,
+      "obs": "assets/img/select_obs_03.jpg",
+      "start_img": "assets/img/select_start_03.jpg",
+      "end_img": "assets/img/select_end_03.jpg"
+    },
+    {
+      "t": "t6",
+      "step": 180,
+      "start": 107.1,
+      "end": 124.7,
+      "start_frame": 107,
+      "end_frame": 125,
+      "obs": "assets/img/select_obs_04.jpg",
+      "start_img": "assets/img/select_start_04.jpg",
+      "end_img": "assets/img/select_end_04.jpg"
+    },
+    {
+      "t": "t8",
+      "step": 240,
+      "start": 133.5,
+      "end": 152.5,
+      "start_frame": 133,
+      "end_frame": 153,
+      "obs": "assets/img/select_obs_05.jpg",
+      "start_img": "assets/img/select_start_05.jpg",
+      "end_img": "assets/img/select_end_05.jpg"
+    },
+    {
+      "t": "t10",
+      "step": 300,
+      "start": 170.1,
+      "end": 184.7,
+      "start_frame": 170,
+      "end_frame": 185,
+      "obs": "assets/img/select_obs_06.jpg",
+      "start_img": "assets/img/select_start_06.jpg",
+      "end_img": "assets/img/select_end_06.jpg"
+    }
+  ],
+  "timeline": [
+    {
+      "frame": 0,
+      "image": "assets/img/select_ref_01.jpg"
+    },
+    {
+      "frame": 38,
+      "image": "assets/img/select_ref_02.jpg"
+    },
+    {
+      "frame": 76,
+      "image": "assets/img/select_ref_03.jpg"
+    },
+    {
+      "frame": 114,
+      "image": "assets/img/select_ref_04.jpg"
+    },
+    {
+      "frame": 152,
+      "image": "assets/img/select_ref_05.jpg"
+    },
+    {
+      "frame": 190,
+      "image": "assets/img/select_ref_06.jpg"
+    }
+  ]
+}

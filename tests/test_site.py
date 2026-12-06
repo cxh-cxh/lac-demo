@@ -29,15 +29,45 @@ class TestHero(unittest.TestCase):
 
 
 class TestSelect(unittest.TestCase):
-    def test_timeline_has_ten_frames(self):
-        self.assertEqual(len(soup.select("#select img.ref-frame")), 10)
-        self.assertTrue(all(img.has_attr("alt") for img in soup.select("#select img.ref-frame")))
+    def test_timeline_has_six_reference_frames(self):
+        frames = soup.select("#select .select-ref figure")
+        self.assertEqual(len(frames), 6)
+        self.assertEqual([f.select_one("figcaption").get_text(strip=True) for f in frames],
+                         ["f0", "f38", "f76", "f114", "f152", "f190"])
+        self.assertTrue(all(f.select_one("img").has_attr("alt") for f in frames))
 
-    def test_select_copy_and_assets(self):
+    def test_six_query_rows(self):
+        rows = soup.select("#select .select-row")
+        self.assertEqual(len(rows), 6)
+        self.assertEqual([r.get("data-query") for r in rows],
+                         ["t0 · step 0", "t2 · step 60", "t4 · step 120",
+                          "t6 · step 180", "t8 · step 240", "t10 · step 300"])
+        self.assertEqual([r.get("data-start-frame") for r in rows],
+                         ["15", "42", "71", "107", "133", "170"])
+        self.assertEqual([r.get("data-end-frame") for r in rows],
+                         ["34", "56", "85", "125", "153", "185"])
+        for row in rows:
+            for attr in ("data-obs", "data-start-img", "data-end-img"):
+                self.assertTrue(row.get(attr).startswith("assets/img/select_"))
+
+    def test_one_row_selected_and_detail_matches(self):
+        rows = soup.select("#select .select-row")
+        selected = [r for r in rows if r.get("aria-pressed") == "true"]
+        self.assertEqual(len(selected), 1)
+        self.assertIs(selected[0], rows[0])
+        self.assertEqual(soup.select_one("#select-start-label").get_text(strip=True), "f15")
+        self.assertEqual(soup.select_one("#select-end-label").get_text(strip=True), "f34")
+        self.assertEqual(soup.select_one("#select-query-label").get_text(strip=True), "t0 · step 0")
+        self.assertEqual(soup.select_one("#select-start")["src"], rows[0]["data-start-img"])
+        self.assertEqual(soup.select_one("#select-end")["src"], rows[0]["data-end-img"])
+
+    def test_select_copy_and_removed_animation(self):
         text = soup.select_one("#select").get_text(" ", strip=True)
-        self.assertIn("re-localized from every new frame", text.lower())
-        for name in ("observation.png", "attention_current.png"):
-            self.assertIn(name, str(soup.select_one("#select")))
+        self.assertIn("re-localized each time", text)
+        self.assertIn("Start and end are frame indices", text)
+        self.assertEqual(soup.select("#select .bracket"), [])
+        self.assertEqual(soup.select("#select .timeline"), [])
+        self.assertEqual(soup.select("#select .obs-stack"), [])
 
 
 class TestExtract(unittest.TestCase):
@@ -86,7 +116,7 @@ class TestVideos(unittest.TestCase):
 
     def test_below_fold_images_are_lazy(self):
         imgs = soup.select("img")
-        self.assertEqual(len(imgs), 18)  # diagrams and reference frames
+        self.assertEqual(len(imgs), 21)  # SELECT 15 + diagrams/frames 6
         for img in imgs:
             self.assertEqual(img.get("loading"), "lazy")
 

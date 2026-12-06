@@ -93,11 +93,7 @@
 
 ### 5.3 01 · SELECT
 
-- kicker：`01 · SELECT`
-- H2：`Which stage should the robot consult?`
-- 正文：`The locator reads the current observation and predicts the matching interval in the human video. The interval is re-localized from every new frame — not advanced at a fixed rate.`
-- 视觉：左侧 human reference 时间轴，10 张 640×480 帧缩略图等距排列，橙色括号标出 `ŝ` 到 `ê`；右侧是当前观测帧（`image11.png`）和落在当前观测上的 DINO 注意力热力图（`image12.png`）；下方 `Locator` 与 `DINO` 两个节点用橙色箭头连接。
-- 微动效：括号每 5 秒在时间轴上换一个区间，表达“每帧重新定位”；`prefers-reduced-motion` 时静止。
+- 2026-12-07 重做，见 §14。旧的“单个 observation + 一个动画括号 + attention 面板”已被多 query 时间轴取代。
 
 ### 5.4 02 · EXTRACT
 
@@ -303,4 +299,73 @@ TASK    [ Tube transfer ] [ Tray arrangement ] [ Drawer storage ] [ Tower buildi
 
 - 不把占位片段伪装成实验结果，不在占位阶段新增数字或结论。
 - 不引入构建步骤或后端；画廊仍由 `main.js` 渐进增强。
+
+## 14. SELECT 重做（2026-12-07）
+
+**需求**：把 SELECT 从“单个 observation + 一个括号”改成“一串机器人执行 observation，每个在同一 human 视频时间轴上对应自己的 start/end”。
+
+**方案选择**：A（推荐并已确认）是单时间轴 + 多行区间；B（单时间轴叠色条）未采用，因为同时只能看清一个区间。
+
+**数据（真实 locator 输出，不编造）**
+
+`C:\Users\cxh17\Downloads\episode_0011_reference_viz.png`：transfer tube 2 / Episode 11 / 6 policy queries。
+
+| query | step | interval (float) | start frame | end frame |
+|---|---|---|---|---|
+| t0 | 0 | [15.4, 33.9] | 15 | 34 |
+| t2 | 60 | [41.9, 55.6] | 42 | 56 |
+| t4 | 120 | [70.7, 84.6] | 71 | 85 |
+| t6 | 180 | [107.1, 124.7] | 107 | 125 |
+| t8 | 240 | [133.5, 152.5] | 133 | 153 |
+| t10 | 300 | [170.1, 184.7] | 170 | 185 |
+
+Reference video：`C:\Users\cxh17\Pictures\Camera Roll\4\4-2\WIN_20261025_19_19_38_Pro.mp4`，640×480，29.97 fps，8.12s；页面只使用 frame 0–190。
+
+**布局**
+
+```
+01 · SELECT
+Which stage should the robot consult?
+At every policy query ... re-localized, not advanced on a schedule.
+
+HUMAN REFERENCE · frames 0–190
+[f0] [f38] [f76] [f114] [f152] [f190]
+
+t0  [obs]  ├─[15–34]───────────────────────┤
+t2  [obs]  ────────├─[42–56]──────────────┤
+t4  [obs]  ───────────────├─[71–85]───────┤
+t6  [obs]  ─────────────────────├─[107–125]
+t8  [obs]  ──────────────────────────├─[133–153]
+t10 [obs]  ────────────────────────────────├─[170–185]
+
+SELECTED QUERY t0 · step 0
+start f15 [img]        end f34 [img]
+```
+
+- 时间轴帧带只出现一次；6 行共用 0–190 的横轴。
+- 每行左侧是 1:1 observation 缩略图，右侧是 bar + 两端 tick + 区间文字。
+- 6 行都是 `<button>`；默认选 t0。点击/键盘选中后，bar 变深色，下方 detail 换成该 query 的 start/end 大图与 frame 号。
+- 桌面 6 帧时间轴；移动端时间轴带宽 6 帧，行内仍用 38px query + 44px observation 列，不横向滚动。
+- 标题、kicker 和“re-localized”正文保留。
+
+**移除**
+
+- 旧的 10 帧 `ref_frame_01..10` 时间轴和橙色动画括号。
+- 右侧 observation + DINO attention 面板，以及 `Current observation → DINO → Locator → Reference interval` 流程条。
+- `setupLocator()` 及其 5 秒定时器；改为 `setupSelect()`。
+- `ref_frame_02/04` 仍供 EXTRACT 使用，其余旧帧保留但不再被 SELECT 引用。
+
+**素材**
+
+`scripts/build_select_assets.py --viz <png> --video <mp4> --out .`：
+
+- 从 composite 的固定网格裁出 6 张 observation（480×480 → 240×240 JPEG）和 6 对 start/end。
+- 从 reference video 抽 6 帧（0, 38, 76, 114, 152, 190），320×240 JPEG。
+- 写入 `assets/img/select_obs_01..06.jpg`、`select_start_01..06.jpg`、`select_end_01..06.jpg`、`select_ref_01..06.jpg` 和 `assets/select.json`。
+
+**非目标**
+
+- 不把不同 episode 的帧混进这一条时间轴。
+- 不添加自动播放动画；区间推进由 6 行静态 bar 表达。
+- 不改 EXTRACT/ADAPT/FOLLOW/RESULTS 的内容。
 

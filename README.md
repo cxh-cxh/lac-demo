@@ -45,6 +45,19 @@ python scripts/build_placeholders.py --out .
 
 It writes `assets/video/ph_*.mp4`, `assets/img/ph_*.jpg`, and `assets/placeholders.json`. To swap in real clips, replace the four path attributes on the matching task button (`data-video-lac`, `data-poster-lac`, `data-video-zero`, `data-poster-zero`) in `index.html`; no JS changes are needed.
 
+## Rebuild the SELECT timeline
+
+The six-query localization timeline is cropped from the episode 11 reference visualization and the matching human video:
+
+```bash
+python scripts/build_select_assets.py \
+  --viz "C:/Users/cxh17/Downloads/episode_0011_reference_viz.png" \
+  --video "C:/Users/cxh17/Pictures/Camera Roll/4/4-2/WIN_20261025_19_19_38_Pro.mp4" \
+  --out .
+```
+
+It writes `assets/img/select_obs_*.jpg`, `select_start_*.jpg`, `select_end_*.jpg`, `select_ref_*.jpg`, and `assets/select.json` (six queries, frame intervals, and timeline samples).
+
 The media-to-slide mapping and the copy for each section live in [`docs/superpowers/specs/2026-12-02-lac-demo-site-design.md`](docs/superpowers/specs/2026-12-02-lac-demo-site-design.md). All numbers come from the 1127 deck.
 
 ## Checks

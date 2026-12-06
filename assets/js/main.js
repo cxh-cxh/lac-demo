@@ -1,31 +1,40 @@
 /* LAC demo site — progressive enhancement only. Plain deferred script, no modules. */
 
-function setupLocator(root) {
-  var bracket = root.querySelector(".bracket");
-  if (!bracket) return;
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var states = [
-    { start: 12, end: 38 },
-    { start: 34, end: 58 },
-    { start: 56, end: 82 }
-  ];
+function setupSelect() {
+  var root = document.getElementById("select");
+  if (!root) return;
+  var rows = Array.prototype.slice.call(root.querySelectorAll(".select-row"));
+  if (!rows.length) return;
+  var obs = document.getElementById("select-obs");
+  var start = document.getElementById("select-start");
+  var end = document.getElementById("select-end");
+  var startLabel = document.getElementById("select-start-label");
+  var endLabel = document.getElementById("select-end-label");
+  var queryLabel = document.getElementById("select-query-label");
 
-  function place(state) {
-    bracket.style.left = state.start + "%";
-    bracket.style.width = (state.end - state.start) + "%";
+  function select(row) {
+    rows.forEach(function (r) {
+      r.setAttribute("aria-pressed", r === row ? "true" : "false");
+    });
+    var query = row.getAttribute("data-query");
+    var startFrame = row.getAttribute("data-start-frame");
+    var endFrame = row.getAttribute("data-end-frame");
+    obs.setAttribute("src", row.getAttribute("data-obs"));
+    obs.setAttribute("alt", "Robot observation at query " + query);
+    start.setAttribute("src", row.getAttribute("data-start-img"));
+    start.setAttribute("alt", "Predicted reference start frame " + startFrame);
+    end.setAttribute("src", row.getAttribute("data-end-img"));
+    end.setAttribute("alt", "Predicted reference end frame " + endFrame);
+    startLabel.textContent = "f" + startFrame;
+    endLabel.textContent = "f" + endFrame;
+    queryLabel.textContent = query;
   }
 
-  var start = parseFloat(bracket.dataset.start);
-  var end = parseFloat(bracket.dataset.end);
-  if (!isNaN(start) && !isNaN(end)) place({ start: start, end: end });
+  rows.forEach(function (row) {
+    row.addEventListener("click", function () { select(row); });
+  });
 
-  if (reduced) return;
-
-  var index = 0;
-  window.setInterval(function () {
-    index = (index + 1) % states.length;
-    place(states[index]);
-  }, 5000);
+  select(root.querySelector('.select-row[aria-pressed="true"]') || rows[0]);
 }
 
 function setupVideos() {
@@ -100,7 +109,7 @@ function setupVideos() {
   }
 }
 
-window.setupLocator = setupLocator;
+window.setupSelect = setupSelect;
 window.setupVideos = setupVideos;
 
 function setupGallery() {
@@ -253,8 +262,7 @@ window.setupRail = setupRail;
 window.setupReveal = setupReveal;
 
 document.addEventListener("DOMContentLoaded", function () {
-  var select = document.getElementById("select");
-  if (select) setupLocator(select);
+  setupSelect();
   setupVideos();
   setupGallery();
   setupRail();

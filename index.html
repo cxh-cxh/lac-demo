@@ -73,48 +73,120 @@
     <div class="wrap">
       <p class="kicker">01 · SELECT</p>
       <h2 class="h2">Which stage should the robot consult?</h2>
-      <p class="lede">The locator reads the current observation and predicts the matching interval in the human video. The interval is re-localized from every new frame — not advanced at a fixed rate.</p>
+      <p class="lede">At every policy query, the locator reads the current observation and predicts a start and end in the same human video. The interval is re-localized each time — not advanced at a fixed rate.</p>
 
-      <div class="select-grid">
-        <figure class="panel timeline-panel">
-          <figcaption class="panel-label">Human reference</figcaption>
-          <div class="timeline">
-            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_01.jpg" alt="Human demonstration frame 1" width="640" height="480">
-            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_02.jpg" alt="Human demonstration frame 2" width="640" height="480">
-            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_03.jpg" alt="Human demonstration frame 3" width="640" height="480">
-            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_04.jpg" alt="Human demonstration frame 4" width="640" height="480">
-            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_05.jpg" alt="Human demonstration frame 5" width="640" height="480">
-            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_06.jpg" alt="Human demonstration frame 6" width="640" height="480">
-            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_07.jpg" alt="Human demonstration frame 7" width="640" height="480">
-            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_08.jpg" alt="Human demonstration frame 8" width="640" height="480">
-            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_09.jpg" alt="Human demonstration frame 9" width="640" height="480">
-            <img loading="lazy" class="ref-frame" src="assets/img/ref_frame_10.jpg" alt="Human demonstration frame 10" width="640" height="480">
-            <div class="bracket" data-start="12" data-end="38">
-              <span class="bracket-tag">ŝ – ê</span>
-            </div>
-          </div>
-          <p class="panel-caption">The bracket is re-predicted, not advanced on a schedule.</p>
+      <div class="select-axis">
+        <div class="select-axis-head">
+          <span class="panel-label">Human reference</span>
+          <span class="select-axis-range">frames 0–190</span>
+        </div>
+        <div class="select-ref" aria-label="Sampled frames from the human reference video">
+        <figure>
+          <img loading="lazy" src="assets/img/select_ref_01.jpg" alt="Human reference frame 0" width="320" height="240">
+          <figcaption>f0</figcaption>
         </figure>
-
-        <figure class="panel">
-          <figcaption class="panel-label">Current observation</figcaption>
-          <div class="obs-stack">
-            <img loading="lazy" src="assets/img/observation.png" alt="Current robot observation of the workspace." width="640" height="480">
-            <img loading="lazy" src="assets/img/attention_current.png" alt="DINO attention heatmap over the current observation." width="640" height="480">
-          </div>
-          <p class="panel-caption">DINO attention over the current frame.</p>
+        <figure>
+          <img loading="lazy" src="assets/img/select_ref_02.jpg" alt="Human reference frame 38" width="320" height="240">
+          <figcaption>f38</figcaption>
         </figure>
+        <figure>
+          <img loading="lazy" src="assets/img/select_ref_03.jpg" alt="Human reference frame 76" width="320" height="240">
+          <figcaption>f76</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/img/select_ref_04.jpg" alt="Human reference frame 114" width="320" height="240">
+          <figcaption>f114</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/img/select_ref_05.jpg" alt="Human reference frame 152" width="320" height="240">
+          <figcaption>f152</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/img/select_ref_06.jpg" alt="Human reference frame 190" width="320" height="240">
+          <figcaption>f190</figcaption>
+        </figure>
+        </div>
       </div>
 
-      <div class="locator-flow" aria-label="Locator pipeline">
-        <span class="flow-node">Current observation</span>
-        <span class="flow-arrow" aria-hidden="true">→</span>
-        <span class="flow-node">DINO</span>
-        <span class="flow-arrow" aria-hidden="true">→</span>
-        <span class="flow-node flow-node--ref">Locator</span>
-        <span class="flow-arrow" aria-hidden="true">→</span>
-        <span class="flow-node">Reference interval ŝ – ê</span>
+      <div class="select-rows" role="group" aria-label="Robot observations and predicted reference intervals">
+      <button class="select-row" type="button" aria-pressed="true"
+        data-query="t0 · step 0"
+        data-obs="assets/img/select_obs_01.jpg" data-start-img="assets/img/select_start_01.jpg" data-end-img="assets/img/select_end_01.jpg"
+        data-start-frame="15" data-end-frame="34">
+        <span class="select-query">t0<small>step 0</small></span>
+        <span class="select-thumb"><img loading="lazy" src="assets/img/select_obs_01.jpg" alt="" width="240" height="240"></span>
+        <span class="select-track" aria-hidden="true"><span class="select-bar" style="left:8.11%;width:9.74%"></span></span>
+        <span class="select-interval">f15–34</span>
+      </button>
+      <button class="select-row" type="button" aria-pressed="false"
+        data-query="t2 · step 60"
+        data-obs="assets/img/select_obs_02.jpg" data-start-img="assets/img/select_start_02.jpg" data-end-img="assets/img/select_end_02.jpg"
+        data-start-frame="42" data-end-frame="56">
+        <span class="select-query">t2<small>step 60</small></span>
+        <span class="select-thumb"><img loading="lazy" src="assets/img/select_obs_02.jpg" alt="" width="240" height="240"></span>
+        <span class="select-track" aria-hidden="true"><span class="select-bar" style="left:22.05%;width:7.21%"></span></span>
+        <span class="select-interval">f42–56</span>
+      </button>
+      <button class="select-row" type="button" aria-pressed="false"
+        data-query="t4 · step 120"
+        data-obs="assets/img/select_obs_03.jpg" data-start-img="assets/img/select_start_03.jpg" data-end-img="assets/img/select_end_03.jpg"
+        data-start-frame="71" data-end-frame="85">
+        <span class="select-query">t4<small>step 120</small></span>
+        <span class="select-thumb"><img loading="lazy" src="assets/img/select_obs_03.jpg" alt="" width="240" height="240"></span>
+        <span class="select-track" aria-hidden="true"><span class="select-bar" style="left:37.21%;width:7.32%"></span></span>
+        <span class="select-interval">f71–85</span>
+      </button>
+      <button class="select-row" type="button" aria-pressed="false"
+        data-query="t6 · step 180"
+        data-obs="assets/img/select_obs_04.jpg" data-start-img="assets/img/select_start_04.jpg" data-end-img="assets/img/select_end_04.jpg"
+        data-start-frame="107" data-end-frame="125">
+        <span class="select-query">t6<small>step 180</small></span>
+        <span class="select-thumb"><img loading="lazy" src="assets/img/select_obs_04.jpg" alt="" width="240" height="240"></span>
+        <span class="select-track" aria-hidden="true"><span class="select-bar" style="left:56.37%;width:9.26%"></span></span>
+        <span class="select-interval">f107–125</span>
+      </button>
+      <button class="select-row" type="button" aria-pressed="false"
+        data-query="t8 · step 240"
+        data-obs="assets/img/select_obs_05.jpg" data-start-img="assets/img/select_start_05.jpg" data-end-img="assets/img/select_end_05.jpg"
+        data-start-frame="133" data-end-frame="153">
+        <span class="select-query">t8<small>step 240</small></span>
+        <span class="select-thumb"><img loading="lazy" src="assets/img/select_obs_05.jpg" alt="" width="240" height="240"></span>
+        <span class="select-track" aria-hidden="true"><span class="select-bar" style="left:70.26%;width:10.00%"></span></span>
+        <span class="select-interval">f133–153</span>
+      </button>
+      <button class="select-row" type="button" aria-pressed="false"
+        data-query="t10 · step 300"
+        data-obs="assets/img/select_obs_06.jpg" data-start-img="assets/img/select_start_06.jpg" data-end-img="assets/img/select_end_06.jpg"
+        data-start-frame="170" data-end-frame="185">
+        <span class="select-query">t10<small>step 300</small></span>
+        <span class="select-thumb"><img loading="lazy" src="assets/img/select_obs_06.jpg" alt="" width="240" height="240"></span>
+        <span class="select-track" aria-hidden="true"><span class="select-bar" style="left:89.53%;width:7.68%"></span></span>
+        <span class="select-interval">f170–185</span>
+      </button>
       </div>
+
+      <div class="select-detail" id="select-detail">
+        <div class="select-detail-head">
+          <span class="panel-label">Selected query</span>
+          <span class="select-detail-query" id="select-query-label">t0 · step 0</span>
+        </div>
+        <div class="select-detail-grid">
+          <figure>
+            <img loading="lazy" id="select-obs" src="assets/img/select_obs_01.jpg" alt="Robot observation at query t0" width="240" height="240">
+            <figcaption>observation</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" id="select-start" src="assets/img/select_start_01.jpg" alt="Predicted reference start frame 15" width="240" height="240">
+            <figcaption>start <strong id="select-start-label">f15</strong></figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" id="select-end" src="assets/img/select_end_01.jpg" alt="Predicted reference end frame 34" width="240" height="240">
+            <figcaption>end <strong id="select-end-label">f34</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <p class="fine-print">Start and end are frame indices in the human reference. Intervals are locator outputs for one rollout.</p>
     </div>
   </section>
 

@@ -72,6 +72,18 @@ def main() -> int:
     if not soup.select_one(".gallery-badge"):
         problems.append("gallery: missing .gallery-badge")
 
+    select_rows = soup.select("#select .select-row")
+    if len(select_rows) != 6:
+        problems.append(f"expected 6 SELECT query rows, found {len(select_rows)}")
+    select_refs = soup.select("#select .select-ref figure")
+    if len(select_refs) != 6:
+        problems.append(f"expected 6 SELECT reference frames, found {len(select_refs)}")
+    for row in select_rows:
+        for attr in ("data-query", "data-start-frame", "data-end-frame", "data-obs",
+                     "data-start-img", "data-end-img"):
+            if not row.get(attr):
+                problems.append(f"SELECT row: missing {attr}")
+
     for img in soup.select("img"):
         if img.get("loading") != "lazy":
             problems.append(f"image {img.get('src')}: not lazy-loaded")

@@ -778,6 +778,23 @@ git commit -m "docs: add site checker, README, and local preview notes"
 - [ ] **Step 3: Update README** with the gallery, placeholder status, and how to swap in final clips.
 - [ ] **Step 4: Run `python -m unittest discover -s tests` and `python scripts/check_site.py`; commit.**
 
+### Task 11: SELECT multi-query timeline
+
+**Files:**
+- Create: `scripts/build_select_assets.py`, `assets/select.json`, `assets/img/select_*.jpg`
+- Modify: `index.html`, `assets/css/style.css`, `assets/js/main.js`, `tests/test_site.py`, `scripts/check_site.py`, `README.md`
+
+**Interfaces:**
+- `#select` contains `.select-axis` with 6 `.select-ref img`, `.select-rows` with 6 `.select-row` buttons, and `#select-detail` with `#select-obs`, `#select-start`, `#select-end`, `#select-start-label`, `#select-end-label`, `#select-query-label`.
+- Rows expose `data-index`, `data-start`, `data-end`, `data-start-frame`, `data-end-frame`.
+- `setupSelect()` selects a row, updates detail images/labels, and handles `aria-pressed`.
+
+- [ ] **Step 1: Build the select assets** from the episode 11 composite and reference video; verify 32 images and that frame ranges match the table in the spec.
+- [ ] **Step 2: Write failing SELECT tests** (6 rows, 6 timeline frames, detail ids, first row selected, interval labels).
+- [ ] **Step 3: Replace the SELECT markup and CSS** with the timeline matrix; remove the old bracket/attention/flow markup and `setupLocator`.
+- [ ] **Step 4: Implement `setupSelect()`** and verify clicks/keys, detail updates, mobile width.
+- [ ] **Step 5: Update `check_site.py` and README; run tests; browser QA; commit.**
+
 ---
 
 ## Self-Review
