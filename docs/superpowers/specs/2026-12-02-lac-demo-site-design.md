@@ -149,11 +149,11 @@
 
 > 数字以 1127 版为准。按 deck 原文标注：卡片是单条 rollout 的 Score/Time，角标是 40 rollouts 的平均提升；页面不额外推断 Score/Time 的内部定义。
 
-### 5.8 结尾
+### 5.8 页脚（原结尾段落已移除）
 
-- 大字：`One video. No action labels. No fine-tuning.`
-- `Paper` / `Code` 链接（未提供则隐藏）
-- 页脚：`LAC · Contextualizing Latent Actions for In-Context Robot Manipulation`
+- 2026-12-06 按用户要求移除 `In one sentence` 结尾段落（含大字 `One video. No action labels. No fine-tuning.` 和该处的隐藏 Paper/Code 按钮）。
+- 保留页脚：`LAC · Contextualizing Latent Actions for In-Context Robot Manipulation`
+- Paper/Code 仍保留在顶部导航和 hero（未提供时隐藏）。
 
 ## 6. 视觉系统
 
@@ -293,6 +293,11 @@ TASK    [ Tube transfer ] [ Tray arrangement ] [ Drawer storage ] [ Tower buildi
 - 删除 7 段不再引用的旧结果片段（tray/drawer/tower 各 2 + tube_zero）及 7 张 poster；`tube_lac` 仍用于 hero。
 - 旧片段保留在 git 历史（`a87d04a`）并可由 `scripts/build_assets.py` 重新生成。
 - 32 段占位视频预计 < 2MB；全站视频仍受 25MB / 单段 3.5MB 约束。
+
+**2026-12-06 后续修订**
+
+- 结尾 `In one sentence` 段落整体移除，只保留页脚。
+- 结果区下方由 32 张缩略图卡改为每组两行 pill 选项（`MODEL` 和 `TASK`），与实验组切换键同款。
 
 **非目标**
 

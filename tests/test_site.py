@@ -23,7 +23,7 @@ class TestHero(unittest.TestCase):
 
     def test_links_hidden(self):
         links = soup.select("[data-link]")
-        self.assertEqual(len(links), 6)  # nav, hero, closing
+        self.assertEqual(len(links), 4)  # nav + hero
         for link in links:
             self.assertTrue(link.has_attr("hidden"))
 
@@ -176,9 +176,14 @@ class TestRailAndClosing(unittest.TestCase):
         overlays = [o.get_text(strip=True) for o in follow.select(".overlay--fail")]
         self.assertEqual(overlays, ["Fails to grasp the correct tube", "Tries to grasp the wrong tube"])
 
-    def test_closing_copy(self):
-        text = soup.select_one("#closing").get_text(" ", strip=True)
-        self.assertIn("One video. No action labels. No fine-tuning.", text)
+    def test_closing_statement_removed(self):
+        self.assertEqual(soup.select("#closing"), [])
+        text = soup.get_text(" ", strip=True)
+        self.assertNotIn("In one sentence", text)
+        self.assertNotIn("One video. No action labels. No fine-tuning.", text)
+        footer = soup.select_one("footer.site-footer")
+        self.assertIsNotNone(footer)
+        self.assertIn("Contextualizing Latent Actions", footer.get_text(" ", strip=True))
 
     def test_reduced_motion_css(self):
         css = (ROOT / "assets/css/style.css").read_text(encoding="utf8")

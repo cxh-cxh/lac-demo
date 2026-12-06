@@ -165,6 +165,7 @@ a{color:inherit}
   letter-spacing:.12em;
   text-transform:uppercase;
 }
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
 
 /* ---------- questions ---------- */
 
@@ -820,21 +821,10 @@ a{color:inherit}
 #progress-rail a:hover::before,
 #progress-rail a:focus-visible::before{opacity:1}
 
-/* ---------- closing ---------- */
+/* ---------- footer ---------- */
 
-.closing-line{
-  margin:0 0 30px;
-  max-width:20ch;
-  font-size:clamp(32px,4.6vw,58px);
-  line-height:1.08;
-  letter-spacing:-.03em;
-  font-weight:700;
-}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.closing-actions{display:flex;gap:10px;flex-wrap:wrap}
 .site-footer{
-  margin-top:clamp(48px,6vw,80px);
-  padding-top:20px;
+  padding:24px 0 40px;
   border-top:1px solid var(--line);
   font-size:12px;
   color:var(--muted);
