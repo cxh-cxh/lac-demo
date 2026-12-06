@@ -61,6 +61,10 @@ class TestSelect(unittest.TestCase):
         self.assertEqual(soup.select_one("#select-start")["src"], rows[0]["data-start-img"])
         self.assertEqual(soup.select_one("#select-end")["src"], rows[0]["data-end-img"])
 
+    def test_locator_flow(self):
+        nodes = [n.get_text(strip=True) for n in soup.select("#select .select-flow .flow-node")]
+        self.assertEqual(nodes, ["Current observation", "DINO", "Locator", "Start / end"])
+
     def test_select_copy_and_removed_animation(self):
         text = soup.select_one("#select").get_text(" ", strip=True)
         self.assertIn("re-localized each time", text)

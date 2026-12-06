@@ -328,6 +328,8 @@ Reference video：`C:\Users\cxh17\Pictures\Camera Roll\4\4-2\WIN_20261025_19_19_
 Which stage should the robot consult?
 At every policy query ... re-localized, not advanced on a schedule.
 
+[Current observation] → [DINO] → [Locator] → [Start / end]
+
 HUMAN REFERENCE · frames 0–190
 [f0] [f38] [f76] [f114] [f152] [f190]
 

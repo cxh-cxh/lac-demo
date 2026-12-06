@@ -75,6 +75,16 @@
       <h2 class="h2">Which stage should the robot consult?</h2>
       <p class="lede">At every policy query, the locator reads the current observation and predicts a start and end in the same human video. The interval is re-localized each time — not advanced at a fixed rate.</p>
 
+      <div class="select-flow" aria-label="Locator pipeline">
+        <span class="flow-node">Current observation</span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-node">DINO</span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-node flow-node--accent">Locator</span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-node">Start / end</span>
+      </div>
+
       <div class="select-axis">
         <div class="select-axis-head">
           <span class="panel-label">Human reference</span>
