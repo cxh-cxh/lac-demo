@@ -100,7 +100,12 @@
 - kicker：`02 · EXTRACT`
 - H2：`How is the reference used for future prediction?`
 - 正文：`A frozen latent action model encodes the selected state change into a latent action z_r. No action labels are used.`
-- 视觉：上下两张端点帧（`image9.jpg` = ŝ，`image7.jpg` = ê），左侧蓝色括号；向右依次是 `DINO` 注意力图（`image13.png` = ŝ，`image14.png` = ê）、`LAM Encoder`、输出胶囊 `z_r`。
+- 视觉：显式五段流程 `start/end 图像 → DINO → DINO features → LAM Encoder → z_r`。
+  - 端点栈：`image9.jpg` = ŝ，`image7.jpg` = ê，下方标签 `Start / end`
+  - `DINO` 节点（`frozen`）
+  - DINO 特征栈：`image13.png` / `image14.png` 两张注意力图，下方标签 `DINO features` + `attention maps`
+  - `LAM Encoder` 节点（`frozen`）→ 输出胶囊 `z_r`
+  - 桌面横向箭头；≤700px 竖排，箭头向下
 - 小标签：`frozen`、`no action labels`。
 
 ### 5.5 03 · ADAPT

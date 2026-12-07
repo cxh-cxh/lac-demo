@@ -82,6 +82,13 @@ class TestExtract(unittest.TestCase):
         for token in ("ŝ", "ê", "LAM Encoder", "z_r", "no action labels"):
             self.assertIn(token, text)
 
+    def test_flow_order_and_stage_labels(self):
+        nodes = [n.get_text(" ", strip=True) for n in soup.select("#extract .flow-node")]
+        self.assertEqual(nodes, ["DINO frozen", "LAM Encoder frozen"])
+        labels = [l.get_text(strip=True) for l in soup.select("#extract .stage-label")]
+        self.assertEqual(labels, ["Start / end", "DINO features"])
+        self.assertEqual(soup.select_one("#extract .stage-note").get_text(strip=True), "attention maps")
+
 
 class TestAdapt(unittest.TestCase):
     def test_all_nodes_present(self):

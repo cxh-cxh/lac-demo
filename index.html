@@ -207,40 +207,60 @@
       <p class="lede">A frozen latent action model encodes the selected state change into a latent action z_r. No action labels are used.</p>
 
       <div class="extract-flow">
-        <div class="endpoint-stack">
-          <figure class="endpoint">
-            <img loading="lazy" src="assets/img/ref_frame_02.jpg" alt="Start state of the selected reference interval." width="640" height="480">
-            <figcaption>start ŝ</figcaption>
-          </figure>
-          <figure class="endpoint">
-            <img loading="lazy" src="assets/img/ref_frame_04.jpg" alt="End state of the selected reference interval." width="640" height="480">
-            <figcaption>end ê</figcaption>
-          </figure>
+        <div class="extract-stage">
+          <div class="endpoint-stack">
+            <figure class="endpoint">
+              <img loading="lazy" src="assets/img/ref_frame_02.jpg" alt="Start state of the selected reference interval." width="640" height="480">
+              <figcaption>start ŝ</figcaption>
+            </figure>
+            <figure class="endpoint">
+              <img loading="lazy" src="assets/img/ref_frame_04.jpg" alt="End state of the selected reference interval." width="640" height="480">
+              <figcaption>end ê</figcaption>
+            </figure>
+          </div>
+          <p class="stage-label">Start / end</p>
         </div>
 
         <span class="flow-arrow" aria-hidden="true">→</span>
 
-        <div class="attention-stack">
-          <figure class="endpoint">
-            <img loading="lazy" src="assets/img/attention_start.png" alt="DINO attention over the start state." width="640" height="480">
-            <figcaption>ŝ attention</figcaption>
-          </figure>
-          <figure class="endpoint">
-            <img loading="lazy" src="assets/img/attention_end.png" alt="DINO attention over the end state." width="640" height="480">
-            <figcaption>ê attention</figcaption>
-          </figure>
+        <div class="extract-stage">
+          <div class="flow-node dino-node">
+            DINO
+            <span class="node-sub">frozen</span>
+          </div>
         </div>
 
         <span class="flow-arrow" aria-hidden="true">→</span>
 
-        <div class="flow-node lam-node">
-          LAM Encoder
-          <span class="node-sub">frozen</span>
+        <div class="extract-stage">
+          <div class="attention-stack">
+            <figure class="endpoint">
+              <img loading="lazy" src="assets/img/attention_start.png" alt="DINO attention over the start state." width="640" height="480">
+              <figcaption>ŝ attention</figcaption>
+            </figure>
+            <figure class="endpoint">
+              <img loading="lazy" src="assets/img/attention_end.png" alt="DINO attention over the end state." width="640" height="480">
+              <figcaption>ê attention</figcaption>
+            </figure>
+          </div>
+          <p class="stage-label">DINO features</p>
+          <p class="stage-note">attention maps</p>
         </div>
 
         <span class="flow-arrow" aria-hidden="true">→</span>
 
-        <div class="latent-capsule">z_r</div>
+        <div class="extract-stage">
+          <div class="flow-node lam-node">
+            LAM Encoder
+            <span class="node-sub">frozen</span>
+          </div>
+        </div>
+
+        <span class="flow-arrow" aria-hidden="true">→</span>
+
+        <div class="extract-stage">
+          <div class="latent-capsule">z_r</div>
+        </div>
       </div>
 
       <div class="chips">
