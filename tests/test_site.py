@@ -185,11 +185,28 @@ class TestGallery(unittest.TestCase):
         tasks = soup.select(".gallery-option[data-task]")
         self.assertEqual(len(tasks), 16)
         for task in tasks:
+            is_real = task.get("data-real") == "true"
+            video_prefix = "assets/video/standard_" if is_real else "assets/video/ph_"
+            poster_prefix = "assets/img/standard_" if is_real else "assets/img/ph_"
             for method in ("human", "lac", "zero"):
-                self.assertTrue(task["data-video-" + method].startswith("assets/video/ph_"))
-                self.assertTrue(task["data-poster-" + method].startswith("assets/img/ph_"))
+                self.assertTrue(task["data-video-" + method].startswith(video_prefix))
+                self.assertTrue(task["data-poster-" + method].startswith(poster_prefix))
         methods = [m.get_text(strip=True) for m in soup.select(".gallery-option[data-method]")]
         self.assertEqual(methods, ["LAC", "Zero-WAM"] * 4)
+
+    def test_standard_uses_real_media(self):
+        tasks = soup.select("#panel-standard .gallery-option[data-task]")
+        self.assertEqual(len(tasks), 4)
+        for task in tasks:
+            self.assertEqual(task.get("data-real"), "true")
+            self.assertEqual(
+                [task["data-video-" + m] for m in ("human", "lac", "zero")],
+                [f"assets/video/standard_{task['data-task']}_{m}.mp4" for m in ("human", "lac", "zero")],
+            )
+        self.assertEqual(soup.select("#panel-standard .gallery-option[data-task]:not([data-real])"), [])
+        self.assertTrue(soup.select_one("#gallery-badge").has_attr("hidden"))
+        self.assertTrue(soup.select_one("#gallery-honesty").has_attr("hidden"))
+        self.assertTrue(soup.select_one("#gallery-fine-print").has_attr("hidden"))
 
     def test_one_selection_per_row(self):
         for panel in soup.select('[role="tabpanel"]'):
@@ -212,14 +229,15 @@ class TestGallery(unittest.TestCase):
     def test_placeholder_copy(self):
         text = soup.select_one("#results").get_text(" ", strip=True)
         self.assertIn("Real-robot experiments.", text)
+        self.assertIn("Standard shows real robot rollouts; the other three groups remain placeholders", text)
         self.assertIn("Placeholder slates are not experimental results.", text)
         note = soup.select_one("#gallery-note")
         self.assertEqual(note.get_text(strip=True),
-                         "Four seen tasks with the original objects and tabletop.")
+                         "Four seen tasks with the original objects and tabletop. Robot clips play at 2× speed.")
         self.assertLess(note.sourceline, soup.select_one(".gallery-stage").sourceline)
         notes = {p["id"]: p.get("data-group-note") for p in soup.select('[role="tabpanel"]')}
         self.assertEqual(notes, {
-            "panel-standard": "Four seen tasks with the original objects and tabletop.",
+            "panel-standard": "Four seen tasks with the original objects and tabletop. Robot clips play at 2× speed.",
             "panel-unseen-object": "Held-out object instances for the same four tasks.",
             "panel-unseen-background": "Same tasks and objects, with the tablecloth replaced.",
             "panel-new-task": "Tasks held out from post-training.",

@@ -122,6 +122,9 @@ function setupGallery() {
   var humanCaption = root.querySelector("#gallery-human-caption");
   var robotCaption = root.querySelector("#gallery-robot-caption");
   var note = root.querySelector("#gallery-note");
+  var badge = root.querySelector("#gallery-badge");
+  var honesty = root.querySelector("#gallery-honesty");
+  var finePrint = document.querySelector("#gallery-fine-print");
   var tabs = Array.prototype.slice.call(root.querySelectorAll("[role=tab]"));
   var panels = Array.prototype.slice.call(root.querySelectorAll("[role=tabpanel]"));
   var currentHuman = human.getAttribute("src");
@@ -168,13 +171,20 @@ function setupGallery() {
     var humanPoster = task.getAttribute("data-poster-human");
     var robotSrc = task.getAttribute("data-video-" + methodKey);
     var robotPoster = task.getAttribute("data-poster-" + methodKey);
+    var isReal = task.getAttribute("data-real") === "true";
     var humanText = "Human";
     var robotText = methodLabel;
 
     humanCaption.textContent = humanText;
     robotCaption.textContent = robotText;
-    human.setAttribute("aria-label", "Placeholder human reference: " + group + " · " + taskLabel + ".");
-    robot.setAttribute("aria-label", "Placeholder robot clip: " + robotText + ".");
+    human.setAttribute("aria-label", (isReal ? "" : "Placeholder ") +
+      "Human reference: " + group + " · " + taskLabel + ".");
+    robot.setAttribute("aria-label", isReal
+      ? robotText + " robot clip: " + group + " · " + taskLabel + "."
+      : "Placeholder robot clip: " + robotText + ".");
+    if (badge) badge.hidden = isReal;
+    if (honesty) honesty.hidden = isReal;
+    if (finePrint) finePrint.hidden = isReal;
 
     if (currentHuman !== humanSrc) {
       human.pause();

@@ -903,6 +903,9 @@ a{color:inherit}
   letter-spacing:.12em;
   text-transform:uppercase;
 }
+.gallery-badge[hidden],
+.gallery-honesty[hidden],
+.fine-print[hidden]{display:none}
 .gallery-caption{
   font-size:13px;
   font-weight:600;

@@ -2,7 +2,7 @@
 
 A static, single-page scroll narrative for **Contextualizing Latent Actions for In-Context Robot Manipulation**. It presents the seven-slide demo deck with the original robot videos, rebuilt diagrams, and no build step.
 
-The results section is a placeholder-ready video gallery: four real-robot experiment groups, a Model row (LAC / Zero-WAM), a Task row, and a human-reference / robot video pair. All 48 gallery clips (16 human + 32 robot) are generated placeholder slates until the final media is cleared.
+The results section is a video gallery: four real-robot experiment groups, a Model row (LAC / Zero-WAM), a Task row, and a human-reference / robot video pair. The Standard group uses the deck's four real rollouts per method plus human references. The other three groups (36 clips) remain generated placeholder slates until their media is cleared.
 
 The page is plain HTML, CSS, and JavaScript. It has no backend, no framework, no CDN, and no analytics.
 
@@ -33,7 +33,16 @@ This writes:
 - `assets/img/poster_*.jpg` — one poster per clip
 - `assets/manifest.json` — source, size, dimensions, and duration for every asset
 
-The seven real clips used by the gallery were removed on 2026-12-06. They remain in git history (`a87d04a`) and can be restored with `build_assets.py` when the final edit is ready.
+The real Standard-group clips are restored on 2026-12-08 and rebuilt from the supplied sources:
+
+```bash
+python scripts/build_standard_assets.py \
+  --robot-dir "C:/Users/cxh17/Pictures/新建文件夹" \
+  --human-dir "C:/Users/cxh17/Pictures/Camera Roll" \
+  --out .
+```
+
+It writes `assets/video/standard_{task}_{human,lac,zero}.mp4` and matching posters. Robot clips are sped up 2× and encoded at 960×540; human clips stay in real time at 960×720. Task-to-folder mapping: tube ← Camera Roll 4, tray ← 1, drawer ← 3, tower ← 2; each uses the first complete demonstration in variant 1. The other three groups still come from `build_placeholders.py`.
 
 ## Rebuild the gallery placeholders
 
@@ -43,7 +52,7 @@ The seven real clips used by the gallery were removed on 2026-12-06. They remain
 python scripts/build_placeholders.py --out .
 ```
 
-It writes `assets/video/ph_*.mp4`, `assets/img/ph_*.jpg`, and `assets/placeholders.json`. To swap in real clips, replace the six path attributes on the matching task button (`data-video-human`, `data-poster-human`, `data-video-lac`, `data-poster-lac`, `data-video-zero`, `data-poster-zero`) in `index.html`; no JS changes are needed.
+It writes the 36 remaining `assets/video/ph_*.mp4`, `assets/img/ph_*.jpg`, and `assets/placeholders.json` for Unseen objects, Unseen backgrounds, and New tasks. To swap in real clips later, replace the six path attributes on the matching task button (`data-video-human`, `data-poster-human`, `data-video-lac`, `data-poster-lac`, `data-video-zero`, `data-poster-zero`) in `index.html`, add `data-real="true"`, and remove the `ph_` prefix; no JS changes are needed.
 
 ## Rebuild the SELECT timeline
 
@@ -78,7 +87,7 @@ LAC_DECK=/path/to/LAC_demo_slides_1127.pptx python -m unittest discover -s tests
 
 ## Budget
 
-- 55 clips on disk: 7 real deck clips + 48 gallery placeholders, currently 5.7 MB total.
+- 55 clips on disk: 19 real (7 deck + 12 Standard) + 36 gallery placeholders, currently 17.9 MB total.
 - Limits enforced by `check_site.py`: 25 MB total, 3.5 MB per clip.
 - First screen (HTML + CSS + JS + hero poster): about 103 KB before video.
 - Every video is `preload="none"` and plays only while in view; FOLLOW posters are attached only once the clip comes within 800px of the viewport.
@@ -93,4 +102,4 @@ The repository and the Pages site are public. Because Pages serves the repositor
 
 ## Credit
 
-Source deck: `LAC_demo_slides_1127.pptx`. Real video clips are from the paper's real-robot rollouts and are shown at 2× speed. Gallery slates are generated placeholders, not experimental results.
+Source deck: `LAC_demo_slides_1127.pptx`. Standard robot clips are the paper's real-robot rollouts and are shown at 2× speed; Standard human references play in real time. The other gallery groups are generated placeholders, not experimental results.

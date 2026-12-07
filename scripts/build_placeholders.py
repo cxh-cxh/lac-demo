@@ -1,7 +1,9 @@
 """Generate placeholder slates for the real-robot video gallery.
 
-Every clip is a 2-second 1280x720 H.264 slate naming its experiment group,
-task, and method, so a placeholder can never be mistaken for a real rollout.
+Every generated clip is a 2-second 1280x720 H.264 slate naming its experiment
+group, task, and method, so a placeholder can never be mistaken for a real
+rollout. The Standard group uses real media and is built separately by
+build_standard_assets.py.
 """
 
 import argparse
@@ -25,7 +27,6 @@ METHOD_COLOR = {"human": REF, "lac": LAC, "zero": ZERO}
 METHOD_LABEL = {"human": "Human ref", "lac": "LAC", "zero": "Zero-WAM"}
 
 GROUPS = [
-    ("standard", "Standard", "Four seen tasks with the original objects and tabletop."),
     ("unseen-object", "Unseen objects", "Held-out object instances for the same four tasks."),
     ("unseen-background", "Unseen backgrounds", "Same tasks and objects, with the tablecloth replaced."),
     ("new-task", "New tasks", "Tasks held out from post-training."),

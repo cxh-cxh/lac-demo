@@ -60,10 +60,19 @@ def main() -> int:
     if len(task_options) != 16:
         problems.append(f"expected 16 task options, found {len(task_options)}")
     for task in task_options:
+        is_real = task.get("data-real") == "true"
         for method in ("human", "lac", "zero"):
             for attr in (f"data-video-{method}", f"data-poster-{method}"):
                 if not task.get(attr):
                     problems.append(f"task option: missing {attr}")
+            video = task.get(f"data-video-{method}", "")
+            poster = task.get(f"data-poster-{method}", "")
+            prefix = "assets/video/standard_" if is_real else "assets/video/ph_"
+            poster_prefix = "assets/img/standard_" if is_real else "assets/img/ph_"
+            if not video.startswith(prefix):
+                problems.append(f"task {task.get('data-task')}: expected {prefix}*, found {video}")
+            if not poster.startswith(poster_prefix):
+                problems.append(f"task {task.get('data-task')}: expected {poster_prefix}*, found {poster}")
     for panel in soup.select('[role="tabpanel"]'):
         for attr in ("data-method", "data-task"):
             selected = panel.select(f'.gallery-option[{attr}][aria-pressed="true"]')
@@ -91,7 +100,7 @@ def main() -> int:
     clips = sorted((ROOT / "assets" / "video").glob("*.mp4"))
     clip_names = {p.relative_to(ROOT).as_posix() for p in clips}
     if len(clips) != 55:
-        problems.append(f"expected 55 clips on disk (7 real + 48 placeholders), found {len(clips)}")
+        problems.append(f"expected 55 clips on disk (19 real + 36 placeholders), found {len(clips)}")
     for name in sorted(clip_names - referenced):
         problems.append(f"clip on disk but never referenced: {name}")
     for name in sorted(referenced - clip_names):

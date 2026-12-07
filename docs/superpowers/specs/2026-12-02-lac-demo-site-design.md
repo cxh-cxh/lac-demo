@@ -395,3 +395,38 @@ start f6 [img]         end f34 [img]
 - 不添加自动播放动画；区间推进由 10 行静态 bar 表达。
 - 不改 EXTRACT/ADAPT/FOLLOW/RESULTS 的内容。
 
+
+
+## 15. Standard 实验组接入真机视频（2026-12-08）
+
+**需求**：Standard 组不再使用占位 slate，改为真机 LAC / Zero-WAM rollout 与对应的 human reference；其余三组暂时保留占位。
+
+**任务与文件夹映射**
+
+Camera Roll 顶层目录按任务分组：1 = Tray arrangement，2 = Tower building，3 = Drawer storage，4 = Tube transfer。Standard 组每个任务取 X-1 变体的第一段完整演示作为 human reference。
+
+| 任务 | human reference | LAC | Zero-WAM |
+|---|---|---|---|
+| Tube transfer | Camera Roll/4/4-1/WIN_20261025_19_03_36_Pro.mp4 | lawam_transfer_tube.mp4 | zerowam_transfer_tube.mp4 |
+| Tray arrangement | Camera Roll/1/1-1/WIN_20261023_18_01_39_Pro.mp4 | lawam_arrange_tray.mp4 | zerowam_arrange_tray.mp4 |
+| Drawer storage | Camera Roll/3/3-1/WIN_20261025_15_40_16_Pro.mp4 | lawam_drawer.mp4 | zerowam_drawer.mp4 |
+| Tower building | Camera Roll/2/2-1/WIN_20261023_18_45_46_Pro.mp4 | lawam_build_tower.mp4 | zerowam_build_tower.mp4 |
+
+**时长核对**：机器人的四个源片与 1127 deck / 论文表一致 —— Tube 25.7s / 50.7s，Tray 33.4s / 64.4s，Drawer 44.0s / 59.6s，Tower 88.0s / 176.0s。页面沿用 deck 的 2× 播放；human reference 保持实时。
+
+**转码**
+
+scripts/build_standard_assets.py --robot-dir <新建文件夹> --human-dir <Camera Roll> --out .
+
+- 机器人：setpts=PTS/2 + ps=30，960×540，H.264 CRF 28，无音轨，+faststart。
+- Human：实时，960×720，H.264 CRF 27。
+- 输出 ssets/video/standard_{task}_{human,lac,zero}.mp4 和同名 poster（编码后第 1 秒抽帧）。
+- 画廊面板宽度不足 500px，960 宽已覆盖 2× 屏；12 段合计约 12.4MB，全站约 17.9MB。
+
+**页面行为**
+
+- Standard 的四个 task button 加 data-real="true"，路径改为 ssets/video/standard_* / ssets/img/standard_*。
+- setupGallery() 根据 data-real 切换 .gallery-badge、.gallery-honesty、#gallery-fine-print 的 hidden；真机组不显示 Placeholder 标签。
+- Standard 的 group note 增加 Robot clips play at 2× speed.；其余组仍显示 placeholder 说明。
+- uild_placeholders.py 现在只生成 Unseen objects / Unseen backgrounds / New tasks 三组（36 段）；ssets/placeholders.json 同步移除 Standard。
+- check_site.py 校验 real 任务使用 standard_ 前缀、placeholder 任务使用 ph_ 前缀；磁盘仍为 55 段（19 real + 36 placeholder）。
