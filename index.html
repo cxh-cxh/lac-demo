@@ -14,10 +14,16 @@
 <header class="site-nav">
   <div class="wrap">
     <a class="wordmark" href="#top">LAC</a>
-    <nav aria-label="External links">
-      <a class="btn nav-link" data-link="paper" hidden>Paper</a>
-      <a class="btn nav-link" data-link="code" hidden>Code</a>
-    </nav>
+    <div class="nav-links">
+      <nav class="section-nav" aria-label="Sections">
+        <a href="#method">Method</a>
+        <a href="#results-part">Results</a>
+      </nav>
+      <nav aria-label="External links">
+        <a class="btn nav-link" data-link="paper" hidden>Paper</a>
+        <a class="btn nav-link" data-link="code" hidden>Code</a>
+      </nav>
+    </div>
   </div>
 </header>
 
@@ -69,10 +75,24 @@
     </div>
   </section>
 
+  <section id="method" class="part">
+    <header class="part-head">
+      <div class="wrap">
+        <p class="kicker">Part 01</p>
+        <h2 class="part-title">Method</h2>
+        <p class="part-lede">Select the matching reference stage, extract its latent action, and adapt it to the robot.</p>
+        <nav class="part-index" aria-label="Method sections">
+          <a href="#select">01 Select</a>
+          <a href="#extract">02 Extract</a>
+          <a href="#adapt">03 Adapt</a>
+        </nav>
+      </div>
+    </header>
+
   <section id="select" class="section">
     <div class="wrap">
       <p class="kicker">01 · SELECT</p>
-      <h2 class="h2">Which stage should the robot consult?</h2>
+      <h3 class="h2">Which stage should the robot consult?</h3>
       <p class="lede">At every policy query, the locator reads the current observation and predicts a start and end in the same human video. The interval is re-localized each time — not advanced at a fixed rate.</p>
 
       <div class="select-flow" aria-label="Locator pipeline">
@@ -203,7 +223,7 @@
   <section id="extract" class="section">
     <div class="wrap">
       <p class="kicker">02 · EXTRACT</p>
-      <h2 class="h2">How is the reference used for future prediction?</h2>
+      <h3 class="h2">How is the reference used for future prediction?</h3>
       <p class="lede">A frozen latent action model encodes the selected state change into a latent action z_r. No action labels are used.</p>
 
       <div class="extract-flow">
@@ -267,7 +287,7 @@
   <section id="adapt" class="section">
     <div class="wrap">
       <p class="kicker">03 · ADAPT</p>
-      <h2 class="h2">How does the reference reach the robot's action?</h2>
+      <h3 class="h2">How does the reference reach the robot's action?</h3>
       <p class="lede">The latent action is contextualized with the current observation and instruction, producing a subgoal that guides the action head.</p>
 
       <div class="arch">
@@ -312,11 +332,25 @@
       </div>
     </div>
   </section>
+  </section>
+
+  <section id="results-part" class="part">
+    <header class="part-head">
+      <div class="wrap">
+        <p class="kicker">Part 02</p>
+        <h2 class="part-title">Results</h2>
+        <p class="part-lede">Qualitative following comparisons and real-robot experiments.</p>
+        <nav class="part-index" aria-label="Results sections">
+          <a href="#follow">01 Follow</a>
+          <a href="#results">02 Experiments</a>
+        </nav>
+      </div>
+    </header>
 
   <section id="follow" class="section">
     <div class="wrap">
-      <p class="kicker">04 · FOLLOW</p>
-      <h2 class="h2">LAC follows the human reference.</h2>
+      <p class="kicker">01 · FOLLOW</p>
+      <h3 class="h2">LAC follows the human reference.</h3>
       <p class="lede">Two instructions, two human references. LAC follows the demonstrated object; Zero-WAM follows the wrong one.</p>
 
       <div class="follow-grid">
@@ -425,8 +459,8 @@
 
   <section id="results" class="section">
     <div class="wrap">
-      <p class="kicker">05 · RESULTS</p>
-      <h2 class="h2">Real-robot experiments.</h2>
+      <p class="kicker">02 · EXPERIMENTS</p>
+      <h3 class="h2">Real-robot experiments.</h3>
       <p class="lede">Pick a clip to play. All clips in this section are placeholders until the final media is cleared.</p>
 
       <div class="gallery">
@@ -585,6 +619,7 @@
       <p class="fine-print">Final clips will be added when the media is cleared for release.</p>
     </div>
   </section>
+  </section>
 
 </main>
 
@@ -595,11 +630,8 @@
 </footer>
 
 <nav id="progress-rail" aria-label="Sections">
-  <a href="#select" data-label="Select" aria-label="Select">01</a>
-  <a href="#extract" data-label="Extract" aria-label="Extract">02</a>
-  <a href="#adapt" data-label="Adapt" aria-label="Adapt">03</a>
-  <a href="#follow" data-label="Follow" aria-label="Follow">04</a>
-  <a href="#results" data-label="Results" aria-label="Results">05</a>
+  <a href="#method" data-label="Method" aria-label="Method">01</a>
+  <a href="#results-part" data-label="Results" aria-label="Results">02</a>
 </nav>
 <script src="assets/js/main.js" defer></script>
 </body>

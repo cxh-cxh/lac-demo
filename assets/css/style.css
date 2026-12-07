@@ -64,6 +64,17 @@ a{color:inherit}
   height:64px;
 }
 .site-nav nav{display:flex;gap:10px}
+.nav-links{display:flex;align-items:center;gap:18px}
+.site-nav .section-nav{gap:16px}
+.section-nav a{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-decoration:none;
+}
+.section-nav a:hover{color:var(--ink)}
 .wordmark{
   font-weight:700;
   letter-spacing:.14em;
@@ -88,6 +99,44 @@ a{color:inherit}
 .btn[hidden]{display:none}
 
 /* ---------- shared section chrome ---------- */
+
+.part{scroll-margin-top:76px}
+.part-head{
+  padding-block:clamp(44px,6vw,72px) clamp(32px,4vw,48px);
+  background:var(--card);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.part-head .kicker{margin-bottom:10px}
+.part-title{
+  margin:0 0 12px;
+  font-size:clamp(44px,7vw,74px);
+  line-height:1;
+  letter-spacing:-.03em;
+}
+.part-lede{
+  margin:0 0 20px;
+  max-width:56ch;
+  font-size:17px;
+  line-height:1.6;
+  color:var(--muted);
+}
+.part-index{display:flex;flex-wrap:wrap;gap:8px 20px}
+.part-index a{
+  padding-bottom:2px;
+  border-bottom:1px solid transparent;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-decoration:none;
+}
+.part-index a:hover{color:var(--ink);border-color:var(--ink)}
+.part-head + .section{
+  border-top:0;
+  padding-top:clamp(32px,4vw,56px);
+}
 
 .section{
   padding-block:clamp(64px,9vw,120px);

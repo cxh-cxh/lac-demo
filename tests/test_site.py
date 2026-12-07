@@ -221,14 +221,46 @@ class TestGallery(unittest.TestCase):
             self.assertNotIn(token, text)
 
 
+class TestParts(unittest.TestCase):
+    def test_two_parts(self):
+        parts = soup.select("main > section.part")
+        self.assertEqual([p["id"] for p in parts], ["method", "results-part"])
+        self.assertEqual([p.select_one(".part-title").get_text(strip=True) for p in parts],
+                         ["Method", "Results"])
+        self.assertEqual([p.select_one(".part-head .kicker").get_text(strip=True) for p in parts],
+                         ["Part 01", "Part 02"])
+
+    def test_part_index(self):
+        self.assertEqual([a["href"] for a in soup.select("#method .part-index a")],
+                         ["#select", "#extract", "#adapt"])
+        self.assertEqual([a["href"] for a in soup.select("#results-part .part-index a")],
+                         ["#follow", "#results"])
+
+    def test_sections_are_nested(self):
+        for section_id in ("select", "extract", "adapt"):
+            self.assertIsNotNone(soup.select_one(f"#method #{section_id}"))
+        for section_id in ("follow", "results"):
+            self.assertIsNotNone(soup.select_one(f"#results-part #{section_id}"))
+
+    def test_subsection_kickers(self):
+        kickers = [p.get_text(strip=True) for p in soup.select(
+            "main > .part .section > .wrap > .kicker")]
+        self.assertEqual(kickers, ["01 · SELECT", "02 · EXTRACT", "03 · ADAPT",
+                                   "01 · FOLLOW", "02 · EXPERIMENTS"])
+
+    def test_top_nav_sections(self):
+        self.assertEqual([a["href"] for a in soup.select(".section-nav a")],
+                         ["#method", "#results-part"])
+
+
 class TestRailAndClosing(unittest.TestCase):
     def test_rail_links(self):
         hrefs = [a["href"] for a in soup.select("#progress-rail a")]
-        self.assertEqual(hrefs, ["#select", "#extract", "#adapt", "#follow", "#results"])
+        self.assertEqual(hrefs, ["#method", "#results-part"])
 
     def test_rail_links_have_names(self):
         labels = [a.get("aria-label") for a in soup.select("#progress-rail a")]
-        self.assertEqual(labels, ["Select", "Extract", "Adapt", "Follow", "Results"])
+        self.assertEqual(labels, ["Method", "Results"])
 
     def test_follow_copy(self):
         follow = soup.select_one("#follow")

@@ -49,7 +49,7 @@
 
 **A. 单页滚动叙事（已选）**
 
-一条纵向故事线：hero → 三个问题 → SELECT → EXTRACT → ADAPT → FOLLOW → RESULTS → 结尾。视频进入视口才播放，右侧细进度轨指示当前位置。
+一条纵向故事线：hero → 三个问题 → Part 1 Method（SELECT → EXTRACT → ADAPT）→ Part 2 Results（FOLLOW → EXPERIMENTS）。视频进入视口才播放，右侧细进度轨只标两个部分。
 
 - 优点：像学术项目主页，分享链接即可阅读；手机体验自然；维护成本低；SEO 和可访问性好。
 - 缺点：没有“翻页讲 demo”的仪式感。
@@ -72,9 +72,21 @@
 
 ## 5. 页面结构
 
+页面分两个顶层部分：
+
+```
+Part 1 · Method     SELECT → EXTRACT → ADAPT
+Part 2 · Results    FOLLOW → EXPERIMENTS
+```
+
+- 每个 Part 有一个白色标题带：`Part 01` / 大标题 / 一句说明 / 子章节索引链接。
+- 子章节保留原来的 section 结构和 `<h3>` 标题；Part 标题用 `<h2>`。
+- 顶部导航增加 `Method` / `Results` 两个锚点；右侧进度轨只保留两个点。
+- 子章节编号在各自 Part 内重置：Method 为 01–03，Results 为 01–02。
+
 ### 5.1 顶部导航（sticky）
 
-左侧 wordmark `LAC`，右侧 `Paper`、`Code` 两个文字链接。链接未提供时隐藏而不是留死链。
+左侧 wordmark `LAC`；右侧 `Method` / `Results` 两个页内锚点，再右侧是 `Paper`、`Code` 两个文字链接。外部链接未提供时隐藏而不是留死链。
 
 ### 5.2 Hero
 
@@ -118,9 +130,9 @@
   - `z_d` → subgoal 热力图（`image18.png`）→ `Action Head (conditional flow matching)` → `A_t`
   - 2026-12-07 修正：Contextualize 的输入是 `z_b + z_r`；删除 Subgoal 下方 `DINO nearest-neighbor visualization` 小字和旧的 `z_b + Subgoal` join 标签
 
-### 5.6 04 · FOLLOW
+### 5.6 01 · FOLLOW
 
-- kicker：`04 · FOLLOW`
+- kicker：`01 · FOLLOW`
 - H2：`LAC follows the human reference.`
 - 正文：`Same instruction, two different references. LAC follows the demonstrated object; Zero-WAM follows the wrong one.`
 - 视觉：2 行 × 3 列对比表。
@@ -130,9 +142,9 @@
   - LAC 单元覆盖绿色 `Succeeds in following`；Zero-WAM 单元覆盖红色 `Fails to grasp the correct tube`。
 - 小字：`Robot videos speed up by 2×.`
 
-### 5.7 05 · RESULTS
+### 5.7 02 · EXPERIMENTS
 
-- kicker：`05 · RESULTS`
+- kicker：`02 · EXPERIMENTS`
 - H2：`LAC generally performs better than Zero-WAM.`
 - 正文：`Each card shows one rollout per method. The badge is the average score improvement over 40 rollouts per task.`
 - 视觉：四张任务卡，每张内为 `LAC | Zero-WAM` 并排视频 + 该 rollout 的分数/耗时 + 平均提升角标：
@@ -161,7 +173,7 @@
 - 字体：`Inter, "Helvetica Neue", Arial, "Noto Sans SC", system-ui, sans-serif`；不加载外部字体，避免国内网络和隐私问题。
 - 版式：最大宽度 1180px，12 列网格；section 上下留白 96–140px；H2 使用 `clamp(30px, 4vw, 48px)`；正文 17–19px，行高 1.65。
 - 媒体：16:9 或 4:3 圆角 14px，1px 边框，轻阴影；视频上方不加播放器 chrome，只保留 hover 时的播放/暂停按钮。
-- 节奏：每个 section 一个编号 + 一条 hairline；右侧进度轨用 5 个点，当前点拉长。
+- 节奏：每个 section 一个编号 + 一条 hairline；右侧进度轨用 2 个点（Method / Results），当前点拉长。
 
 ## 7. 交互与性能
 
