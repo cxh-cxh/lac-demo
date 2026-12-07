@@ -461,7 +461,7 @@ a{color:inherit}
   flex-direction:column;
   gap:2px;
   padding-top:22px;
-  padding-bottom:10px;
+  padding-bottom:22px;
   border-color:var(--robot);
   color:var(--robot);
 }
@@ -485,7 +485,7 @@ a{color:inherit}
   flex-direction:column;
   gap:2px;
   padding-top:22px;
-  padding-bottom:10px;
+  padding-bottom:22px;
   border-color:var(--robot);
   color:var(--robot);
 }
