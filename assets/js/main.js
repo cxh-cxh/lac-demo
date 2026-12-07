@@ -121,6 +121,7 @@ function setupGallery() {
   var robotToggle = robot.parentElement.querySelector(".video-toggle");
   var humanCaption = root.querySelector("#gallery-human-caption");
   var robotCaption = root.querySelector("#gallery-robot-caption");
+  var note = root.querySelector("#gallery-note");
   var tabs = Array.prototype.slice.call(root.querySelectorAll("[role=tab]"));
   var panels = Array.prototype.slice.call(root.querySelectorAll("[role=tabpanel]"));
   var currentHuman = human.getAttribute("src");
@@ -209,6 +210,7 @@ function setupGallery() {
     var panel = activePanel();
     var method = panel.querySelector('[data-method="' + methodKey + '"]');
     if (method) setPressed(method);
+    note.textContent = panel.getAttribute("data-group-note");
     apply(false);
   }
 

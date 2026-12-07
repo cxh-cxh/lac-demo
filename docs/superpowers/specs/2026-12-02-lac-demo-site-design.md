@@ -281,6 +281,7 @@ TASK    [ Tube transfer ] [ Tray arrangement ] [ Drawer storage ] [ Tower buildi
 - 每组两行标签选项，和实验组切换键同一套 pill 样式：
   - `MODEL`：`LAC` / `Zero-WAM`
   - `TASK`：前三组用论文四个真机任务（Tube transfer、Tray arrangement、Drawer storage、Tower building）；新任务组用 `New task 1–4` 占位，不把仿真任务名标成真机结果。
+- 组说明文字位于实验组切换键下方、视频上方；切换实验组时更新。
 - 点击任一选项：按 `组 + 任务 + 方法` 组合换片。左侧 human reference 使用任务的 `data-video-human`，右侧 robot 使用 `data-video-<method>`；换 Model 只换右侧，换 Task 两侧一起换并同时播放。
 - 切换实验组：换出该组的 Task 行，保留当前 Model 选择；两侧载入该组第一个任务的 poster，暂停不自动播放。
 - 选项是原生 `<button>`，视觉与实验组 pill 一致，键盘可聚焦、`aria-pressed` 表达选中；Task 按钮自带 `lac` / `zero` 两套视频与 poster 路径。

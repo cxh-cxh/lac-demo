@@ -212,11 +212,17 @@ class TestGallery(unittest.TestCase):
         text = soup.select_one("#results").get_text(" ", strip=True)
         self.assertIn("Real-robot experiments.", text)
         self.assertIn("Placeholder slates are not experimental results.", text)
-        for note in ("Four seen tasks with the original objects and tabletop.",
-                     "Held-out object instances for the same four tasks.",
-                     "Same tasks and objects, with the tablecloth replaced.",
-                     "Tasks held out from post-training."):
-            self.assertIn(note, text)
+        note = soup.select_one("#gallery-note")
+        self.assertEqual(note.get_text(strip=True),
+                         "Four seen tasks with the original objects and tabletop.")
+        self.assertLess(note.sourceline, soup.select_one(".gallery-stage").sourceline)
+        notes = {p["id"]: p.get("data-group-note") for p in soup.select('[role="tabpanel"]')}
+        self.assertEqual(notes, {
+            "panel-standard": "Four seen tasks with the original objects and tabletop.",
+            "panel-unseen-object": "Held-out object instances for the same four tasks.",
+            "panel-unseen-background": "Same tasks and objects, with the tablecloth replaced.",
+            "panel-new-task": "Tasks held out from post-training.",
+        })
 
     def test_old_result_cards_removed(self):
         self.assertEqual(soup.select(".task-card"), [])
