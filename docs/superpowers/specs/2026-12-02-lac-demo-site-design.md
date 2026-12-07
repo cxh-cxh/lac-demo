@@ -106,7 +106,6 @@
   - DINO 特征栈：`image13.png` / `image14.png` 两张 DINO 特征图，下方标签 `DINO features`
   - `LAM Encoder` 节点（右上角 ❄ 符号表示 frozen）→ 输出胶囊 `z_r`
   - 桌面横向箭头；≤700px 竖排，箭头向下
-- 小标签：`no action labels`（frozen 改用节点右上角 ❄，不再用文字 chip）。
 
 ### 5.5 03 · ADAPT
 
@@ -118,7 +117,6 @@
   - `z_b` 从上方、`z_r` 从左侧同时汇入 `Contextualize`，融合为 `z_d`
   - `z_d` → subgoal 热力图（`image18.png`）→ `Action Head (conditional flow matching)` → `A_t`
   - 2026-12-07 修正：Contextualize 的输入是 `z_b + z_r`；删除 Subgoal 下方 `DINO nearest-neighbor visualization` 小字和旧的 `z_b + Subgoal` join 标签
-- 小标签：`clear information path`。
 
 ### 5.6 04 · FOLLOW
 

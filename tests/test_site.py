@@ -79,8 +79,9 @@ class TestExtract(unittest.TestCase):
         imgs = soup.select("#extract img")
         self.assertGreaterEqual(len(imgs), 4)
         text = soup.select_one("#extract").get_text(" ", strip=True)
-        for token in ("ŝ", "ê", "LAM Encoder", "z_r", "no action labels"):
+        for token in ("ŝ", "ê", "LAM Encoder", "z_r"):
             self.assertIn(token, text)
+        self.assertEqual(soup.select("#extract .chip"), [])
 
     def test_flow_order_and_stage_labels(self):
         nodes = [n.find(string=True, recursive=False).strip() for n in soup.select("#extract .flow-node")]
@@ -117,6 +118,7 @@ class TestAdapt(unittest.TestCase):
         self.assertNotIn("z_b + Subgoal", text)
         self.assertEqual(soup.select("#adapt .arch-node-note"), [])
         self.assertEqual(soup.select("#adapt .arch-join"), [])
+        self.assertEqual(soup.select("#adapt .chip"), [])
 
 
 class TestVideos(unittest.TestCase):
