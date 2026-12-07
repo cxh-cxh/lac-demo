@@ -84,11 +84,11 @@ LAC_DECK=/path/to/LAC_demo_slides_1127.pptx python -m unittest discover -s tests
 - The gallery shows the human reference on the left and the robot clip on the right; changing the Model swaps only the robot, while changing the Task swaps both.
 - Below-fold images are `loading="lazy"`, so the first screen stays close to the hero poster.
 
-## Publishing
+## Published site
 
-**This repository is a local preview only while the paper is under double-blind review.** Do not create a public remote, enable GitHub Pages, or publish the videos until anonymity is lifted and the footage (which includes hands) is cleared for release.
+The page is live at **https://cxh-cxh.github.io/lac-demo/** via GitHub Pages, served from the `main` branch root. `.nojekyll` keeps asset folders from being ignored.
 
-After clearance, the page can be served directly from the repository root on GitHub Pages; `.nojekyll` keeps asset folders from being ignored.
+The repository and the Pages site are public. Because Pages serves the repository root, `docs/`, `tests/`, and `scripts/` are publicly readable as well. The page includes real-robot footage; confirm anonymity and footage clearance before promoting it beyond this link.
 
 ## Credit
 

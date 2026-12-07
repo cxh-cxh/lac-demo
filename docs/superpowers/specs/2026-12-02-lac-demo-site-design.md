@@ -227,14 +227,12 @@ lac-demo/
 
 ## 10. 部署
 
-**当前决定：先放在本地。** 不创建远程仓库、不部署 Pages、不公开任何素材。本地预览：`python -m http.server 8000`。
+**当前决定：已发布（2026-12-07）。** 用户选择把现有仓库 `cxh-cxh/lac-demo` 改为 public 并开启 GitHub Pages。
 
-**解除匿名后的发布流程（备用）**
-
-- 在 `cxh-cxh` 账号下创建公开仓库 `lac-demo`，默认分支 `main`。
-- GitHub Pages 设置为 `main` 分支根目录；`.nojekyll` 避免下划线目录被忽略。
-- 推送后用 `gh api` 确认 Pages 构建成功，访问 `https://cxh-cxh.github.io/lac-demo/` 做一次桌面和移动视口检查。
-- 发布前重新确认：论文已解除匿名、视频与真人画面已获公开许可。
+- 站点：`https://cxh-cxh.github.io/lac-demo/`
+- 分支/目录：`main` 根目录；`.nojekyll` 避免下划线目录被忽略。
+- 注意：Pages 站点与仓库都是公开的；Pages 还会暴露 `docs/`、`tests/`、`scripts/`。页面包含真机视频（含手部画面）。
+- 如后续需要恢复匿名，必须先关闭 Pages、把仓库改回 private，并视情况清理历史。
 
 ## 11. 留给构建者的决定
 
@@ -248,16 +246,16 @@ lac-demo/
 
 **已确认**
 
-- 先放本地，不公开部署（§10）。
+- 已发布到 GitHub Pages（§10），站点和仓库公开。
 - 所有数字以 1127 版为准。
-- 发布前再单独确认匿名状态和视频公开许可。
+- 用户已在 2026-12-07 确认公开发布；后续宣传前仍需确认匿名状态和视频许可。
 
 **待补（不影响本地开发）**
 
 - Paper 链接（arXiv / OpenReview / PDF）。
 - Code 链接（GitHub repo）。
 - 是否要在 hero 放作者/机构（PPT 里没有）。
-- 发布时的仓库名（默认 `lac-demo`）。
+- 仓库名已确定为 `lac-demo`。
 
 ## 13. 修订（2026-12-06）：结果区改为视频画廊
 
