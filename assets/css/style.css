@@ -457,16 +457,36 @@ a{color:inherit}
 }
 .stage-note{margin:0;font-size:10px;color:var(--muted)}
 .dino-node{
+  position:relative;
   display:flex;
   flex-direction:column;
   gap:2px;
+  padding-top:22px;
+  padding-bottom:10px;
   border-color:var(--robot);
   color:var(--robot);
 }
+.frozen-mark{
+  position:absolute;
+  top:6px;
+  right:8px;
+  display:grid;
+  place-items:center;
+  width:16px;
+  height:16px;
+  color:var(--robot);
+  font-family:"Segoe UI Symbol","Apple Symbols",sans-serif;
+  font-size:14px;
+  line-height:1;
+  opacity:.85;
+}
 .lam-node{
+  position:relative;
   display:flex;
   flex-direction:column;
   gap:2px;
+  padding-top:22px;
+  padding-bottom:10px;
   border-color:var(--robot);
   color:var(--robot);
 }

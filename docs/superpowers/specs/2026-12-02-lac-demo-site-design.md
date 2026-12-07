@@ -102,11 +102,11 @@
 - 正文：`A frozen latent action model encodes the selected state change into a latent action z_r. No action labels are used.`
 - 视觉：显式五段流程 `start/end 图像 → DINO → DINO features → LAM Encoder → z_r`。
   - 端点栈：`image9.jpg` = ŝ，`image7.jpg` = ê，下方标签 `Start / end`
-  - `DINO` 节点（`frozen`）
+  - `DINO` 节点（右上角 ❄ 符号表示 frozen）
   - DINO 特征栈：`image13.png` / `image14.png` 两张注意力图，下方标签 `DINO features` + `attention maps`
-  - `LAM Encoder` 节点（`frozen`）→ 输出胶囊 `z_r`
+  - `LAM Encoder` 节点（右上角 ❄ 符号表示 frozen）→ 输出胶囊 `z_r`
   - 桌面横向箭头；≤700px 竖排，箭头向下
-- 小标签：`frozen`、`no action labels`。
+- 小标签：`no action labels`（frozen 改用节点右上角 ❄，不再用文字 chip）。
 
 ### 5.5 03 · ADAPT
 
