@@ -100,9 +100,23 @@ class TestAdapt(unittest.TestCase):
                       "Contextualize", "z_d", "Subgoal", "Action Head", "A_t"):
             self.assertIn(label, text)
 
-    def test_subgoal_is_labelled_as_visualization(self):
-        text = soup.select_one("#adapt").get_text(" ", strip=True).lower()
-        self.assertIn("nearest-neighbor visualization", text)
+    def test_contextualize_has_both_inputs(self):
+        row = soup.select_one("#adapt .arch-context-row")
+        self.assertIsNotNone(row)
+        self.assertEqual(row.select_one(".arch-side-input .arch-capsule").get_text(strip=True), "z_r")
+        self.assertEqual(row.select_one(".arch-side-arrow").get_text(strip=True), "→")
+        self.assertEqual(row.select_one(".arch-node--context").get_text(strip=True), "Contextualize")
+        labels = [n.get_text(" ", strip=True) for n in soup.select(
+            "#adapt .arch-capsule, #adapt .arch-node--context")]
+        self.assertLess(labels.index("z_b"), labels.index("Contextualize"))
+        self.assertLess(labels.index("z_r"), labels.index("Contextualize"))
+
+    def test_subgoal_note_and_join_removed(self):
+        text = soup.select_one("#adapt").get_text(" ", strip=True)
+        self.assertNotIn("nearest-neighbor visualization", text)
+        self.assertNotIn("z_b + Subgoal", text)
+        self.assertEqual(soup.select("#adapt .arch-node-note"), [])
+        self.assertEqual(soup.select("#adapt .arch-join"), [])
 
 
 class TestVideos(unittest.TestCase):

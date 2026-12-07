@@ -114,10 +114,10 @@
 - H2：`How does the reference reach the robot's action?`
 - 正文：`The latent action is contextualized with the current observation and instruction, producing a subgoal that guides the action head.`
 - 视觉：重画 deck 第 4 页的架构图（HTML + 内联 SVG 箭头）：
-  - 左上：当前观测图（`image11.png`）+ 指令气泡 `"Put the objects into the drawer."`
-  - `Observation + Instruction` → `VLM Encoder` → `z_b`
-  - `z_r` → `Contextualize` → `z_d` → subgoal 热力图（`image18.png`，下方标注 `DINO nearest-neighbor visualization`）
-  - `Subgoal` + `z_b` → `Action Head (conditional flow matching)` → `A_t`（Robot Action）
+  - 顶部：当前观测图（`image11.png`）+ 指令气泡 `"Put the objects into the drawer."` → `VLM Encoder` → `z_b`
+  - `z_b` 从上方、`z_r` 从左侧同时汇入 `Contextualize`，融合为 `z_d`
+  - `z_d` → subgoal 热力图（`image18.png`）→ `Action Head (conditional flow matching)` → `A_t`
+  - 2026-12-07 修正：Contextualize 的输入是 `z_b + z_r`；删除 Subgoal 下方 `DINO nearest-neighbor visualization` 小字和旧的 `z_b + Subgoal` join 标签
 - 小标签：`clear information path`。
 
 ### 5.6 04 · FOLLOW

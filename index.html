@@ -275,39 +275,38 @@
       <p class="lede">The latent action is contextualized with the current observation and instruction, producing a subgoal that guides the action head.</p>
 
       <div class="arch">
-        <div class="arch-branches">
-          <section class="arch-branch">
-            <p class="arch-branch-label">Observation + Instruction</p>
-            <figure class="arch-obs">
-              <img loading="lazy" src="assets/img/observation.png" alt="Current observation of the robot's workspace." width="640" height="480">
-              <figcaption class="arch-bubble">"Put the objects into the drawer."</figcaption>
-            </figure>
-            <span class="arch-down" aria-hidden="true"></span>
-            <div class="arch-node">VLM Encoder</div>
-            <span class="arch-down" aria-hidden="true"></span>
-            <div class="arch-capsule">z_b</div>
-          </section>
+        <section class="arch-branch">
+          <p class="arch-branch-label">Observation + Instruction</p>
+          <figure class="arch-obs">
+            <img loading="lazy" src="assets/img/observation.png" alt="Current observation of the robot's workspace." width="640" height="480">
+            <figcaption class="arch-bubble">"Put the objects into the drawer."</figcaption>
+          </figure>
+          <span class="arch-down" aria-hidden="true"></span>
+          <div class="arch-node">VLM Encoder</div>
+          <span class="arch-down" aria-hidden="true"></span>
+          <div class="arch-capsule">z_b</div>
+        </section>
 
-          <section class="arch-branch">
-            <p class="arch-branch-label">Latent action</p>
-            <div class="arch-capsule">z_r</div>
-            <span class="arch-down" aria-hidden="true"></span>
-            <div class="arch-node">Contextualize</div>
-            <span class="arch-down" aria-hidden="true"></span>
-            <div class="arch-capsule">z_d</div>
-            <span class="arch-down" aria-hidden="true"></span>
-            <figure class="arch-subgoal">
-              <img loading="lazy" src="assets/img/subgoal.png" alt="Predicted subgoal shown as a DINO nearest-neighbor visualization." width="640" height="480">
-              <figcaption>
-                <span class="arch-node-name">Subgoal</span>
-                <span class="arch-node-note">DINO nearest-neighbor visualization</span>
-              </figcaption>
-            </figure>
-          </section>
+        <span class="arch-down" aria-hidden="true"></span>
+
+        <div class="arch-context-row">
+          <span class="arch-side-input">
+            <span class="arch-capsule" title="Latent action">z_r</span>
+            <span class="arch-side-arrow" aria-hidden="true">→</span>
+          </span>
+          <div class="arch-node arch-node--context">Contextualize</div>
         </div>
 
-        <p class="arch-join">z_b + Subgoal</p>
-
+        <span class="arch-down" aria-hidden="true"></span>
+        <div class="arch-capsule">z_d</div>
+        <span class="arch-down" aria-hidden="true"></span>
+        <figure class="arch-subgoal">
+          <img loading="lazy" src="assets/img/subgoal.png" alt="Predicted subgoal shown as a DINO nearest-neighbor visualization." width="640" height="480">
+          <figcaption>
+            <span class="arch-node-name">Subgoal</span>
+          </figcaption>
+        </figure>
+        <span class="arch-down" aria-hidden="true"></span>
         <div class="arch-node arch-node--head">
           Action Head
           <span class="node-sub">conditional flow matching</span>
