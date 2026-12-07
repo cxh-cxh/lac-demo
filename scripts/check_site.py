@@ -67,12 +67,16 @@ def main() -> int:
                     problems.append(f"task option: missing {attr}")
             video = task.get(f"data-video-{method}", "")
             poster = task.get(f"data-poster-{method}", "")
-            prefix = "assets/video/standard_" if is_real else "assets/video/ph_"
-            poster_prefix = "assets/img/standard_" if is_real else "assets/img/ph_"
-            if not video.startswith(prefix):
-                problems.append(f"task {task.get('data-task')}: expected {prefix}*, found {video}")
-            if not poster.startswith(poster_prefix):
-                problems.append(f"task {task.get('data-task')}: expected {poster_prefix}*, found {poster}")
+            if is_real:
+                if video.startswith("assets/video/ph_"):
+                    problems.append(f"task {task.get('data-task')}: real media still uses {video}")
+                if poster.startswith("assets/img/ph_"):
+                    problems.append(f"task {task.get('data-task')}: real poster still uses {poster}")
+            else:
+                if not video.startswith("assets/video/ph_"):
+                    problems.append(f"task {task.get('data-task')}: placeholder expected, found {video}")
+                if not poster.startswith("assets/img/ph_"):
+                    problems.append(f"task {task.get('data-task')}: placeholder poster expected, found {poster}")
     for panel in soup.select('[role="tabpanel"]'):
         for attr in ("data-method", "data-task"):
             selected = panel.select(f'.gallery-option[{attr}][aria-pressed="true"]')

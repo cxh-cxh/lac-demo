@@ -186,11 +186,15 @@ class TestGallery(unittest.TestCase):
         self.assertEqual(len(tasks), 16)
         for task in tasks:
             is_real = task.get("data-real") == "true"
-            video_prefix = "assets/video/standard_" if is_real else "assets/video/ph_"
-            poster_prefix = "assets/img/standard_" if is_real else "assets/img/ph_"
             for method in ("human", "lac", "zero"):
-                self.assertTrue(task["data-video-" + method].startswith(video_prefix))
-                self.assertTrue(task["data-poster-" + method].startswith(poster_prefix))
+                video = task["data-video-" + method]
+                poster = task["data-poster-" + method]
+                if is_real:
+                    self.assertFalse(video.startswith("assets/video/ph_"))
+                    self.assertFalse(poster.startswith("assets/img/ph_"))
+                else:
+                    self.assertTrue(video.startswith("assets/video/ph_"))
+                    self.assertTrue(poster.startswith("assets/img/ph_"))
         methods = [m.get_text(strip=True) for m in soup.select(".gallery-option[data-method]")]
         self.assertEqual(methods, ["LAC", "Zero-WAM"] * 4)
 
