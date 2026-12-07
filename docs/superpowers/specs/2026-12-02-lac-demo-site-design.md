@@ -350,8 +350,8 @@ At every policy query ... re-localized, not advanced on a schedule.
 
 [Current observation] → [DINO] → [Locator] → [Start / end]
 
-HUMAN REFERENCE · frames 0–240
-[f0] [f48] [f96] [f144] [f192] [f240]
+HUMAN REFERENCE
+[10 sampled frames, no frame labels]
 
 t0  [obs]  ├─[6–34]─────────────────────────┤
 t2  [obs]  ────────────├─[57–72]───────────┤
@@ -371,7 +371,7 @@ start f6 [img]         end f34 [img]
 - 时间轴帧带只出现一次；10 行共用 0–240 的横轴。
 - 每行左侧是 1:1 observation 缩略图，右侧是 bar + 两端 tick + 区间文字。
 - 10 行都是 `<button>`；默认选 t0。点击/键盘选中后，bar 变深色，下方 detail 换成该 query 的 start/end 大图与 frame 号。
-- 桌面 6 帧时间轴；移动端时间轴带宽 6 帧，行内仍用 38px query + 44px observation 列，不横向滚动。
+- 桌面 10 帧时间轴；移动端 10 帧铺满一行，行内仍用 38px query + 44px observation 列，不横向滚动。时间轴不显示 frame 范围或单帧标签。
 - 标题、kicker 和“re-localized”正文保留。
 
 **移除**
@@ -386,8 +386,8 @@ start f6 [img]         end f34 [img]
 `scripts/build_select_assets.py --viz <png> --video <mp4> --out .`：
 
 - 从 composite 的固定网格裁出 10 张 observation（320×320 → 240×240 JPEG）和 10 对 start/end。
-- 从 reference video 抽 6 帧（0, 48, 96, 144, 192, 240），320×240 JPEG。
-- 写入 `assets/img/select_obs_01..10.jpg`、`select_start_01..10.jpg`、`select_end_01..10.jpg`、`select_ref_01..06.jpg` 和 `assets/select.json`。
+- 从 reference video 抽 10 帧（0, 27, 53, 80, 107, 133, 160, 187, 213, 240），320×240 JPEG。
+- 写入 `assets/img/select_obs_01..10.jpg`、`select_start_01..10.jpg`、`select_end_01..10.jpg`、`select_ref_01..10.jpg` 和 `assets/select.json`。
 
 **非目标**
 

@@ -75,9 +75,9 @@ def main() -> int:
     select_rows = soup.select("#select .select-row")
     if len(select_rows) != 10:
         problems.append(f"expected 10 SELECT query rows, found {len(select_rows)}")
-    select_refs = soup.select("#select .select-ref figure")
-    if len(select_refs) != 6:
-        problems.append(f"expected 6 SELECT reference frames, found {len(select_refs)}")
+    select_refs = soup.select("#select .select-ref img")
+    if len(select_refs) != 10:
+        problems.append(f"expected 10 SELECT reference frames, found {len(select_refs)}")
     for row in select_rows:
         for attr in ("data-query", "data-start-frame", "data-end-frame", "data-obs",
                      "data-start-img", "data-end-img"):

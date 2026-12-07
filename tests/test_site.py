@@ -29,12 +29,12 @@ class TestHero(unittest.TestCase):
 
 
 class TestSelect(unittest.TestCase):
-    def test_timeline_has_six_reference_frames(self):
-        frames = soup.select("#select .select-ref figure")
-        self.assertEqual(len(frames), 6)
-        self.assertEqual([f.select_one("figcaption").get_text(strip=True) for f in frames],
-                         ["f0", "f48", "f96", "f144", "f192", "f240"])
-        self.assertTrue(all(f.select_one("img").has_attr("alt") for f in frames))
+    def test_timeline_has_ten_reference_frames(self):
+        frames = soup.select("#select .select-ref img")
+        self.assertEqual(len(frames), 10)
+        self.assertTrue(all(img.has_attr("alt") for img in frames))
+        self.assertEqual(soup.select("#select .select-ref figcaption"), [])
+        self.assertIsNone(soup.select_one(".select-axis-range"))
 
     def test_ten_query_rows(self):
         rows = soup.select("#select .select-row")
@@ -146,7 +146,7 @@ class TestVideos(unittest.TestCase):
 
     def test_below_fold_images_are_lazy(self):
         imgs = soup.select("img")
-        self.assertEqual(len(imgs), 25)  # SELECT 19 + diagrams/frames 6
+        self.assertEqual(len(imgs), 29)  # SELECT 23 + diagrams/frames 6
         for img in imgs:
             self.assertEqual(img.get("loading"), "lazy")
 

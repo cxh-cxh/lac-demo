@@ -28,7 +28,7 @@ QUERIES = [
     {"t": "t16", "step": 480, "start": 194.3, "end": 202.9, "start_frame": 194, "end_frame": 203},
     {"t": "t18", "step": 540, "start": 218.8, "end": 233.5, "start_frame": 219, "end_frame": 233},
 ]
-TIMELINE_FRAMES = [0, 48, 96, 144, 192, 240]
+TIMELINE_FRAMES = [0, 27, 53, 80, 107, 133, 160, 187, 213, 240]
 FPS = 29.97
 
 

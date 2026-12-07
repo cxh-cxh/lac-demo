@@ -123,24 +123,40 @@
       "image": "assets/img/select_ref_01.jpg"
     },
     {
-      "frame": 48,
+      "frame": 27,
       "image": "assets/img/select_ref_02.jpg"
     },
     {
-      "frame": 96,
+      "frame": 53,
       "image": "assets/img/select_ref_03.jpg"
     },
     {
-      "frame": 144,
+      "frame": 80,
       "image": "assets/img/select_ref_04.jpg"
     },
     {
-      "frame": 192,
+      "frame": 107,
       "image": "assets/img/select_ref_05.jpg"
     },
     {
-      "frame": 240,
+      "frame": 133,
       "image": "assets/img/select_ref_06.jpg"
+    },
+    {
+      "frame": 160,
+      "image": "assets/img/select_ref_07.jpg"
+    },
+    {
+      "frame": 187,
+      "image": "assets/img/select_ref_08.jpg"
+    },
+    {
+      "frame": 213,
+      "image": "assets/img/select_ref_09.jpg"
+    },
+    {
+      "frame": 240,
+      "image": "assets/img/select_ref_10.jpg"
     }
   ]
 }
