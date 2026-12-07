@@ -115,11 +115,16 @@ window.setupVideos = setupVideos;
 function setupGallery() {
   var root = document.querySelector(".gallery");
   if (!root) return;
-  var video = root.querySelector("#gallery-video");
-  var toggle = root.querySelector("#gallery-toggle");
-  var caption = root.querySelector("#gallery-caption");
+  var human = root.querySelector("#gallery-human");
+  var robot = root.querySelector("#gallery-robot");
+  var humanToggle = human.parentElement.querySelector(".video-toggle");
+  var robotToggle = robot.parentElement.querySelector(".video-toggle");
+  var humanCaption = root.querySelector("#gallery-human-caption");
+  var robotCaption = root.querySelector("#gallery-robot-caption");
   var tabs = Array.prototype.slice.call(root.querySelectorAll("[role=tab]"));
   var panels = Array.prototype.slice.call(root.querySelectorAll("[role=tabpanel]"));
+  var currentHuman = human.getAttribute("src");
+  var currentRobot = robot.getAttribute("src");
 
   function activePanel() {
     for (var i = 0; i < panels.length; i++) {
@@ -139,9 +144,14 @@ function setupGallery() {
     });
   }
 
-  function sync() {
-    toggle.classList.toggle("is-playing", !video.paused);
-    toggle.setAttribute("aria-label", video.paused ? "Play selected clip" : "Pause selected clip");
+  function sync(video, button, playLabel, pauseLabel) {
+    button.classList.toggle("is-playing", !video.paused);
+    button.setAttribute("aria-label", video.paused ? playLabel : pauseLabel);
+  }
+
+  function syncAll() {
+    sync(human, humanToggle, "Play human reference", "Pause human reference");
+    sync(robot, robotToggle, "Play robot clip", "Pause robot clip");
   }
 
   function apply(autoplay) {
@@ -149,17 +159,42 @@ function setupGallery() {
     var method = pressed(panel, "data-method");
     var task = pressed(panel, "data-task");
     if (!panel || !method || !task) return;
-    var key = method.getAttribute("data-method");
-    var text = panel.getAttribute("data-group-label") + " · " +
-      task.textContent.trim() + " · " + method.textContent.trim();
-    caption.textContent = text;
-    video.setAttribute("aria-label", "Placeholder: " + text + ".");
-    video.pause();
-    video.setAttribute("src", task.getAttribute("data-video-" + key));
-    video.setAttribute("poster", task.getAttribute("data-poster-" + key));
-    video.load();
-    sync();
-    if (autoplay) video.play().catch(function () {});
+    var methodKey = method.getAttribute("data-method");
+    var group = panel.getAttribute("data-group-label");
+    var taskLabel = task.textContent.trim();
+    var methodLabel = method.textContent.trim();
+    var humanSrc = task.getAttribute("data-video-human");
+    var humanPoster = task.getAttribute("data-poster-human");
+    var robotSrc = task.getAttribute("data-video-" + methodKey);
+    var robotPoster = task.getAttribute("data-poster-" + methodKey);
+    var humanText = group + " · " + taskLabel + " · Human reference";
+    var robotText = group + " · " + taskLabel + " · " + methodLabel;
+
+    humanCaption.textContent = humanText;
+    robotCaption.textContent = robotText;
+    human.setAttribute("aria-label", "Placeholder human reference: " + group + " · " + taskLabel + ".");
+    robot.setAttribute("aria-label", "Placeholder robot clip: " + robotText + ".");
+
+    if (currentHuman !== humanSrc) {
+      human.pause();
+      human.setAttribute("src", humanSrc);
+      human.setAttribute("poster", humanPoster);
+      human.load();
+      currentHuman = humanSrc;
+    }
+    if (currentRobot !== robotSrc) {
+      robot.pause();
+      robot.setAttribute("src", robotSrc);
+      robot.setAttribute("poster", robotPoster);
+      robot.load();
+      currentRobot = robotSrc;
+    }
+
+    syncAll();
+    if (autoplay) {
+      human.play().catch(function () {});
+      robot.play().catch(function () {});
+    }
   }
 
   function activateTab(tab) {
@@ -197,15 +232,20 @@ function setupGallery() {
     });
   });
 
-  toggle.addEventListener("click", function () {
-    if (video.paused) video.play().catch(function () {});
-    else video.pause();
+  humanToggle.addEventListener("click", function () {
+    if (human.paused) human.play().catch(function () {});
+    else human.pause();
   });
-  video.addEventListener("play", sync);
-  video.addEventListener("pause", sync);
-  video.addEventListener("ended", sync);
+  robotToggle.addEventListener("click", function () {
+    if (robot.paused) robot.play().catch(function () {});
+    else robot.pause();
+  });
+  [human, robot].forEach(function (video) {
+    video.addEventListener("play", syncAll);
+    video.addEventListener("pause", syncAll);
+  });
 
-  sync();
+  apply(false);
 }
 
 window.setupGallery = setupGallery;

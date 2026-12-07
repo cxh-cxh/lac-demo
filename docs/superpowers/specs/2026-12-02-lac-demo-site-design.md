@@ -267,10 +267,11 @@ lac-demo/
 
 ```
 [ Standard ] [ Unseen objects ] [ Unseen backgrounds ] [ New tasks ]
-┌──────────────────────────────────────────┐
-│ 主播放器（16:9，单 video 元素）            │
-│ 右下角：播放/暂停；caption 旁：Placeholder │
-└──────────────────────────────────────────┘
+┌──────────────────────┬──────────────────────┐
+│ Human reference      │ Robot · LAC          │
+│ 16:9 video           │ 16:9 video           │
+└──────────────────────┴──────────────────────┘
+Standard · Tube transfer · Human reference
 Standard · Tube transfer · LAC  [PLACEHOLDER]
 Placeholder slates are not experimental results.
 
@@ -282,13 +283,13 @@ TASK    [ Tube transfer ] [ Tray arrangement ] [ Drawer storage ] [ Tower buildi
 - 每组两行标签选项，和实验组切换键同一套 pill 样式：
   - `MODEL`：`LAC` / `Zero-WAM`
   - `TASK`：前三组用论文四个真机任务（Tube transfer、Tray arrangement、Drawer storage、Tower building）；新任务组用 `New task 1–4` 占位，不把仿真任务名标成真机结果。
-- 点击任一选项：按 `组 + 任务 + 方法` 组合把对应 `data-video-*` / `data-poster-*` 换到主播放器并播放；同一时刻每组只有一行中的一个选中项。
-- 切换实验组：换出该组的 Task 行，保留当前 Model 选择，主播放器载入该组第一个任务的 poster，不自动播放。
+- 点击任一选项：按 `组 + 任务 + 方法` 组合换片。左侧 human reference 使用任务的 `data-video-human`，右侧 robot 使用 `data-video-<method>`；换 Model 只换右侧，换 Task 两侧一起换并同时播放。
+- 切换实验组：换出该组的 Task 行，保留当前 Model 选择；两侧载入该组第一个任务的 poster，暂停不自动播放。
 - 选项是原生 `<button>`，视觉与实验组 pill 一致，键盘可聚焦、`aria-pressed` 表达选中；Task 按钮自带 `lac` / `zero` 两套视频与 poster 路径。
 
 **占位素材**
 
-- `scripts/build_placeholders.py` 生成 32 段 2 秒、1280×720、H.264、无音轨的 slate 视频 + 对应 JPEG poster，写入 `assets/video/ph_*.mp4`、`assets/img/ph_*.jpg`，并生成 `assets/placeholders.json`。
+- `scripts/build_placeholders.py` 生成 48 段 2 秒、1280×720、H.264、无音轨的 slate 视频 + 对应 JPEG poster（每组每任务：human / LAC / Zero-WAM），写入 `assets/video/ph_*.mp4`、`assets/img/ph_*.jpg`，并生成 `assets/placeholders.json`。
 - slate 文案包含实验组、任务、方法和右上角 `PLACEHOLDER`，避免被误认为实验结果。
 - 页面加常驻 `Placeholder` 徽标和一句说明：`Placeholder slates are not experimental results.`
 
@@ -303,12 +304,13 @@ TASK    [ Tube transfer ] [ Tray arrangement ] [ Drawer storage ] [ Tower buildi
 
 - 删除 7 段不再引用的旧结果片段（tray/drawer/tower 各 2 + tube_zero）及 7 张 poster；`tube_lac` 仍用于 hero。
 - 旧片段保留在 git 历史（`a87d04a`）并可由 `scripts/build_assets.py` 重新生成。
-- 32 段占位视频预计 < 2MB；全站视频仍受 25MB / 单段 3.5MB 约束。
+- 48 段占位视频约 0.7MB；全站视频仍受 25MB / 单段 3.5MB 约束。
 
 **2026-12-06 后续修订**
 
 - 结尾 `In one sentence` 段落整体移除，只保留页脚。
 - 结果区下方由 32 张缩略图卡改为每组两行 pill 选项（`MODEL` 和 `TASK`），与实验组切换键同款。
+- 2026-12-07：单播放器改为左右并排的 human reference / robot 双播放器；占位素材增至 48 段（human + 两种方法）。
 
 **非目标**
 

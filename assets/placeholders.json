@@ -5,6 +5,18 @@
     "group_note": "Four seen tasks with the original objects and tabletop.",
     "task": "tube",
     "task_label": "Tube transfer",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Standard \u00b7 Tube transfer \u00b7 Human ref",
+    "video": "assets/video/ph_standard_tube_human.mp4",
+    "poster": "assets/img/ph_standard_tube_human.jpg"
+  },
+  {
+    "group": "standard",
+    "group_label": "Standard",
+    "group_note": "Four seen tasks with the original objects and tabletop.",
+    "task": "tube",
+    "task_label": "Tube transfer",
     "method": "lac",
     "method_label": "LAC",
     "caption": "Standard \u00b7 Tube transfer \u00b7 LAC",
@@ -22,6 +34,18 @@
     "caption": "Standard \u00b7 Tube transfer \u00b7 Zero-WAM",
     "video": "assets/video/ph_standard_tube_zero.mp4",
     "poster": "assets/img/ph_standard_tube_zero.jpg"
+  },
+  {
+    "group": "standard",
+    "group_label": "Standard",
+    "group_note": "Four seen tasks with the original objects and tabletop.",
+    "task": "tray",
+    "task_label": "Tray arrangement",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Standard \u00b7 Tray arrangement \u00b7 Human ref",
+    "video": "assets/video/ph_standard_tray_human.mp4",
+    "poster": "assets/img/ph_standard_tray_human.jpg"
   },
   {
     "group": "standard",
@@ -53,6 +77,18 @@
     "group_note": "Four seen tasks with the original objects and tabletop.",
     "task": "drawer",
     "task_label": "Drawer storage",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Standard \u00b7 Drawer storage \u00b7 Human ref",
+    "video": "assets/video/ph_standard_drawer_human.mp4",
+    "poster": "assets/img/ph_standard_drawer_human.jpg"
+  },
+  {
+    "group": "standard",
+    "group_label": "Standard",
+    "group_note": "Four seen tasks with the original objects and tabletop.",
+    "task": "drawer",
+    "task_label": "Drawer storage",
     "method": "lac",
     "method_label": "LAC",
     "caption": "Standard \u00b7 Drawer storage \u00b7 LAC",
@@ -70,6 +106,18 @@
     "caption": "Standard \u00b7 Drawer storage \u00b7 Zero-WAM",
     "video": "assets/video/ph_standard_drawer_zero.mp4",
     "poster": "assets/img/ph_standard_drawer_zero.jpg"
+  },
+  {
+    "group": "standard",
+    "group_label": "Standard",
+    "group_note": "Four seen tasks with the original objects and tabletop.",
+    "task": "tower",
+    "task_label": "Tower building",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Standard \u00b7 Tower building \u00b7 Human ref",
+    "video": "assets/video/ph_standard_tower_human.mp4",
+    "poster": "assets/img/ph_standard_tower_human.jpg"
   },
   {
     "group": "standard",
@@ -101,6 +149,18 @@
     "group_note": "Held-out object instances for the same four tasks.",
     "task": "tube",
     "task_label": "Tube transfer",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Unseen objects \u00b7 Tube transfer \u00b7 Human ref",
+    "video": "assets/video/ph_unseen-object_tube_human.mp4",
+    "poster": "assets/img/ph_unseen-object_tube_human.jpg"
+  },
+  {
+    "group": "unseen-object",
+    "group_label": "Unseen objects",
+    "group_note": "Held-out object instances for the same four tasks.",
+    "task": "tube",
+    "task_label": "Tube transfer",
     "method": "lac",
     "method_label": "LAC",
     "caption": "Unseen objects \u00b7 Tube transfer \u00b7 LAC",
@@ -118,6 +178,18 @@
     "caption": "Unseen objects \u00b7 Tube transfer \u00b7 Zero-WAM",
     "video": "assets/video/ph_unseen-object_tube_zero.mp4",
     "poster": "assets/img/ph_unseen-object_tube_zero.jpg"
+  },
+  {
+    "group": "unseen-object",
+    "group_label": "Unseen objects",
+    "group_note": "Held-out object instances for the same four tasks.",
+    "task": "tray",
+    "task_label": "Tray arrangement",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Unseen objects \u00b7 Tray arrangement \u00b7 Human ref",
+    "video": "assets/video/ph_unseen-object_tray_human.mp4",
+    "poster": "assets/img/ph_unseen-object_tray_human.jpg"
   },
   {
     "group": "unseen-object",
@@ -149,6 +221,18 @@
     "group_note": "Held-out object instances for the same four tasks.",
     "task": "drawer",
     "task_label": "Drawer storage",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Unseen objects \u00b7 Drawer storage \u00b7 Human ref",
+    "video": "assets/video/ph_unseen-object_drawer_human.mp4",
+    "poster": "assets/img/ph_unseen-object_drawer_human.jpg"
+  },
+  {
+    "group": "unseen-object",
+    "group_label": "Unseen objects",
+    "group_note": "Held-out object instances for the same four tasks.",
+    "task": "drawer",
+    "task_label": "Drawer storage",
     "method": "lac",
     "method_label": "LAC",
     "caption": "Unseen objects \u00b7 Drawer storage \u00b7 LAC",
@@ -166,6 +250,18 @@
     "caption": "Unseen objects \u00b7 Drawer storage \u00b7 Zero-WAM",
     "video": "assets/video/ph_unseen-object_drawer_zero.mp4",
     "poster": "assets/img/ph_unseen-object_drawer_zero.jpg"
+  },
+  {
+    "group": "unseen-object",
+    "group_label": "Unseen objects",
+    "group_note": "Held-out object instances for the same four tasks.",
+    "task": "tower",
+    "task_label": "Tower building",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Unseen objects \u00b7 Tower building \u00b7 Human ref",
+    "video": "assets/video/ph_unseen-object_tower_human.mp4",
+    "poster": "assets/img/ph_unseen-object_tower_human.jpg"
   },
   {
     "group": "unseen-object",
@@ -197,6 +293,18 @@
     "group_note": "Same tasks and objects, with the tablecloth replaced.",
     "task": "tube",
     "task_label": "Tube transfer",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Unseen backgrounds \u00b7 Tube transfer \u00b7 Human ref",
+    "video": "assets/video/ph_unseen-background_tube_human.mp4",
+    "poster": "assets/img/ph_unseen-background_tube_human.jpg"
+  },
+  {
+    "group": "unseen-background",
+    "group_label": "Unseen backgrounds",
+    "group_note": "Same tasks and objects, with the tablecloth replaced.",
+    "task": "tube",
+    "task_label": "Tube transfer",
     "method": "lac",
     "method_label": "LAC",
     "caption": "Unseen backgrounds \u00b7 Tube transfer \u00b7 LAC",
@@ -214,6 +322,18 @@
     "caption": "Unseen backgrounds \u00b7 Tube transfer \u00b7 Zero-WAM",
     "video": "assets/video/ph_unseen-background_tube_zero.mp4",
     "poster": "assets/img/ph_unseen-background_tube_zero.jpg"
+  },
+  {
+    "group": "unseen-background",
+    "group_label": "Unseen backgrounds",
+    "group_note": "Same tasks and objects, with the tablecloth replaced.",
+    "task": "tray",
+    "task_label": "Tray arrangement",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Unseen backgrounds \u00b7 Tray arrangement \u00b7 Human ref",
+    "video": "assets/video/ph_unseen-background_tray_human.mp4",
+    "poster": "assets/img/ph_unseen-background_tray_human.jpg"
   },
   {
     "group": "unseen-background",
@@ -245,6 +365,18 @@
     "group_note": "Same tasks and objects, with the tablecloth replaced.",
     "task": "drawer",
     "task_label": "Drawer storage",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Unseen backgrounds \u00b7 Drawer storage \u00b7 Human ref",
+    "video": "assets/video/ph_unseen-background_drawer_human.mp4",
+    "poster": "assets/img/ph_unseen-background_drawer_human.jpg"
+  },
+  {
+    "group": "unseen-background",
+    "group_label": "Unseen backgrounds",
+    "group_note": "Same tasks and objects, with the tablecloth replaced.",
+    "task": "drawer",
+    "task_label": "Drawer storage",
     "method": "lac",
     "method_label": "LAC",
     "caption": "Unseen backgrounds \u00b7 Drawer storage \u00b7 LAC",
@@ -262,6 +394,18 @@
     "caption": "Unseen backgrounds \u00b7 Drawer storage \u00b7 Zero-WAM",
     "video": "assets/video/ph_unseen-background_drawer_zero.mp4",
     "poster": "assets/img/ph_unseen-background_drawer_zero.jpg"
+  },
+  {
+    "group": "unseen-background",
+    "group_label": "Unseen backgrounds",
+    "group_note": "Same tasks and objects, with the tablecloth replaced.",
+    "task": "tower",
+    "task_label": "Tower building",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "Unseen backgrounds \u00b7 Tower building \u00b7 Human ref",
+    "video": "assets/video/ph_unseen-background_tower_human.mp4",
+    "poster": "assets/img/ph_unseen-background_tower_human.jpg"
   },
   {
     "group": "unseen-background",
@@ -293,6 +437,18 @@
     "group_note": "Tasks held out from post-training.",
     "task": "task-1",
     "task_label": "New task 1",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "New tasks \u00b7 New task 1 \u00b7 Human ref",
+    "video": "assets/video/ph_new-task_task-1_human.mp4",
+    "poster": "assets/img/ph_new-task_task-1_human.jpg"
+  },
+  {
+    "group": "new-task",
+    "group_label": "New tasks",
+    "group_note": "Tasks held out from post-training.",
+    "task": "task-1",
+    "task_label": "New task 1",
     "method": "lac",
     "method_label": "LAC",
     "caption": "New tasks \u00b7 New task 1 \u00b7 LAC",
@@ -310,6 +466,18 @@
     "caption": "New tasks \u00b7 New task 1 \u00b7 Zero-WAM",
     "video": "assets/video/ph_new-task_task-1_zero.mp4",
     "poster": "assets/img/ph_new-task_task-1_zero.jpg"
+  },
+  {
+    "group": "new-task",
+    "group_label": "New tasks",
+    "group_note": "Tasks held out from post-training.",
+    "task": "task-2",
+    "task_label": "New task 2",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "New tasks \u00b7 New task 2 \u00b7 Human ref",
+    "video": "assets/video/ph_new-task_task-2_human.mp4",
+    "poster": "assets/img/ph_new-task_task-2_human.jpg"
   },
   {
     "group": "new-task",
@@ -341,6 +509,18 @@
     "group_note": "Tasks held out from post-training.",
     "task": "task-3",
     "task_label": "New task 3",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "New tasks \u00b7 New task 3 \u00b7 Human ref",
+    "video": "assets/video/ph_new-task_task-3_human.mp4",
+    "poster": "assets/img/ph_new-task_task-3_human.jpg"
+  },
+  {
+    "group": "new-task",
+    "group_label": "New tasks",
+    "group_note": "Tasks held out from post-training.",
+    "task": "task-3",
+    "task_label": "New task 3",
     "method": "lac",
     "method_label": "LAC",
     "caption": "New tasks \u00b7 New task 3 \u00b7 LAC",
@@ -358,6 +538,18 @@
     "caption": "New tasks \u00b7 New task 3 \u00b7 Zero-WAM",
     "video": "assets/video/ph_new-task_task-3_zero.mp4",
     "poster": "assets/img/ph_new-task_task-3_zero.jpg"
+  },
+  {
+    "group": "new-task",
+    "group_label": "New tasks",
+    "group_note": "Tasks held out from post-training.",
+    "task": "task-4",
+    "task_label": "New task 4",
+    "method": "human",
+    "method_label": "Human ref",
+    "caption": "New tasks \u00b7 New task 4 \u00b7 Human ref",
+    "video": "assets/video/ph_new-task_task-4_human.mp4",
+    "poster": "assets/img/ph_new-task_task-4_human.jpg"
   },
   {
     "group": "new-task",

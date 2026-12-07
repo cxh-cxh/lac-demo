@@ -20,8 +20,9 @@ MUTED = "#64748B"
 LINE = "#E7E5E4"
 LAC = "#1D4ED8"
 ZERO = "#B45309"
-METHOD_COLOR = {"lac": LAC, "zero": ZERO}
-METHOD_LABEL = {"lac": "LAC", "zero": "Zero-WAM"}
+REF = "#B45309"
+METHOD_COLOR = {"human": REF, "lac": LAC, "zero": ZERO}
+METHOD_LABEL = {"human": "Human ref", "lac": "LAC", "zero": "Zero-WAM"}
 
 GROUPS = [
     ("standard", "Standard", "Four seen tasks with the original objects and tabletop."),
@@ -36,7 +37,7 @@ TASKS = [
     ("tower", "Tower building"),
 ]
 NEW_TASKS = [(f"task-{i}", f"New task {i}") for i in range(1, 5)]
-METHODS = ["lac", "zero"]
+VARIANTS = ["human", "lac", "zero"]
 
 FONT_DIR = Path(r"C:\Windows\Fonts")
 
@@ -60,7 +61,8 @@ def slate(group_label: str, task_label: str, method: str) -> Image.Image:
     draw = ImageDraw.Draw(img)
 
     draw.rectangle([0, 0, W, 12], fill=color)
-    tracked(draw, (80, 62), "REAL-ROBOT DEMO", font("arialbd.ttf", 22), MUTED, 4)
+    kicker = "HUMAN REFERENCE" if method == "human" else "REAL-ROBOT DEMO"
+    tracked(draw, (80, 62), kicker, font("arialbd.ttf", 22), MUTED, 4)
     draw.text((80, 104), group_label, font=font("arialbd.ttf", 44), fill=INK)
     draw.text((80, 270), task_label, font=font("arialbd.ttf", 82), fill=INK)
 
@@ -75,10 +77,6 @@ def slate(group_label: str, task_label: str, method: str) -> Image.Image:
     badge = "PLACEHOLDER"
     bw = sum(draw.textlength(ch, font=badge_font) + 4 for ch in badge)
     tracked(draw, (W - 80 - bw, 62), badge, badge_font, color, 4)
-
-    cx, cy = 1010, 390
-    draw.ellipse([cx - 118, cy - 118, cx + 118, cy + 118], outline=LINE, width=3)
-    draw.polygon([(cx - 28, cy - 48), (cx - 28, cy + 48), (cx + 52, cy)], fill="#CBD5E1")
 
     return img
 
@@ -109,7 +107,7 @@ def main() -> int:
         for group, group_label, note in GROUPS:
             tasks = TASKS if group != "new-task" else NEW_TASKS
             for task, task_label in tasks:
-                for method in METHODS:
+                for method in VARIANTS:
                     stem = f"ph_{group}_{task}_{method}"
                     img = slate(group_label, task_label, method)
                     png = td / f"{stem}.png"

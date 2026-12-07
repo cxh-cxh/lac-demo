@@ -128,21 +128,20 @@ class TestVideos(unittest.TestCase):
         self.assertEqual({v["data-slot"] for v in vids},
                          {"a-human", "a-lac", "a-zero", "b-human", "b-lac", "b-zero"})
 
-    def test_gallery_has_one_player(self):
+    def test_gallery_has_two_players(self):
         vids = soup.select("#results video")
-        self.assertEqual(len(vids), 1)
-        video = vids[0]
-        self.assertEqual(video.get("id"), "gallery-video")
-        self.assertEqual(video.get("preload"), "none")
-        self.assertTrue(video.has_attr("muted"))
-        self.assertTrue(video.has_attr("playsinline"))
-        self.assertTrue(video.get("poster"))
+        self.assertEqual([v.get("id") for v in vids], ["gallery-human", "gallery-robot"])
+        for video in vids:
+            self.assertEqual(video.get("preload"), "none")
+            self.assertTrue(video.has_attr("muted"))
+            self.assertTrue(video.has_attr("playsinline"))
+            self.assertTrue(video.get("poster"))
 
     def test_posters_are_deferred(self):
         deferred = soup.select("video[data-poster]")
         self.assertEqual(len(deferred), 6)  # FOLLOW clips
         self.assertTrue(all(p["data-poster"].startswith("assets/img/poster_") for p in deferred))
-        self.assertEqual(len(soup.select("video[poster]")), 2)  # hero + gallery player
+        self.assertEqual(len(soup.select("video[poster]")), 3)  # hero + gallery pair
 
     def test_below_fold_images_are_lazy(self):
         imgs = soup.select("img")
@@ -181,11 +180,11 @@ class TestGallery(unittest.TestCase):
             labels = [l.get_text(strip=True) for l in panel.select(".control-label")]
             self.assertEqual(labels, ["Model", "Task"])
 
-    def test_task_options_carry_all_four_variants(self):
+    def test_task_options_carry_all_variants(self):
         tasks = soup.select(".gallery-option[data-task]")
         self.assertEqual(len(tasks), 16)
         for task in tasks:
-            for method in ("lac", "zero"):
+            for method in ("human", "lac", "zero"):
                 self.assertTrue(task["data-video-" + method].startswith("assets/video/ph_"))
                 self.assertTrue(task["data-poster-" + method].startswith("assets/img/ph_"))
         methods = [m.get_text(strip=True) for m in soup.select(".gallery-option[data-method]")]
@@ -196,12 +195,20 @@ class TestGallery(unittest.TestCase):
             self.assertEqual(len(panel.select('.gallery-option[data-method][aria-pressed="true"]')), 1)
             self.assertEqual(len(panel.select('.gallery-option[data-task][aria-pressed="true"]')), 1)
 
-    def test_player_matches_first_task(self):
+    def test_players_match_first_task(self):
         first = soup.select_one('.gallery-panel:not([hidden]) .gallery-option[data-task][aria-pressed="true"]')
-        video = soup.select_one("#gallery-video")
-        self.assertEqual(video.get("src"), first["data-video-lac"])
-        self.assertEqual(video.get("poster"), first["data-poster-lac"])
-        self.assertIsNotNone(soup.select_one("#gallery-toggle"))
+        human = soup.select_one("#gallery-human")
+        robot = soup.select_one("#gallery-robot")
+        self.assertEqual(human.get("src"), first["data-video-human"])
+        self.assertEqual(human.get("poster"), first["data-poster-human"])
+        self.assertEqual(robot.get("src"), first["data-video-lac"])
+        self.assertEqual(robot.get("poster"), first["data-poster-lac"])
+        self.assertIsNotNone(human.parent.select_one(".video-toggle"))
+        self.assertIsNotNone(robot.parent.select_one(".video-toggle"))
+        self.assertEqual(soup.select_one("#gallery-human-caption").get_text(strip=True),
+                         "Standard · Tube transfer · Human reference")
+        self.assertEqual(soup.select_one("#gallery-robot-caption").get_text(strip=True),
+                         "Standard · Tube transfer · LAC")
 
     def test_placeholder_copy(self):
         text = soup.select_one("#results").get_text(" ", strip=True)

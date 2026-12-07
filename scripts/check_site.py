@@ -23,7 +23,7 @@ def main() -> int:
 
     referenced = set()
     ref_attrs = ("src", "href", "data-poster", "data-video",
-                 "data-poster-lac", "data-poster-zero", "data-video-lac", "data-video-zero")
+                 "data-poster-human", "data-poster-lac", "data-poster-zero", "data-video-human", "data-video-lac", "data-video-zero")
     for node in soup.select(", ".join(f"[{attr}]" for attr in ref_attrs)):
         for attr in ref_attrs:
             value = node.get(attr)
@@ -34,9 +34,9 @@ def main() -> int:
                 problems.append(f"missing asset (case-sensitive): {value}")
 
     videos = soup.select("video")
-    if len(videos) != 8:
-        problems.append(f"expected 8 videos (1 hero + 6 follow + 1 gallery), found {len(videos)}")
-    for section, expected in (("#follow", 6), ("#results", 1)):
+    if len(videos) != 9:
+        problems.append(f"expected 9 videos (1 hero + 6 follow + 2 gallery), found {len(videos)}")
+    for section, expected in (("#follow", 6), ("#results", 2)):
         found = len(soup.select(f"{section} video"))
         if found != expected:
             problems.append(f"{section}: expected {expected} videos, found {found}")
@@ -60,7 +60,7 @@ def main() -> int:
     if len(task_options) != 16:
         problems.append(f"expected 16 task options, found {len(task_options)}")
     for task in task_options:
-        for method in ("lac", "zero"):
+        for method in ("human", "lac", "zero"):
             for attr in (f"data-video-{method}", f"data-poster-{method}"):
                 if not task.get(attr):
                     problems.append(f"task option: missing {attr}")
@@ -90,8 +90,8 @@ def main() -> int:
 
     clips = sorted((ROOT / "assets" / "video").glob("*.mp4"))
     clip_names = {p.relative_to(ROOT).as_posix() for p in clips}
-    if len(clips) != 39:
-        problems.append(f"expected 39 clips on disk (7 real + 32 placeholders), found {len(clips)}")
+    if len(clips) != 55:
+        problems.append(f"expected 55 clips on disk (7 real + 48 placeholders), found {len(clips)}")
     for name in sorted(clip_names - referenced):
         problems.append(f"clip on disk but never referenced: {name}")
     for name in sorted(referenced - clip_names):

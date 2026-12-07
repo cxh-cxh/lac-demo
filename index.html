@@ -477,14 +477,26 @@
         </div>
 
         <div class="gallery-stage">
-          <div class="video-frame gallery-player">
-            <video id="gallery-video" src="assets/video/ph_standard_tube_lac.mp4" poster="assets/img/ph_standard_tube_lac.jpg" muted playsinline loop preload="none" aria-label="Placeholder: Standard · Tube transfer · LAC."></video>
-            <button class="video-toggle" id="gallery-toggle" type="button" aria-label="Play selected clip">
-              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
-              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-            </button>
+          <div class="gallery-duo">
+            <div class="video-frame">
+              <video id="gallery-human" src="assets/video/ph_standard_tube_human.mp4" poster="assets/img/ph_standard_tube_human.jpg" muted playsinline loop preload="none" aria-label="Placeholder human reference: Standard · Tube transfer."></video>
+              <button class="video-toggle" type="button" aria-label="Play human reference">
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+              </button>
+            </div>
+            <div class="video-frame">
+              <video id="gallery-robot" src="assets/video/ph_standard_tube_lac.mp4" poster="assets/img/ph_standard_tube_lac.jpg" muted playsinline loop preload="none" aria-label="Placeholder robot clip: Standard · Tube transfer · LAC."></video>
+              <button class="video-toggle" type="button" aria-label="Play robot clip">
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12"></rect><rect x="13.5" y="6" width="3.5" height="12"></rect></svg>
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+              </button>
+            </div>
           </div>
-          <p class="gallery-meta"><span class="gallery-caption" id="gallery-caption" aria-live="polite">Standard · Tube transfer · LAC</span><span class="gallery-badge">Placeholder</span></p>
+          <div class="gallery-captions">
+            <p><span class="gallery-caption" id="gallery-human-caption">Standard · Tube transfer · Human reference</span></p>
+            <p><span class="gallery-caption" id="gallery-robot-caption" aria-live="polite">Standard · Tube transfer · LAC</span><span class="gallery-badge">Placeholder</span></p>
+          </div>
           <p class="gallery-honesty">Placeholder slates are not experimental results.</p>
         </div>
 
@@ -504,18 +516,22 @@
             <button class="gallery-option" type="button" data-task="tube"
               data-video-lac="assets/video/ph_standard_tube_lac.mp4" data-poster-lac="assets/img/ph_standard_tube_lac.jpg"
               data-video-zero="assets/video/ph_standard_tube_zero.mp4" data-poster-zero="assets/img/ph_standard_tube_zero.jpg"
+              data-video-human="assets/video/ph_standard_tube_human.mp4" data-poster-human="assets/img/ph_standard_tube_human.jpg"
               aria-pressed="true">Tube transfer</button>
             <button class="gallery-option" type="button" data-task="tray"
               data-video-lac="assets/video/ph_standard_tray_lac.mp4" data-poster-lac="assets/img/ph_standard_tray_lac.jpg"
               data-video-zero="assets/video/ph_standard_tray_zero.mp4" data-poster-zero="assets/img/ph_standard_tray_zero.jpg"
+              data-video-human="assets/video/ph_standard_tray_human.mp4" data-poster-human="assets/img/ph_standard_tray_human.jpg"
               aria-pressed="false">Tray arrangement</button>
             <button class="gallery-option" type="button" data-task="drawer"
               data-video-lac="assets/video/ph_standard_drawer_lac.mp4" data-poster-lac="assets/img/ph_standard_drawer_lac.jpg"
               data-video-zero="assets/video/ph_standard_drawer_zero.mp4" data-poster-zero="assets/img/ph_standard_drawer_zero.jpg"
+              data-video-human="assets/video/ph_standard_drawer_human.mp4" data-poster-human="assets/img/ph_standard_drawer_human.jpg"
               aria-pressed="false">Drawer storage</button>
             <button class="gallery-option" type="button" data-task="tower"
               data-video-lac="assets/video/ph_standard_tower_lac.mp4" data-poster-lac="assets/img/ph_standard_tower_lac.jpg"
               data-video-zero="assets/video/ph_standard_tower_zero.mp4" data-poster-zero="assets/img/ph_standard_tower_zero.jpg"
+              data-video-human="assets/video/ph_standard_tower_human.mp4" data-poster-human="assets/img/ph_standard_tower_human.jpg"
               aria-pressed="false">Tower building</button>
           </div>
         </div>
@@ -535,18 +551,22 @@
             <button class="gallery-option" type="button" data-task="tube"
               data-video-lac="assets/video/ph_unseen-object_tube_lac.mp4" data-poster-lac="assets/img/ph_unseen-object_tube_lac.jpg"
               data-video-zero="assets/video/ph_unseen-object_tube_zero.mp4" data-poster-zero="assets/img/ph_unseen-object_tube_zero.jpg"
+              data-video-human="assets/video/ph_unseen-object_tube_human.mp4" data-poster-human="assets/img/ph_unseen-object_tube_human.jpg"
               aria-pressed="true">Tube transfer</button>
             <button class="gallery-option" type="button" data-task="tray"
               data-video-lac="assets/video/ph_unseen-object_tray_lac.mp4" data-poster-lac="assets/img/ph_unseen-object_tray_lac.jpg"
               data-video-zero="assets/video/ph_unseen-object_tray_zero.mp4" data-poster-zero="assets/img/ph_unseen-object_tray_zero.jpg"
+              data-video-human="assets/video/ph_unseen-object_tray_human.mp4" data-poster-human="assets/img/ph_unseen-object_tray_human.jpg"
               aria-pressed="false">Tray arrangement</button>
             <button class="gallery-option" type="button" data-task="drawer"
               data-video-lac="assets/video/ph_unseen-object_drawer_lac.mp4" data-poster-lac="assets/img/ph_unseen-object_drawer_lac.jpg"
               data-video-zero="assets/video/ph_unseen-object_drawer_zero.mp4" data-poster-zero="assets/img/ph_unseen-object_drawer_zero.jpg"
+              data-video-human="assets/video/ph_unseen-object_drawer_human.mp4" data-poster-human="assets/img/ph_unseen-object_drawer_human.jpg"
               aria-pressed="false">Drawer storage</button>
             <button class="gallery-option" type="button" data-task="tower"
               data-video-lac="assets/video/ph_unseen-object_tower_lac.mp4" data-poster-lac="assets/img/ph_unseen-object_tower_lac.jpg"
               data-video-zero="assets/video/ph_unseen-object_tower_zero.mp4" data-poster-zero="assets/img/ph_unseen-object_tower_zero.jpg"
+              data-video-human="assets/video/ph_unseen-object_tower_human.mp4" data-poster-human="assets/img/ph_unseen-object_tower_human.jpg"
               aria-pressed="false">Tower building</button>
           </div>
         </div>
@@ -566,18 +586,22 @@
             <button class="gallery-option" type="button" data-task="tube"
               data-video-lac="assets/video/ph_unseen-background_tube_lac.mp4" data-poster-lac="assets/img/ph_unseen-background_tube_lac.jpg"
               data-video-zero="assets/video/ph_unseen-background_tube_zero.mp4" data-poster-zero="assets/img/ph_unseen-background_tube_zero.jpg"
+              data-video-human="assets/video/ph_unseen-background_tube_human.mp4" data-poster-human="assets/img/ph_unseen-background_tube_human.jpg"
               aria-pressed="true">Tube transfer</button>
             <button class="gallery-option" type="button" data-task="tray"
               data-video-lac="assets/video/ph_unseen-background_tray_lac.mp4" data-poster-lac="assets/img/ph_unseen-background_tray_lac.jpg"
               data-video-zero="assets/video/ph_unseen-background_tray_zero.mp4" data-poster-zero="assets/img/ph_unseen-background_tray_zero.jpg"
+              data-video-human="assets/video/ph_unseen-background_tray_human.mp4" data-poster-human="assets/img/ph_unseen-background_tray_human.jpg"
               aria-pressed="false">Tray arrangement</button>
             <button class="gallery-option" type="button" data-task="drawer"
               data-video-lac="assets/video/ph_unseen-background_drawer_lac.mp4" data-poster-lac="assets/img/ph_unseen-background_drawer_lac.jpg"
               data-video-zero="assets/video/ph_unseen-background_drawer_zero.mp4" data-poster-zero="assets/img/ph_unseen-background_drawer_zero.jpg"
+              data-video-human="assets/video/ph_unseen-background_drawer_human.mp4" data-poster-human="assets/img/ph_unseen-background_drawer_human.jpg"
               aria-pressed="false">Drawer storage</button>
             <button class="gallery-option" type="button" data-task="tower"
               data-video-lac="assets/video/ph_unseen-background_tower_lac.mp4" data-poster-lac="assets/img/ph_unseen-background_tower_lac.jpg"
               data-video-zero="assets/video/ph_unseen-background_tower_zero.mp4" data-poster-zero="assets/img/ph_unseen-background_tower_zero.jpg"
+              data-video-human="assets/video/ph_unseen-background_tower_human.mp4" data-poster-human="assets/img/ph_unseen-background_tower_human.jpg"
               aria-pressed="false">Tower building</button>
           </div>
         </div>
@@ -597,18 +621,22 @@
             <button class="gallery-option" type="button" data-task="task-1"
               data-video-lac="assets/video/ph_new-task_task-1_lac.mp4" data-poster-lac="assets/img/ph_new-task_task-1_lac.jpg"
               data-video-zero="assets/video/ph_new-task_task-1_zero.mp4" data-poster-zero="assets/img/ph_new-task_task-1_zero.jpg"
+              data-video-human="assets/video/ph_new-task_task-1_human.mp4" data-poster-human="assets/img/ph_new-task_task-1_human.jpg"
               aria-pressed="true">New task 1</button>
             <button class="gallery-option" type="button" data-task="task-2"
               data-video-lac="assets/video/ph_new-task_task-2_lac.mp4" data-poster-lac="assets/img/ph_new-task_task-2_lac.jpg"
               data-video-zero="assets/video/ph_new-task_task-2_zero.mp4" data-poster-zero="assets/img/ph_new-task_task-2_zero.jpg"
+              data-video-human="assets/video/ph_new-task_task-2_human.mp4" data-poster-human="assets/img/ph_new-task_task-2_human.jpg"
               aria-pressed="false">New task 2</button>
             <button class="gallery-option" type="button" data-task="task-3"
               data-video-lac="assets/video/ph_new-task_task-3_lac.mp4" data-poster-lac="assets/img/ph_new-task_task-3_lac.jpg"
               data-video-zero="assets/video/ph_new-task_task-3_zero.mp4" data-poster-zero="assets/img/ph_new-task_task-3_zero.jpg"
+              data-video-human="assets/video/ph_new-task_task-3_human.mp4" data-poster-human="assets/img/ph_new-task_task-3_human.jpg"
               aria-pressed="false">New task 3</button>
             <button class="gallery-option" type="button" data-task="task-4"
               data-video-lac="assets/video/ph_new-task_task-4_lac.mp4" data-poster-lac="assets/img/ph_new-task_task-4_lac.jpg"
               data-video-zero="assets/video/ph_new-task_task-4_zero.mp4" data-poster-zero="assets/img/ph_new-task_task-4_zero.jpg"
+              data-video-human="assets/video/ph_new-task_task-4_human.mp4" data-poster-human="assets/img/ph_new-task_task-4_human.jpg"
               aria-pressed="false">New task 4</button>
           </div>
         </div>
