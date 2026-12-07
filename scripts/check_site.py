@@ -73,8 +73,8 @@ def main() -> int:
         problems.append("gallery: missing .gallery-badge")
 
     select_rows = soup.select("#select .select-row")
-    if len(select_rows) != 6:
-        problems.append(f"expected 6 SELECT query rows, found {len(select_rows)}")
+    if len(select_rows) != 10:
+        problems.append(f"expected 10 SELECT query rows, found {len(select_rows)}")
     select_refs = soup.select("#select .select-ref figure")
     if len(select_refs) != 6:
         problems.append(f"expected 6 SELECT reference frames, found {len(select_refs)}")

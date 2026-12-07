@@ -33,19 +33,20 @@ class TestSelect(unittest.TestCase):
         frames = soup.select("#select .select-ref figure")
         self.assertEqual(len(frames), 6)
         self.assertEqual([f.select_one("figcaption").get_text(strip=True) for f in frames],
-                         ["f0", "f38", "f76", "f114", "f152", "f190"])
+                         ["f0", "f48", "f96", "f144", "f192", "f240"])
         self.assertTrue(all(f.select_one("img").has_attr("alt") for f in frames))
 
-    def test_six_query_rows(self):
+    def test_ten_query_rows(self):
         rows = soup.select("#select .select-row")
-        self.assertEqual(len(rows), 6)
+        self.assertEqual(len(rows), 10)
         self.assertEqual([r.get("data-query") for r in rows],
-                         ["t0 · step 0", "t2 · step 60", "t4 · step 120",
-                          "t6 · step 180", "t8 · step 240", "t10 · step 300"])
+                         ["t0 · step 0", "t2 · step 60", "t4 · step 120", "t6 · step 180",
+                          "t8 · step 240", "t10 · step 300", "t12 · step 360", "t14 · step 420",
+                          "t16 · step 480", "t18 · step 540"])
         self.assertEqual([r.get("data-start-frame") for r in rows],
-                         ["15", "42", "71", "107", "133", "170"])
+                         ["6", "57", "81", "82", "103", "130", "150", "177", "194", "219"])
         self.assertEqual([r.get("data-end-frame") for r in rows],
-                         ["34", "56", "85", "125", "153", "185"])
+                         ["34", "72", "90", "91", "118", "139", "159", "186", "203", "233"])
         for row in rows:
             for attr in ("data-obs", "data-start-img", "data-end-img"):
                 self.assertTrue(row.get(attr).startswith("assets/img/select_"))
@@ -55,7 +56,7 @@ class TestSelect(unittest.TestCase):
         selected = [r for r in rows if r.get("aria-pressed") == "true"]
         self.assertEqual(len(selected), 1)
         self.assertIs(selected[0], rows[0])
-        self.assertEqual(soup.select_one("#select-start-label").get_text(strip=True), "f15")
+        self.assertEqual(soup.select_one("#select-start-label").get_text(strip=True), "f6")
         self.assertEqual(soup.select_one("#select-end-label").get_text(strip=True), "f34")
         self.assertEqual(soup.select_one("#select-query-label").get_text(strip=True), "t0 · step 0")
         self.assertEqual(soup.select_one("#select-start")["src"], rows[0]["data-start-img"])
@@ -145,7 +146,7 @@ class TestVideos(unittest.TestCase):
 
     def test_below_fold_images_are_lazy(self):
         imgs = soup.select("img")
-        self.assertEqual(len(imgs), 21)  # SELECT 15 + diagrams/frames 6
+        self.assertEqual(len(imgs), 25)  # SELECT 19 + diagrams/frames 6
         for img in imgs:
             self.assertEqual(img.get("loading"), "lazy")
 

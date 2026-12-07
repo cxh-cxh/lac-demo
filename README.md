@@ -43,22 +43,23 @@ The seven real clips used by the gallery were removed on 2026-12-06. They remain
 python scripts/build_placeholders.py --out .
 ```
 
-It writes `assets/video/ph_*.mp4`, `assets/img/ph_*.jpg`, and `assets/placeholders.json`. To swap in real clips, replace the four path attributes on the matching task button (`data-video-lac`, `data-poster-lac`, `data-video-zero`, `data-poster-zero`) in `index.html`; no JS changes are needed.
+It writes `assets/video/ph_*.mp4`, `assets/img/ph_*.jpg`, and `assets/placeholders.json`. To swap in real clips, replace the six path attributes on the matching task button (`data-video-human`, `data-poster-human`, `data-video-lac`, `data-poster-lac`, `data-video-zero`, `data-poster-zero`) in `index.html`; no JS changes are needed.
 
 ## Rebuild the SELECT timeline
 
-The six-query localization timeline is cropped from the episode 11 reference visualization and the matching human video:
+Unzip `episode_0005_viz_bundle.zip`, then crop the ten-query timeline from the episode 5 bundle (drawer_1) and its human reference video:
 
 ```bash
+unzip episode_0005_viz_bundle.zip -d episode_0005_viz_bundle
 python scripts/build_select_assets.py \
-  --viz "C:/Users/cxh17/Downloads/episode_0011_reference_viz.png" \
-  --video "C:/Users/cxh17/Pictures/Camera Roll/4/4-2/WIN_20261025_19_19_38_Pro.mp4" \
+  --viz "C:/Users/cxh17/Downloads/episode_0005_viz_bundle/episode_0005_reference_viz.png" \
+  --video "C:/Users/cxh17/Downloads/episode_0005_viz_bundle/reference_WIN_20261025_15_42_09_Pro.mp4" \
   --out .
 ```
 
-It writes `assets/img/select_obs_*.jpg`, `select_start_*.jpg`, `select_end_*.jpg`, `select_ref_*.jpg`, and `assets/select.json` (six queries, frame intervals, and timeline samples).
+It writes `assets/img/select_obs_*.jpg`, `select_start_*.jpg`, `select_end_*.jpg`, `select_ref_*.jpg`, and `assets/select.json` (ten queries — the figure's steps 0,2,…,18 from the bundle's 27 traces — plus frame intervals and timeline samples).
 
-The media-to-slide mapping and the copy for each section live in [`docs/superpowers/specs/2026-12-02-lac-demo-site-design.md`](docs/superpowers/specs/2026-12-02-lac-demo-site-design.md). All numbers come from the 1127 deck.
+The media-to-slide mapping and the copy for each section live in [`docs/superpowers/specs/2026-12-02-lac-demo-site-design.md`](docs/superpowers/specs/2026-12-02-lac-demo-site-design.md). Result numbers come from the 1127 deck; SELECT intervals come from the episode 5 bundle.
 
 ## Checks
 

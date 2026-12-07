@@ -1,4 +1,4 @@
-"""Crop the SELECT timeline assets from the episode 11 reference visualization."""
+"""Crop the SELECT timeline assets from the episode 5 reference visualization."""
 
 import argparse
 import json
@@ -9,22 +9,26 @@ from pathlib import Path
 import imageio_ffmpeg
 from PIL import Image
 
-# Grid measured on episode_0011_reference_viz.png (3394 x 3294).
-COLUMNS = [340, 849, 1358, 1866, 2375, 2884]
-ROW_OBS = 289
-ROW_START = 884
-ROW_END = 1480
-CELL = 480
+# Grid measured on episode_0005_reference_viz.png (3702 x 2341).
+COLUMNS = [300 + 339 * i for i in range(10)]
+ROW_OBS = 290
+ROW_START = 687
+ROW_END = 1083
+CELL = 320
 
 QUERIES = [
-    {"t": "t0", "step": 0, "start": 15.4, "end": 33.9, "start_frame": 15, "end_frame": 34},
-    {"t": "t2", "step": 60, "start": 41.9, "end": 55.6, "start_frame": 42, "end_frame": 56},
-    {"t": "t4", "step": 120, "start": 70.7, "end": 84.6, "start_frame": 71, "end_frame": 85},
-    {"t": "t6", "step": 180, "start": 107.1, "end": 124.7, "start_frame": 107, "end_frame": 125},
-    {"t": "t8", "step": 240, "start": 133.5, "end": 152.5, "start_frame": 133, "end_frame": 153},
-    {"t": "t10", "step": 300, "start": 170.1, "end": 184.7, "start_frame": 170, "end_frame": 185},
+    {"t": "t0", "step": 0, "start": 5.7, "end": 34.2, "start_frame": 6, "end_frame": 34},
+    {"t": "t2", "step": 60, "start": 56.8, "end": 72.2, "start_frame": 57, "end_frame": 72},
+    {"t": "t4", "step": 120, "start": 80.9, "end": 90.5, "start_frame": 81, "end_frame": 90},
+    {"t": "t6", "step": 180, "start": 81.6, "end": 90.7, "start_frame": 82, "end_frame": 91},
+    {"t": "t8", "step": 240, "start": 103.0, "end": 117.7, "start_frame": 103, "end_frame": 118},
+    {"t": "t10", "step": 300, "start": 130.1, "end": 139.4, "start_frame": 130, "end_frame": 139},
+    {"t": "t12", "step": 360, "start": 149.5, "end": 158.8, "start_frame": 150, "end_frame": 159},
+    {"t": "t14", "step": 420, "start": 176.8, "end": 185.8, "start_frame": 177, "end_frame": 186},
+    {"t": "t16", "step": 480, "start": 194.3, "end": 202.9, "start_frame": 194, "end_frame": 203},
+    {"t": "t18", "step": 540, "start": 218.8, "end": 233.5, "start_frame": 219, "end_frame": 233},
 ]
-TIMELINE_FRAMES = [0, 38, 76, 114, 152, 190]
+TIMELINE_FRAMES = [0, 48, 96, 144, 192, 240]
 FPS = 29.97
 
 
@@ -51,8 +55,8 @@ def extract_frames(video: Path, out_dir: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--viz", required=True, help="episode_0011_reference_viz.png")
-    parser.add_argument("--video", required=True, help="WIN_20261025_19_19_38_Pro.mp4")
+    parser.add_argument("--viz", required=True, help="episode_0005_reference_viz.png")
+    parser.add_argument("--video", required=True, help="reference_WIN_20261025_15_42_09_Pro.mp4")
     parser.add_argument("--out", default=".", help="repository root")
     args = parser.parse_args()
 
@@ -61,8 +65,8 @@ def main() -> int:
     img_dir.mkdir(parents=True, exist_ok=True)
 
     viz = Image.open(args.viz).convert("RGB")
-    if viz.size != (3394, 3294):
-        raise SystemExit(f"unexpected composite size {viz.size}; expected (3394, 3294)")
+    if viz.size != (3702, 2341):
+        raise SystemExit(f"unexpected composite size {viz.size}; expected (3702, 2341)")
 
     queries = []
     for i, query in enumerate(QUERIES, 1):

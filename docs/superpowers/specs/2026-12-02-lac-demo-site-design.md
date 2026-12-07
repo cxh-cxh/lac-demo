@@ -324,18 +324,22 @@ TASK    [ Tube transfer ] [ Tray arrangement ] [ Drawer storage ] [ Tower buildi
 
 **数据（真实 locator 输出，不编造）**
 
-`C:\Users\cxh17\Downloads\episode_0011_reference_viz.png`：transfer tube 2 / Episode 11 / 6 policy queries。
+`C:\Users\cxh17\Downloads\episode_0005_viz_bundle.zip`：drawer_1 / Episode 5 / 27 traces；页面使用 figure 选出的 10 个 query（step 0,2,…,18）。
 
 | query | step | interval (float) | start frame | end frame |
 |---|---|---|---|---|
-| t0 | 0 | [15.4, 33.9] | 15 | 34 |
-| t2 | 60 | [41.9, 55.6] | 42 | 56 |
-| t4 | 120 | [70.7, 84.6] | 71 | 85 |
-| t6 | 180 | [107.1, 124.7] | 107 | 125 |
-| t8 | 240 | [133.5, 152.5] | 133 | 153 |
-| t10 | 300 | [170.1, 184.7] | 170 | 185 |
+| t0 | 0 | [5.7, 34.2] | 6 | 34 |
+| t2 | 60 | [56.8, 72.2] | 57 | 72 |
+| t4 | 120 | [80.9, 90.5] | 81 | 90 |
+| t6 | 180 | [81.6, 90.7] | 82 | 91 |
+| t8 | 240 | [103.0, 117.7] | 103 | 118 |
+| t10 | 300 | [130.1, 139.4] | 130 | 139 |
+| t12 | 360 | [149.5, 158.8] | 150 | 159 |
+| t14 | 420 | [176.8, 185.8] | 177 | 186 |
+| t16 | 480 | [194.3, 202.9] | 194 | 203 |
+| t18 | 540 | [218.8, 233.5] | 219 | 233 |
 
-Reference video：`C:\Users\cxh17\Pictures\Camera Roll\4\4-2\WIN_20261025_19_19_38_Pro.mp4`，640×480，29.97 fps，8.12s；页面只使用 frame 0–190。
+Reference video：`reference_WIN_20261025_15_42_09_Pro.mp4`（bundle 内），640×480，29.97 fps，12.6s；页面使用 frame 0–240。
 
 **布局**
 
@@ -346,23 +350,27 @@ At every policy query ... re-localized, not advanced on a schedule.
 
 [Current observation] → [DINO] → [Locator] → [Start / end]
 
-HUMAN REFERENCE · frames 0–190
-[f0] [f38] [f76] [f114] [f152] [f190]
+HUMAN REFERENCE · frames 0–240
+[f0] [f48] [f96] [f144] [f192] [f240]
 
-t0  [obs]  ├─[15–34]───────────────────────┤
-t2  [obs]  ────────├─[42–56]──────────────┤
-t4  [obs]  ───────────────├─[71–85]───────┤
-t6  [obs]  ─────────────────────├─[107–125]
-t8  [obs]  ──────────────────────────├─[133–153]
-t10 [obs]  ────────────────────────────────├─[170–185]
+t0  [obs]  ├─[6–34]─────────────────────────┤
+t2  [obs]  ────────────├─[57–72]───────────┤
+t4  [obs]  ──────────────────├─[81–90]─────┤
+t6  [obs]  ───────────────────├─[82–91]─────┤
+t8  [obs]  ──────────────────────────├─[103–118]
+t10 [obs]  ────────────────────────────────├─[130–139]
+t12 [obs]  ...
+t14 [obs]  ...
+t16 [obs]  ...
+t18 [obs]  ───────────────────────────────────────├─[219–233]
 
 SELECTED QUERY t0 · step 0
-start f15 [img]        end f34 [img]
+start f6 [img]         end f34 [img]
 ```
 
-- 时间轴帧带只出现一次；6 行共用 0–190 的横轴。
+- 时间轴帧带只出现一次；10 行共用 0–240 的横轴。
 - 每行左侧是 1:1 observation 缩略图，右侧是 bar + 两端 tick + 区间文字。
-- 6 行都是 `<button>`；默认选 t0。点击/键盘选中后，bar 变深色，下方 detail 换成该 query 的 start/end 大图与 frame 号。
+- 10 行都是 `<button>`；默认选 t0。点击/键盘选中后，bar 变深色，下方 detail 换成该 query 的 start/end 大图与 frame 号。
 - 桌面 6 帧时间轴；移动端时间轴带宽 6 帧，行内仍用 38px query + 44px observation 列，不横向滚动。
 - 标题、kicker 和“re-localized”正文保留。
 
@@ -377,13 +385,13 @@ start f15 [img]        end f34 [img]
 
 `scripts/build_select_assets.py --viz <png> --video <mp4> --out .`：
 
-- 从 composite 的固定网格裁出 6 张 observation（480×480 → 240×240 JPEG）和 6 对 start/end。
-- 从 reference video 抽 6 帧（0, 38, 76, 114, 152, 190），320×240 JPEG。
-- 写入 `assets/img/select_obs_01..06.jpg`、`select_start_01..06.jpg`、`select_end_01..06.jpg`、`select_ref_01..06.jpg` 和 `assets/select.json`。
+- 从 composite 的固定网格裁出 10 张 observation（320×320 → 240×240 JPEG）和 10 对 start/end。
+- 从 reference video 抽 6 帧（0, 48, 96, 144, 192, 240），320×240 JPEG。
+- 写入 `assets/img/select_obs_01..10.jpg`、`select_start_01..10.jpg`、`select_end_01..10.jpg`、`select_ref_01..06.jpg` 和 `assets/select.json`。
 
 **非目标**
 
-- 不把不同 episode 的帧混进这一条时间轴。
-- 不添加自动播放动画；区间推进由 6 行静态 bar 表达。
+- 不把不同 episode 的帧混进这一条时间轴；bundle 的 27 条 trace 中只取 figure 的 10 个步。
+- 不添加自动播放动画；区间推进由 10 行静态 bar 表达。
 - 不改 EXTRACT/ADAPT/FOLLOW/RESULTS 的内容。
 
