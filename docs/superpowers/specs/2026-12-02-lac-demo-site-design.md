@@ -92,7 +92,7 @@ Part 2 · Results    FOLLOW → EXPERIMENTS
 
 - eyebrow：`ROBOT IN-CONTEXT LEARNING`
 - H1：`Contextualizing Latent Actions for In-Context Robot Manipulation`
-- 副标题：`One human video is enough. LAC selects the matching stage, extracts its latent action, and adapts it to the robot's current scene — no action labels, no fine-tuning.`
+- 副标题：`One human video is enough. LAC selects the matching stage, extracts its latent action, and adapts it to the robot's current scene.`（2026-12-08 删除 `— no action labels, no fine-tuning.`，避免超出论文表述）
 - 按钮：`Paper`（次要）、`Code`（次要）
 - 主视觉：tube transfer 的 LAC 真机片段（`media10.mp4`），muted、loop、进入视口播放；右下角小标签 `REAL ROBOT · TUBE TRANSFER`
 - 下方一行三个问题卡片，对应 deck 第 1 页：
