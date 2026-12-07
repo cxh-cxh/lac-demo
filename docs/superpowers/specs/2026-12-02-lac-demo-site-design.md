@@ -271,8 +271,8 @@ lac-demo/
 │ Human reference      │ Robot · LAC          │
 │ 16:9 video           │ 16:9 video           │
 └──────────────────────┴──────────────────────┘
-Standard · Tube transfer · Human reference
-Standard · Tube transfer · LAC  [PLACEHOLDER]
+Human
+LAC  [PLACEHOLDER]
 Placeholder slates are not experimental results.
 
 MODEL   [ LAC ] [ Zero-WAM ]

@@ -205,10 +205,8 @@ class TestGallery(unittest.TestCase):
         self.assertEqual(robot.get("poster"), first["data-poster-lac"])
         self.assertIsNotNone(human.parent.select_one(".video-toggle"))
         self.assertIsNotNone(robot.parent.select_one(".video-toggle"))
-        self.assertEqual(soup.select_one("#gallery-human-caption").get_text(strip=True),
-                         "Standard · Tube transfer · Human reference")
-        self.assertEqual(soup.select_one("#gallery-robot-caption").get_text(strip=True),
-                         "Standard · Tube transfer · LAC")
+        self.assertEqual(soup.select_one("#gallery-human-caption").get_text(strip=True), "Human")
+        self.assertEqual(soup.select_one("#gallery-robot-caption").get_text(strip=True), "LAC")
 
     def test_placeholder_copy(self):
         text = soup.select_one("#results").get_text(" ", strip=True)

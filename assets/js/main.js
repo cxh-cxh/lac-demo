@@ -167,8 +167,8 @@ function setupGallery() {
     var humanPoster = task.getAttribute("data-poster-human");
     var robotSrc = task.getAttribute("data-video-" + methodKey);
     var robotPoster = task.getAttribute("data-poster-" + methodKey);
-    var humanText = group + " · " + taskLabel + " · Human reference";
-    var robotText = group + " · " + taskLabel + " · " + methodLabel;
+    var humanText = "Human";
+    var robotText = methodLabel;
 
     humanCaption.textContent = humanText;
     robotCaption.textContent = robotText;
