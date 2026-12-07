@@ -144,16 +144,8 @@
     "duration": null
   },
   {
-    "source": "ppt/media/image12.png",
-    "output": "assets/img/attention_current.png",
-    "width": 640,
-    "height": 480,
-    "bytes": 7297,
-    "duration": null
-  },
-  {
     "source": "ppt/media/image13.png",
-    "output": "assets/img/attention_start.png",
+    "output": "assets/img/dino_feature_start.png",
     "width": 640,
     "height": 480,
     "bytes": 7257,
@@ -161,7 +153,7 @@
   },
   {
     "source": "ppt/media/image14.png",
-    "output": "assets/img/attention_end.png",
+    "output": "assets/img/dino_feature_end.png",
     "width": 640,
     "height": 480,
     "bytes": 7334,

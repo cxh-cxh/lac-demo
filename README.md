@@ -29,7 +29,7 @@ This writes:
 
 - `assets/video/*.mp4` — 14 muted H.264 clips, 720p or smaller, `+faststart`
 - `assets/img/ref_frame_01..10.jpg` — the human reference timeline
-- `assets/img/observation.png`, `attention_*.png`, `subgoal.png` — static model visuals
+- `assets/img/observation.png`, `dino_feature_*.png`, `subgoal.png` — static model visuals
 - `assets/img/poster_*.jpg` — one poster per clip
 - `assets/manifest.json` — source, size, dimensions, and duration for every asset
 

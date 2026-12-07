@@ -27,8 +27,8 @@ IMAGE_MAP = {
     "image6.jpg": "ref_frame_05.jpg", "image5.jpg": "ref_frame_06.jpg",
     "image4.jpg": "ref_frame_07.jpg", "image3.jpg": "ref_frame_08.jpg",
     "image2.jpg": "ref_frame_09.jpg", "image1.jpg": "ref_frame_10.jpg",
-    "image11.png": "observation.png", "image12.png": "attention_current.png",
-    "image13.png": "attention_start.png", "image14.png": "attention_end.png",
+    "image11.png": "observation.png",
+    "image13.png": "dino_feature_start.png", "image14.png": "dino_feature_end.png",
     "image18.png": "subgoal.png",
 }
 

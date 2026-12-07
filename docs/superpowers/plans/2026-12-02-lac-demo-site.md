@@ -46,7 +46,7 @@
 
 **Interfaces:**
 - Produces: `VIDEO_MAP: dict[str, str]` (media filename stem → semantic stem), `IMAGE_MAP`, `POSTER_MAP`, `transcode(src: Path, dst: Path, crf: int = 27, duration: float | None = None) -> Path`, `probe_duration(path: Path) -> float`, `build(pptx: Path, out: Path) -> dict`.
-- Produces on disk: `assets/video/<semantic>.mp4` for all 14 stems, `assets/img/ref_frame_01..10.jpg`, `observation.png`, `attention_current.png`, `attention_start.png`, `attention_end.png`, `subgoal.png`, `poster_<semantic>.jpg`, and `assets/manifest.json`.
+- Produces on disk: `assets/video/<semantic>.mp4` for all 14 stems, `assets/img/ref_frame_01..10.jpg`, `observation.png`, `dino_feature_start.png`, `dino_feature_end.png`, `subgoal.png`, `poster_<semantic>.jpg`, and `assets/manifest.json`.
 
 - [ ] **Step 1: Initialise the repo and dev scaffolding**
 
@@ -111,8 +111,8 @@ IMAGE_MAP = {
     "image6.jpg": "ref_frame_05.jpg", "image5.jpg": "ref_frame_06.jpg",
     "image4.jpg": "ref_frame_07.jpg", "image3.jpg": "ref_frame_08.jpg",
     "image2.jpg": "ref_frame_09.jpg", "image1.jpg": "ref_frame_10.jpg",
-    "image11.png": "observation.png", "image12.png": "attention_current.png",
-    "image13.png": "attention_start.png", "image14.png": "attention_end.png",
+    "image11.png": "observation.png",
+    "image13.png": "dino_feature_start.png", "image14.png": "dino_feature_end.png",
     "image18.png": "subgoal.png",
 }
 
@@ -315,7 +315,7 @@ git commit -m "feat: add page skeleton, hero, and three-question overview"
 - Create: `assets/js/main.js`
 
 **Interfaces:**
-- Consumes: `assets/img/ref_frame_01..10.jpg`, `observation.png`, `attention_current.png`, `attention_start.png`, `attention_end.png`.
+- Consumes: `assets/img/ref_frame_01..10.jpg`, `observation.png`, `dino_feature_start.png`, `dino_feature_end.png`.
 - Produces: `.timeline` with 10 `img.ref-frame`; `.bracket` with `data-interval="0"`; `.locator-flow`; `.extract-flow`; `setupLocator(root: Element): void` invoked on `DOMContentLoaded`.
 
 - [ ] **Step 1: Write the failing section tests**
@@ -331,7 +331,7 @@ class TestSelect(unittest.TestCase):
     def test_select_copy_and_assets(self):
         text = soup.select_one("#select").get_text(" ", strip=True)
         self.assertIn("re-localized from every new frame", text.lower())
-        for name in ("observation.png", "attention_current.png"):
+        for name in ("observation.png", "dino_feature_start.png"):
             self.assertIn(name, str(soup.select_one("#select")))
 
 class TestExtract(unittest.TestCase):
@@ -359,7 +359,7 @@ p The locator reads the current observation and predicts the matching interval i
 [ human reference ]
 [ 10 ref frames on a hairline ]
    └ orange bracket ŝ────ê
-[ Locator ] ← [ DINO ] ← [ current observation image + attention_current.png ]
+[ Locator ] ← [ DINO ] ← [ current observation image ]
 caption: The bracket is re-predicted, not advanced on a schedule.
 ```
 
@@ -373,7 +373,7 @@ h2 How is the reference used for future prediction?
 p A frozen latent action model encodes the selected state change into a latent action z_r. No action labels are used.
 
 [ŝ frame] ┐
-          ├→ [ DINO attention ŝ/ê ] → [ LAM Encoder ] → ( z_r )
+          ├→ [ DINO features ŝ/ê ] → [ LAM Encoder ] → ( z_r )
 [ê frame] ┘
 chips: frozen / no action labels
 ```
@@ -791,7 +791,7 @@ git commit -m "docs: add site checker, README, and local preview notes"
 
 - [ ] **Step 1: Build the select assets** from the episode 11 composite and reference video; verify 32 images and that frame ranges match the table in the spec.
 - [ ] **Step 2: Write failing SELECT tests** (6 rows, 6 timeline frames, detail ids, first row selected, interval labels).
-- [ ] **Step 3: Replace the SELECT markup and CSS** with the timeline matrix; remove the old bracket/attention/flow markup and `setupLocator`.
+- [ ] **Step 3: Replace the SELECT markup and CSS** with the timeline matrix; remove the old bracket/feature-panel/flow markup and `setupLocator`.
 - [ ] **Step 4: Implement `setupSelect()`** and verify clicks/keys, detail updates, mobile width.
 - [ ] **Step 5: Update `check_site.py` and README; run tests; browser QA; commit.**
 

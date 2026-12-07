@@ -93,7 +93,7 @@
 
 ### 5.3 01 · SELECT
 
-- 2026-12-07 重做，见 §14。旧的“单个 observation + 一个动画括号 + attention 面板”已被多 query 时间轴取代。
+- 2026-12-07 重做，见 §14。旧的“单个 observation + 一个动画括号 + DINO 特征面板”已被多 query 时间轴取代。
 
 ### 5.4 02 · EXTRACT
 
@@ -103,7 +103,7 @@
 - 视觉：显式五段流程 `start/end 图像 → DINO → DINO features → LAM Encoder → z_r`。
   - 端点栈：`image9.jpg` = ŝ，`image7.jpg` = ê，下方标签 `Start / end`
   - `DINO` 节点（右上角 ❄ 符号表示 frozen）
-  - DINO 特征栈：`image13.png` / `image14.png` 两张注意力图，下方标签 `DINO features` + `attention maps`
+  - DINO 特征栈：`image13.png` / `image14.png` 两张 DINO 特征图，下方标签 `DINO features`
   - `LAM Encoder` 节点（右上角 ❄ 符号表示 frozen）→ 输出胶囊 `z_r`
   - 桌面横向箭头；≤700px 竖排，箭头向下
 - 小标签：`no action labels`（frozen 改用节点右上角 ❄，不再用文字 chip）。
@@ -358,7 +358,7 @@ start f15 [img]        end f34 [img]
 **移除**
 
 - 旧的 10 帧 `ref_frame_01..10` 时间轴和橙色动画括号。
-- 右侧 observation + DINO attention 面板，以及 `Current observation → DINO → Locator → Reference interval` 流程条。
+- 右侧 observation + DINO 特征面板，以及 `Current observation → DINO → Locator → Reference interval` 流程条。
 - `setupLocator()` 及其 5 秒定时器；改为 `setupSelect()`。
 - `ref_frame_02/04` 仍供 EXTRACT 使用，其余旧帧保留但不再被 SELECT 引用。
 

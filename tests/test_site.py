@@ -87,8 +87,10 @@ class TestExtract(unittest.TestCase):
         self.assertEqual(nodes, ["DINO", "LAM Encoder"])
         labels = [l.get_text(strip=True) for l in soup.select("#extract .stage-label")]
         self.assertEqual(labels, ["Start / end", "DINO features"])
-        self.assertEqual(soup.select_one("#extract .stage-note").get_text(strip=True), "attention maps")
         self.assertEqual(len(soup.select('#extract .frozen-mark[aria-label="Frozen"]')), 2)
+        extract_text = soup.select_one("#extract").get_text(" ", strip=True).lower()
+        self.assertNotIn("attention", extract_text)
+        self.assertEqual(soup.select("#extract .stage-note"), [])
 
 
 class TestAdapt(unittest.TestCase):

@@ -455,7 +455,6 @@ a{color:inherit}
   text-transform:uppercase;
   color:var(--muted);
 }
-.stage-note{margin:0;font-size:10px;color:var(--muted)}
 .dino-node{
   position:relative;
   display:flex;
@@ -510,7 +509,7 @@ a{color:inherit}
 /* ---------- extract ---------- */
 
 .endpoint-stack,
-.attention-stack{
+.feature-stack{
   display:grid;
   gap:8px;
   width:160px;
@@ -546,7 +545,7 @@ a{color:inherit}
 
 @media (max-width:900px){
   .extract-flow{gap:8px}
-  .endpoint-stack,.attention-stack{width:116px}
+  .endpoint-stack,.feature-stack{width:116px}
   .extract-flow .flow-arrow{font-size:18px}
 }
 
@@ -566,7 +565,7 @@ a{color:inherit}
   }
   .extract-stage{width:100%}
   .endpoint-stack,
-  .attention-stack{
+  .feature-stack{
     width:min(100%,360px);
     grid-template-columns:1fr 1fr;
   }
