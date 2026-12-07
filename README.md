@@ -42,7 +42,7 @@ python scripts/build_standard_assets.py \
   --out .
 ```
 
-It writes `assets/video/standard_{task}_{human,lac,zero}.mp4` and matching posters. Robot clips are sped up 2× and encoded at 960×540; human clips stay in real time at 960×720. Task-to-folder mapping: tube ← Camera Roll 4, tray ← 1, drawer ← 3, tower ← 2; each uses the first complete demonstration in variant 1. The other three groups still come from `build_placeholders.py`.
+It writes `assets/video/standard_{task}_{human,lac,zero}.mp4` and matching posters. Robot clips are sped up 2× and encoded at 960×540; human clips stay in real time at 960×720. Task-to-folder mapping: tray ← Camera Roll 1, tower ← 2, drawer ← 3, tube ← 4; each uses the first complete demonstration in variant 1. The gallery task buttons follow that order and default to Tray arrangement. The other three groups still come from `build_placeholders.py`.
 
 ## Rebuild the gallery placeholders
 

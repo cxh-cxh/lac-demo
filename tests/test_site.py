@@ -212,6 +212,15 @@ class TestGallery(unittest.TestCase):
         self.assertTrue(soup.select_one("#gallery-honesty").has_attr("hidden"))
         self.assertTrue(soup.select_one("#gallery-fine-print").has_attr("hidden"))
 
+    def test_task_order(self):
+        labels = [t.get_text(strip=True) for t in
+                  soup.select("#panel-standard .gallery-option[data-task]")]
+        self.assertEqual(labels, ["Tray arrangement", "Tower building",
+                                  "Drawer storage", "Tube transfer"])
+        for panel in soup.select("#panel-unseen-object, #panel-unseen-background"):
+            self.assertEqual([t.get_text(strip=True) for t in panel.select(".gallery-option[data-task]")],
+                             labels)
+
     def test_one_selection_per_row(self):
         for panel in soup.select('[role="tabpanel"]'):
             self.assertEqual(len(panel.select('.gallery-option[data-method][aria-pressed="true"]')), 1)
@@ -219,6 +228,7 @@ class TestGallery(unittest.TestCase):
 
     def test_players_match_first_task(self):
         first = soup.select_one('.gallery-panel:not([hidden]) .gallery-option[data-task][aria-pressed="true"]')
+        self.assertEqual(first.get_text(strip=True), "Tray arrangement")
         human = soup.select_one("#gallery-human")
         robot = soup.select_one("#gallery-robot")
         self.assertEqual(human.get("src"), first["data-video-human"])

@@ -274,13 +274,13 @@ LAC  [PLACEHOLDER]
 Placeholder slates are not experimental results.
 
 MODEL   [ LAC ] [ Zero-WAM ]
-TASK    [ Tube transfer ] [ Tray arrangement ] [ Drawer storage ] [ Tower building ]
+TASK    [ Tray arrangement ] [ Tower building ] [ Drawer storage ] [ Tube transfer ]
 ```
 
 - 四个实验组：`Standard`、`Unseen objects`、`Unseen backgrounds`、`New tasks`。
 - 每组两行标签选项，和实验组切换键同一套 pill 样式：
   - `MODEL`：`LAC` / `Zero-WAM`
-  - `TASK`：前三组用论文四个真机任务（Tube transfer、Tray arrangement、Drawer storage、Tower building）；新任务组用 `New task 1–4` 占位，不把仿真任务名标成真机结果。
+  - `TASK`：前三组用论文四个真机任务（Tray arrangement、Tower building、Drawer storage、Tube transfer）；新任务组用 `New task 1–4` 占位，不把仿真任务名标成真机结果。
 - 组说明文字位于实验组切换键下方、视频上方；切换实验组时更新。
 - 点击任一选项：按 `组 + 任务 + 方法` 组合换片。左侧 human reference 使用任务的 `data-video-human`，右侧 robot 使用 `data-video-<method>`；换 Model 只换右侧，换 Task 两侧一起换并同时播放。
 - 切换实验组：换出该组的 Task 行，保留当前 Model 选择；两侧载入该组第一个任务的 poster，暂停不自动播放。
@@ -405,12 +405,14 @@ start f6 [img]         end f34 [img]
 
 Camera Roll 顶层目录按任务分组：1 = Tray arrangement，2 = Tower building，3 = Drawer storage，4 = Tube transfer。Standard 组每个任务取 X-1 变体的第一段完整演示作为 human reference。
 
+**任务顺序（2026-12-08）**：页面按钮统一为 Tray arrangement → Tower building → Drawer storage → Tube transfer；默认选中 Tray arrangement，初始视频同步换成 standard_tray_*。
+
 | 任务 | human reference | LAC | Zero-WAM |
 |---|---|---|---|
-| Tube transfer | Camera Roll/4/4-1/WIN_20261025_19_03_36_Pro.mp4 | lawam_transfer_tube.mp4 | zerowam_transfer_tube.mp4 |
 | Tray arrangement | Camera Roll/1/1-1/WIN_20261023_18_01_39_Pro.mp4 | lawam_arrange_tray.mp4 | zerowam_arrange_tray.mp4 |
-| Drawer storage | Camera Roll/3/3-1/WIN_20261025_15_40_16_Pro.mp4 | lawam_drawer.mp4 | zerowam_drawer.mp4 |
 | Tower building | Camera Roll/2/2-1/WIN_20261023_18_45_46_Pro.mp4 | lawam_build_tower.mp4 | zerowam_build_tower.mp4 |
+| Drawer storage | Camera Roll/3/3-1/WIN_20261025_15_40_16_Pro.mp4 | lawam_drawer.mp4 | zerowam_drawer.mp4 |
+| Tube transfer | Camera Roll/4/4-1/WIN_20261025_19_03_36_Pro.mp4 | lawam_transfer_tube.mp4 | zerowam_transfer_tube.mp4 |
 
 **时长核对**：机器人的四个源片与 1127 deck / 论文表一致 —— Tube 25.7s / 50.7s，Tray 33.4s / 64.4s，Drawer 44.0s / 59.6s，Tower 88.0s / 176.0s。页面沿用 deck 的 2× 播放；human reference 保持实时。
 
@@ -418,15 +420,15 @@ Camera Roll 顶层目录按任务分组：1 = Tray arrangement，2 = Tower build
 
 scripts/build_standard_assets.py --robot-dir <新建文件夹> --human-dir <Camera Roll> --out .
 
-- 机器人：setpts=PTS/2 + ps=30，960×540，H.264 CRF 28，无音轨，+faststart。
+- 机器人：setpts=PTS/2 + fps=30，960×540，H.264 CRF 28，无音轨，+faststart。
 - Human：实时，960×720，H.264 CRF 27。
-- 输出 ssets/video/standard_{task}_{human,lac,zero}.mp4 和同名 poster（编码后第 1 秒抽帧）。
+- 输出 assets/video/standard_{task}_{human,lac,zero}.mp4 和同名 poster（编码后第 1 秒抽帧）。
 - 画廊面板宽度不足 500px，960 宽已覆盖 2× 屏；12 段合计约 12.4MB，全站约 17.9MB。
 
 **页面行为**
 
-- Standard 的四个 task button 加 data-real="true"，路径改为 ssets/video/standard_* / ssets/img/standard_*。
+- Standard 的四个 task button 加 data-real="true"，路径改为 assets/video/standard_* / assets/img/standard_*。
 - setupGallery() 根据 data-real 切换 .gallery-badge、.gallery-honesty、#gallery-fine-print 的 hidden；真机组不显示 Placeholder 标签。
 - Standard 的 group note 增加 Robot clips play at 2× speed.；其余组仍显示 placeholder 说明。
-- uild_placeholders.py 现在只生成 Unseen objects / Unseen backgrounds / New tasks 三组（36 段）；ssets/placeholders.json 同步移除 Standard。
+- build_placeholders.py 现在只生成 Unseen objects / Unseen backgrounds / New tasks 三组（36 段）；assets/placeholders.json 同步移除 Standard。
 - check_site.py 校验 real 任务使用 standard_ 前缀、placeholder 任务使用 ph_ 前缀；磁盘仍为 55 段（19 real + 36 placeholder）。
